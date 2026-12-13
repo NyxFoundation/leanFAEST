@@ -30,6 +30,19 @@ variant and both f/EM variants need no interpreter change.**
   `chall_3' == chall_3` equality. The aggregation guest performs one hash over the note's
   per-chunk fields — the vm's guest gains no FAEST field arithmetic.
 
+## Position scope: binary-field schemes
+
+The clean fit above rests on FAEST being **binary-field-only**: GF(2⁸) for the AES/OWF layer
+and GF(2¹²⁸) for VOLE/QuickSilver. Everything maps to the vm's native carry-less MUL/XOR
+(with table lookups as DEREF) with no prime-field emulation; the only adaptation was a linear
+basis change between FAEST's GF(2¹²⁸) reduction polynomial and the vm's tower field — measured
+at ~22k multiplications per claim (~0.2% of the claim's cycles), negligible. The claim-type
+pattern therefore generalizes to **other binary-field candidates** (GF(256)-based syndrome /
+MPC-in-the-Head schemes, MQ-type systems over GF(16)ⁿ or GF(256)). **Prime-field or
+ring-based candidates would need integer-multiplication emulation on this carry-less vm and
+face an order-of-magnitude cost penalty.** This section states the scope of the registration
+pattern proposed here — what it is for — and is not a commitment about other schemes.
+
 ## Evidence
 
 All numbers are measurements, not estimates — recorded in the two documents below (the genesis
@@ -51,6 +64,30 @@ exec harness, the instrumented reference build, and the KAT artifacts):
   so the honest comparison is FAEST ≈ 100–250× a leanSPHINCS claim per verification for the
   f/EM variants, ~700× for the s-variant — quoted per-claim, with the aggregation marginal
   being the chunk cost as with the existing schemes.
+
+## Performance envelope and the AES bottleneck
+
+The measured decomposition of a claim's vm cycles (the genesis spike and the verification
+runs, both bit-exact against the reference AES): **~98%** of the cycles is the AES-PRG VOLE
+expansion at ~8,000 cycles per AES block in the current guest (T-table S-box + Boolean
+bit-pin; ≈ 7,998 cycles/encryption and ≈ 2,384/key-schedule anchors), hashing ≈ 0.2%
+(SHAKE-128 on the shared Keccak-f core), and the QuickSilver field work ≈ 22k multiplications
+per claim. Under SNARK proving the cycle count is unchanged and the committed image scales
+25–27× over the exec image, with the ~1M-cycle tile proofs at 281–293 KiB and 1–2 GiB peak
+RAM (`docs/verification.md`). One leanFAEST-EM-128f claim ≈ 0.17–0.24B vm cycles — ≈ 57,000×
+a leanSPHINCS claim as measured today.
+
+Honestly stated: FAEST's native advantages (AES-NI verification speed, modest signature
+size) do not survive the zkVM wrapper. The single critical bottleneck is **in-vm AES**, and
+the one lever that changes orders of magnitude is an **AES gate/instruction for leanVM** —
+the same pattern the vm's Keccak layer already uses (a GKR-proven circuit after
+Hashcaster's per-permutation batch structure). At ~30 cycles per block, a FAEST-EM-128f
+claim collapses to ≈ 0.9M cycles — a single leaf, within a few hundred × of a leanSPHINCS
+claim. We position this explicitly as an **optional, separate upstream research item**
+outside this proposal's registration ask (the same precedent as the image-streaming knob;
+neither is required for the claim type above). The AES load itself is well studied in the
+zk-proving literature; the cost curve drops the moment the block cipher becomes a vm
+primitive.
 
 ## Optional separate item (not required for leanFAEST)
 
