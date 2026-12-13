@@ -2,30 +2,35 @@
 title: "Design review: resolving the four open questions of the chunked-claim architecture"
 last_updated: 2026-12-14
 tags: [leanfaest, design-review, chunking, em-128f, architecture]
-author-note: Architect-role review; no code, no benches. Every number traces to the genesis spike
+author-note: "No code no benches" applies to the original review (2026-12-13); the
+  owner-approved follow-up (2026-12-14) added the two validation measurements and the
+  verification-measured revision notes below, recorded in docs/verification.md.
+status: The four resolutions confirmed by owner (2026-12-14). Falsify-condition and risk
+  sections kept as written.
+author-note-original: Architect-role review; no code, no benches. Every number traces to the genesis spike
   (`docs/genesis-spike.md`, measured on AMD Ryzen 9 PRO 8945HS; leanVM 05d8a464; faest-ref d2f15dd) or
   is flagged `[ASSUMPTION]`.
 ---
 
 # Design review — the four open questions
 
-Recommended resolutions in one view (each = `recommended` with an owner-confirm flag; the
+Recommended resolutions in one view (each = `recommended`; the owner confirmed the resolutions on 2026-12-14 — the flags below are updated; the
 reasoning per section below):
 
 - (a) **VOLE-instance-level chunks** (one chunk per repetition = the transcript-aligned claim
   unit), internally **tiled at the ~1M-cycle leaf budget** by the vm's own recursion.
-  `recommended: yes — owner-confirm needed (it fixes the claim count / proof volume shape).`
+  `recommended: yes — confirmed by owner (2026-12-14).`
 - (b) **Nothing-but-guests for the f/EM variants** (per-chunk runs, no interpreter change);
   a **streaming/segment image knob** as a bounded upstream proposal, only for a single-run
   FAEST-128s/f on commodity RAM; no protocol dependence on it.
-  `recommended: yes — owner-confirm needed (it is an upstream-change proposal).`
+  `recommended: yes — confirmed by owner (2026-12-14) (the streaming-knob draft stays an optional upstream item).`
 - (c) **Guest-side bookkeeping only**; no vm change expected.
-  `recommended: yes — owner-confirm needed (formal).`
+  `recommended: yes — confirmed by owner (2026-12-14).`
 - (d) **Claim API = the chunk list + the binding note + (pubkey, message)**; the scheme stays
   out of everything below that surface. **Upstream delta = one required item, chosen:**
   register leanFAEST as a claim type in the vm's aggregation guest and claim pool (the
   leanSPHINCS pattern), with the image knob (b) and the odd-lane layout (c) as
-  independent, optional vm items. `recommended: yes — owner-confirm needed.`
+  independent, optional vm items. `recommended: yes — confirmed by owner (2026-12-14).`
 
 Measured anchors used throughout (from `docs/genesis-spike.md`; derived numbers recomputed here):
 per-encryption **7,998 vm cycles**, per key schedule **2,384 cycles** (from the prf4/prf9 delta:
@@ -104,11 +109,8 @@ a second look); (iii) the constraint-mode AES cost diverges from the exec anchor
 ~2× (the anchor was exec-measured; constraint-mode rows can differ — measurement: a prgₙ guest
 proved end-to-end and the cycles compared, ~1–4 min/run from the anchor).
 
-**recommended (a): Option A, two-tier (repetition claim, tiled leaves).** VM budget: exec runs
-per repetition fit commodity; the s-variant full-run does not, and the s-variants' proof volume
-per signature (≥ 450 MB) is expected to disqualify them on owner review of the vm's intended
-use.
-`owner-confirm needed`.
+**recommended (a): Option A, two-tier (repetition claim, tiled leaves).** VM budget: exec runs per repetition fit commodity; the s-variant full-run does not, and the s-variants' proof volume per signature (≥ 450 MB) is expected to disqualify them on owner review of the vm's intended use.
+`confirmed by owner (2026-12-14)`.
 
 ---
 
@@ -149,7 +151,7 @@ vs its 37.9 MB image); (iii) leanVM ships an image-compaction mode first, making
 
 **recommended (b): b1 for everything the base candidate needs; draft b2 as an optional
 leanVM position-paper item; keep the leanFAEST spec independent of the choice.**
-`owner-confirm needed` (b2 = an upstream proposal = owner decision).
+confirmed by owner (2026-12-14) (b2 = an optional upstream proposal, owner decision).
 
 ---
 
@@ -185,7 +187,7 @@ express; failing that, the 168-B rate is split into two row calls per block, cos
 0.2% load).
 
 **recommended (c): guest-side bookkeeping only; no vm change expected.**
-`owner-confirm needed (formal)`.
+confirmed by owner (2026-12-14).
 
 ---
 
@@ -278,13 +280,12 @@ frame references the claim API only.
 ### Per-question recommendation summary (as reportable)
 
 - (a) repetition-level chunks, tiled at the leaf budget; B and C documented as rejected on the
-  measured numbers. `recommended: yes — owner-confirm needed.`
+  measured numbers. `recommended: yes — confirmed by owner (2026-12-14).`
 - (b) nothing-but-guests (b1) for the base candidate and the f-variants; the streaming knob
   (b2) = an optional leanVM position-paper item for single-run 128s; the spec stays
-  image-strategy-agnostic. `recommended: yes — owner-confirm needed.`
-- (c) guest-side bookkeeping only; no vm change expected. `recommended: yes — owner-confirm
-  needed (formal).`
+  image-strategy-agnostic. `recommended: yes — confirmed by owner (2026-12-14).`
+- (c) guest-side bookkeeping only; no vm change expected. `recommended: yes —
+  confirmed by owner (2026-12-14).`
 - (d) the claim API = the chunk list + the binding note + the claim pair; the upstream delta =
   register the leanFAEST claim type in the vm's aggregation (the leanSPHINCS pattern), with
-  the image knob as the one optional interpreter proposal. `recommended: yes — owner-confirm
-  needed.`
+  the image knob as the one optional interpreter proposal. `recommended: yes — confirmed by owner (2026-12-14).`
