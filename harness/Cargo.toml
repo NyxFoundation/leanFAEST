@@ -1,0 +1,24 @@
+[package]
+name = "faest-leanvm-harness"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "faest-harness"
+path = "src/main.rs"
+
+[dependencies]
+isa = { path = "../../leanvm/crates/isa" }
+verifier = { path = "../../leanvm/crates/verifier" }
+zkdsl_compiler = { path = "../../leanvm/crates/zkdsl_compiler" }
+stable_lean_vm_core = { path = "../../leanvm/crates/stable_prover/lean_vm_core" }
+experimental_dispatch = { path = "../../leanvm/crates/experimental_dispatch", features = ["cpu_tiers"] }
+allocator = { path = "../../leanvm/crates/allocator" }
+lean_vm = { path = "../../leanvm/crates/lean_vm", features = ["experimental_prover"] }
+keccak256 = { path = "../../leanvm/crates/keccak256" }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(leanvm_tier)'] }
+
+[dependencies.stable_primitives]
+path = "../../leanvm/crates/stable_prover/primitives"

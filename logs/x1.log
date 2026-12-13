@@ -1,0 +1,10 @@
+experimental prover tier: base
+  generating leanXMSS signatures: 1/1  generated 1 leanXMSS signatures in 0.0399 s                              
+
+aggregation, 1 leanXMSS signatures
+  cycles (VM steps)           : 18,056 = 2^14.14
+    details                   : SET 2^13.78 (77.9%)  DEREF 2^11.722 (18.7%)  XOR 2^7.755 (1.2%)  MUL 2^7.748 (1.2%)  KECCAK 2^6.931 (0.7%)  JUMP 2^5.931 (0.3%)  MEMORY 2^14.209  BYTECODE 2^18.639  TOTAL_COMMITTED 2^19.7
+  proof size                  : 218.6 KiB
+  proving time                : 0.0683 s      peak memory 0.296 GiB
+  per signature               : 14.648 signatures/s
+  verifying                   : 17.158 ms

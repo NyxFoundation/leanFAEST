@@ -1,0 +1,7 @@
+experimental prover tier: base
+Fibonacci (in the exponent, i.e. modulo 2^64 - 1), N = 2,000,000
+  cycles (VM steps)           : 2,036,016
+    details                   : MUL 2^20.937 (98.6%)  DEREF 2^13.774 (0.7%)  SET 2^13.288 (0.5%)  JUMP 2^10.968 (0.1%)  XOR 2^10.966 (0.1%)  MEMORY 2^20.956  BYTECODE 2^10.014  TOTAL_COMMITTED 2^25.019
+  proof size                  : 261.6 KiB
+  proving                     : 0.966 s   2,107,512 cycles/s      peak memory 1.954 GiB
+  verifying                   : 13.955 ms
