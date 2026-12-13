@@ -32,7 +32,7 @@ already = native AVX-512+GFNI), faest-ref at `d2f15dd7ff570ec00adb5bf0ceec4296a7
 | FAEST-EM-128f | verified, 2 ms③ | 29,425 | ~0.17–0.24B④ | 〃 |
 
 ① AES-128 block-equivalents = encryptions + key schedules (the instrumented faest build,
-`faest-leanvm/faest_instrument/`), on the pinned KATs (`faest-leanvm/artifacts/`).
+`faest_instrument/`), on the pinned KATs (`artifacts/`).
 ② leaf cycles: sphincs 500 = 1,885,517 (`logs/s500.log`), sphincs 1 = 21,081, xmss 1 = 18,056
 (`logs/s1.log`, `logs/x1.log`); the README's M4-Max xmss 1,300 → 935,893 gives 706/claim the same way.
 ③ the native faest-ref verify on the pinned KAT (count = 0 of `PQCsignKAT_faest_128s.rsp`): 128s
@@ -50,7 +50,7 @@ signature buys nothing at the aggregation layer — the whole comparison is the 
 ## 2. Where the FAEST load actually sits inside the vm (measured)
 
 Native instrumented counts per signature (pinned KATs; instrumented build in
-`faest-leanvm/faest_instrument/` `tmp_count_128s` (or `128f`, `em_128s`, `em_128f`)):
+`faest_instrument/` `tmp_count_128s` (or `128f`, `em_128s`, `em_128f`)):
 
 | count | 128s | 128f | EM-128s | EM-128f |
 | --- | --- | --- | --- | --- |
@@ -134,7 +134,7 @@ loops are exactly this shape), so it belongs on the upstream checklist.
 
 - **Measured and verified natively:** the pinned FAEST-128s KAT verifies through faest-ref, and
   all four 128-bit variants verify with instrumented exact counts (the artifacts under
-  `faest-leanvm/artifacts/`, the drivers under `faest-leanvm/faest_instrument/`).
+  `artifacts/`, the drivers under `faest_instrument/`).
 - **Measured in-vm:** the AES-128 prg₄ anchor (the T-table + Boolean-bit-pin construction,
   35,961 cycles per unit, bit-exact vs the reference AES, `guests/aes_prf.py` — 575,382 cycles
   for 16 units) and the leanXMSS/leanSPHINCS aggregation rows on this box.
