@@ -1,0 +1,94 @@
+[
+  {
+    "test": "full-fixed-kat",
+    "expected_accept": true,
+    "exit_code": 0,
+    "passed": true,
+    "elapsed_ns": 16018304892
+  },
+  {
+    "test": "full-fixed-independent",
+    "expected_accept": true,
+    "exit_code": 0,
+    "passed": true,
+    "elapsed_ns": 15983450429
+  },
+  {
+    "test": "full-fixed-negative-message",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 16262022552,
+    "native_reject": true,
+    "all_advice_recomputed": true,
+    "same_source_sha256": "649405187462ef0e58a93b4325ce717287a38bdd805094d17786230942a60ef4"
+  },
+  {
+    "test": "full-fixed-negative-pk-input",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 15938415507,
+    "native_reject": true,
+    "all_advice_recomputed": true,
+    "same_source_sha256": "649405187462ef0e58a93b4325ce717287a38bdd805094d17786230942a60ef4"
+  },
+  {
+    "test": "full-fixed-negative-pk-output",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 16008149576,
+    "native_reject": true,
+    "all_advice_recomputed": true,
+    "same_source_sha256": "649405187462ef0e58a93b4325ce717287a38bdd805094d17786230942a60ef4"
+  },
+  {
+    "test": "full-fixed-negative-signature",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 16079653393,
+    "native_reject": true,
+    "all_advice_recomputed": true,
+    "same_source_sha256": "649405187462ef0e58a93b4325ce717287a38bdd805094d17786230942a60ef4"
+  },
+  {
+    "test": "full-fixed-negative-signature-a1",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 15992018189,
+    "native_reject": true,
+    "all_advice_recomputed": true,
+    "same_source_sha256": "649405187462ef0e58a93b4325ce717287a38bdd805094d17786230942a60ef4"
+  },
+  {
+    "test": "full-fixed-advice-qraw-0",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 15651175240
+  },
+  {
+    "test": "full-fixed-advice-qraw-10799",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 15693382687
+  },
+  {
+    "test": "full-fixed-advice-v_tilde-63",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 16065585883
+  },
+  {
+    "test": "full-fixed-advice-a0_tilde-15",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 15956093998
+  }
+]

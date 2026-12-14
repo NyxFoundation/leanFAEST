@@ -1,65 +1,57 @@
-# leanfaest
+# leanFAEST
 
-FAEST as a lean-style zkVM claim type, spec-first. This repository bootstraps the FAEST work
-the same way leanSPHINCS exists upstream: a standalone scheme repo that a leanVM (or any
-lean-style zkVM) consumes as a claim type and aggregates. **Not affiliated with leanEthereum
-or the FAEST teams on either side; nothing here is upstream yet, and this repo deliberately
-shares nothing (no submodules) with either project — the referenced clones live outside it.**
+An experimental FAEST verifier and claim-type investigation for leanVM. The current
+implementation targets **FAEST-EM-128f v3** with checked paired-row AES lookups,
+SHAKE128 and the original reference parameters. It makes no ISA changes.
 
-## Genesis (the spike, one paragraph)
+**The complete signature predicate executes; a complete FAEST proof is still missing.**
+Native verification, guest execution, verified partial proofs and failed full-proof
+attempts are distinct results. This repository is not affiliated with the FAEST or
+leanEthereum teams, and claims neither production readiness nor formal soundness.
 
-The pre-history spike (a bounded feasibility study in an Orca workspace, reported in
-`docs/genesis-spike.md`) measured the whole picture on one machine: FAEST verification fits
-leanVM's guest ISA — the vm's `KECCAK` row exposes the raw Keccak-f permutation, so FAEST's
-SHAKE-128 H0–H5 sponges port as guest-side bookkeeping, and the AES-PRG layer (the load that
-dominates at ~98% of cycles) ran bit-exact in-vm (one key schedule + 4 encryptions in
-549,990 cycles; the 9-block VOLE-leaf expansion shape in 1,189,828 cycles; ≈ 7,100 cycles per
-AES block-equivalent). The verdict: a full FAEST-128s verification is of order 2.4–3.4×10⁹ vm
-cycles (~700,000× a leanSPHINCS claim at 3,735 cycles/claim, measured), so no 128-bit FAEST
-variant fits a single ~1M-cycle leaf and even the SNARK-free exec run of FAEST-128s is
-RAM-walled (≈ 100 GB of write-once image on this 60 GB box). **FAEST-EM-128f measured the
-cheapest of the four variants and is the seeded base candidate.** The structural answer is a
-chunked, independently-provable leaf-claim design, which is the core seeded part of
-[`SPEC.md`](SPEC.md).
+## Current measured result
 
-## Cycles per verified claim (the spike's measured/derived table)
+| Scope | Result on the original experiment host |
+| --- | --- |
+| Native full verification, warm KAT | 1.1285 ms, median of 7 batches of 200 |
+| Optimized complete guest execution | 44,310,496 cycles; 11.1946 s; 3.075 GB process peak RSS |
+| Full guest validation | KAT and independent vector accepted; message/key/signature changes rejected with fresh advice |
+| Complete proof | None produced: 8 GiB and authorized 32 GiB attempts were OOM-killed |
+| Conditional partial BAVC root, two recursion levels | Verified; 278,696 bytes; root proving 58.9687 s, excluding children/setup |
+| Complete old-AES baseline / overall speedup | Unmeasured |
 
-| claim | native verify (spike box) | in-vm cycles / claim | source |
-| --- | --- | --- | --- |
-| leanXMSS (leanVM aggregation marginal) | verified natively (faest KATs) | 706 | measured at leanVM `05d8a464` |
-| leanSPHINCS (aggregation marginal) | verified natively | 3,735 | measured |
-| FAEST-128s | verified natively | ~2.4–3.4B | native counters × measured AES anchor |
-| FAEST-128f | verified natively | ~0.24–0.34B | 〃 |
-| FAEST-EM-128s | verified natively | ~1.7–2.4B | 〃 |
-| **FAEST-EM-128f (base candidate)** | verified natively | ~0.17–0.24B | 〃 |
+The partial root covers only the seed-tree-to-leaf-commitment boundary. Its incoming
+seed prefix is not proven, and it is rejected as complete signature coverage.
+The earlier AES-only `7997.975 -> 1317.975` figures are not full-signature performance.
+Detailed timing, memory, input hashes and limitations are in the
+[EM-128f report](experiments/em128f/REPORT.md) and
+[measurement CSV](experiments/em128f/evidence/results.csv).
 
-## Current state
+## Reproduce and inspect
 
-- `SPEC.md` — the skeleton: scope, the chunked-leaf-claim design frame, the measured
-  constraints, and four open questions marked TODO-owner (chunk boundary, chunk-image
-  strategy, odd-lane layout, chunk-chain binding). No protocol decisions invented.
-- `docs/genesis-spike.md` — the spike's full report (verdict, tables, exec-confirmation,
-  honest ledger) with a frontmatter note recording the measurement context.
-- `docs/write-once-corner.md` — the reproducible leanVM write-once corner found with deeply
-  unrolled guests (`guests/min*.py` are the small repros).
-- `guests/`, `scripts/`, `harness/` — the zkDSL guests and generators (the AES-PRG exec
-  anchor, the SHAKE-128 layer repros), the cargo exec-harness, and the KAT/bench artifacts.
-- `faest_instrument/` — the instrumented faest-ref copy with the op counters (the AES
-  block/key-schedule/Keccak/GF-mul counts per KAT).
+Start with [the optimized experiment README](experiments/em128f/README.md): pinned
+dependencies, native/guest tests, and verification of the archived partial proof.
+Default procedures generate no proofs and use serial bounded processes. Original
+local workspaces, large witnesses and compiled artifacts are not required.
 
-## Layout (see also SPEC/ROADMAP)
+- [Implementation and tests](experiments/em128f/): general verifier, checked witness
+  preparation, native differential controls and partial recursion.
+- [Input provenance](experiments/em128f/inputs/manifest.json) and
+  [third-party notices](experiments/em128f/THIRD_PARTY.md).
+- [Review status](experiments/em128f/REVIEW.md): independent review remains outstanding;
+  the required local review-panel tool was unavailable.
+- [SPEC.md](SPEC.md) and [ROADMAP.md](ROADMAP.md): the earlier design framework and
+  open work; the experiment does not make those questions completed results.
+- [Genesis spike](docs/genesis-spike.md), existing `guests/`, `scripts/`, `harness/`
+  and `faest_instrument/`: preserved historical work. Native-counter cycle estimates
+  there describe the old AES path, not measurements of the optimized full verifier.
 
-- `faest_instrument/` — the instrumented faest build (count drivers; the measured op counts).
-- `guests/`, `scripts/` — zkDSL guests and their generators (`scripts/` regenerates them).
-- `harness/` — the `faest-harness` exec/prove runner (path-depends on the referenced leanVM
-  clone; see the genesis report for its build lines).
-- `artifacts/` — the pinned KAT triples and the native reference values.
-- `logs/` — the raw bench and repro logs.
+The next gap is split coverage through hcom, VOLE, consistency/EM and final
+Fiat–Shamir acceptance, then complete recursive coverage and final proof verification.
+An overall speedup requires both optimized and baseline proofs under comparable settings.
 
 ## Acknowledgements
 
-- **FAEST** (Beullens et al.) — the scheme spec and `faest-sign/faest-ref`, which this repo
-  instruments and ports. Not affiliated; the reference implementation belongs to the FAEST
-  team.
-- **leanEthereum / leanSPHINCS / leanVM** — the claim-type and zkVM architecture this repo
-  imitates structurally. Not affiliated; the referenced clones are used read-only.
+The FAEST scheme and `faest-sign/faest-ref` supply reference algorithms and public
+vectors. `leanEthereum/leanVM` supplies the zkVM, compiler and aggregation architecture.
+Pinned source revisions and applicable upstream notices accompany the experiment.

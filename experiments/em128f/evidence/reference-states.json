@@ -1,0 +1,10 @@
+{
+  "kat": {
+    "iv": "a93bc40c8fb19d4a8e28ac4b21fb6084",
+    "hcom": "c5416ec1463351f2ad733bd44b45990e230be6b5d4de9fdf4efa5b7a0125eae4"
+  },
+  "independent": {
+    "iv": "bf6a38e819d4207a17e00994a3138fd4",
+    "hcom": "8681f0fe25060d6c4dfc2dcc1e8595351b12a9a1abeec125e619604ecd6a84a3"
+  }
+}

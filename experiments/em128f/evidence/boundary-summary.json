@@ -1,0 +1,75 @@
+{
+  "full_signature": false,
+  "scheme": "FAEST-EM-128f-v3",
+  "profile": "BAVC-boundary-v2",
+  "proof_attempts_used": 9,
+  "proof_attempts_limit": 12,
+  "cumulative_measured_outer_ns": 868412171015,
+  "cumulative_measured_limit_ns": 3600000000000,
+  "scope": "conditional seed parents 2176..2303 and commitments 0..128; earlier seed state unproven",
+  "preparation": {
+    "scope": "partial conditional transition; seed parents 2176..2303, commitment leaves 0..128",
+    "full_signature": false,
+    "phase_tile_count": 72,
+    "measured_tile_indices": [
+      34,
+      35,
+      36,
+      37
+    ],
+    "input_state_is_not_proven_from_initial_state": true,
+    "source_sha256": "81f96b2164bb54ca375081951fdc4a946af08ffaa2e67a5eb238c0296f225918",
+    "binding_hex": "fb0e121a0ca310ff3254935ec514098df1dc10d6e830dcfbad700549e878f825",
+    "prg_calls_by_tile": [
+      62,
+      63,
+      62,
+      64
+    ],
+    "hidden_commitments_in_measured_range": 2,
+    "preparation_ns": 123152167,
+    "reference_prg_records_matched": 251,
+    "reference_comparison_only": true,
+    "modified_boundary_seed_position": 2303,
+    "mixed_message_bit": 0,
+    "source_identical_for_mixed_input": true
+  },
+  "unproved_ranges_under_this_bytecode": {
+    "seed_parents": [
+      0,
+      2176
+    ],
+    "commitment_leaves": [
+      128,
+      2304
+    ]
+  },
+  "remaining_tiled_integration": [
+    "hcom",
+    "VOLE",
+    "consistency",
+    "QuickSilver/EM",
+    "final Fiat-Shamir and full-coverage root"
+  ],
+  "existing_monolithic_candidate": "already executes those algorithms; its full proof is unmeasured",
+  "old_profile_proofs_are_not_reusable_under_changed_common_bytecode": true,
+  "final_verification": {
+    "deferred_bytecode_check_ns": 60660450,
+    "deferred_bytecode_evaluation": true,
+    "deferred_point_nonzero_coordinates": 23,
+    "end_tile": 38,
+    "final_envelope_bytes": 278696,
+    "full_signature": false,
+    "kind": "verification",
+    "public_input_hex": "4ca7af3c517445ed669b82ed7396dfce62c82721364d350194058d868c1ad6f4",
+    "scope": "partial_BAVC_seed_tree_and_leaf_commitments",
+    "start_tile": 34,
+    "verification": "accepted",
+    "vm_check_ns": 71395957
+  },
+  "measured_rows_file": "results.csv",
+  "test_records_files": [
+    "boundary-preflight-tests.json",
+    "boundary-tests.json"
+  ]
+}

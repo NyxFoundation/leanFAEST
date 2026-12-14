@@ -1,0 +1,188 @@
+{
+  "stage": "full-fixed-kat-proof-32g",
+  "timing": "tracing monotonic uptime in prover process",
+  "process_exit_code": -9,
+  "resource_status": "completed",
+  "last_event": {
+    "at_ns": 726159677789,
+    "span": "Prove:Prove bus:Bus leaves",
+    "event": "new"
+  },
+  "completed_spans": [
+    {
+      "span": "Prove:Execute program",
+      "start_ns": 16028093837,
+      "end_ns": 27216054733,
+      "wall_ns": 11187960896
+    },
+    {
+      "span": "Prove:Build witness:Fill columns",
+      "start_ns": 32026174834,
+      "end_ns": 38569520730,
+      "wall_ns": 6543345896
+    },
+    {
+      "span": "Prove:Build witness:Build q_keccak",
+      "start_ns": 38569570993,
+      "end_ns": 38570325261,
+      "wall_ns": 754268
+    },
+    {
+      "span": "Prove:Build witness",
+      "start_ns": 27216438324,
+      "end_ns": 38584621633,
+      "wall_ns": 11368183309
+    },
+    {
+      "span": "Prove:Commit:NTT{kind=\"base encode\" log_domain=25 lanes=53}",
+      "start_ns": 38864356667,
+      "end_ns": 645902800460,
+      "wall_ns": 607038443793
+    },
+    {
+      "span": "Prove:Commit:Merkle",
+      "start_ns": 645902843489,
+      "end_ns": 661387519616,
+      "wall_ns": 15484676127
+    },
+    {
+      "span": "Prove:Commit:OOD",
+      "start_ns": 661395533903,
+      "end_ns": 701681349393,
+      "wall_ns": 40285815490
+    },
+    {
+      "span": "Prove:Commit",
+      "start_ns": 38759208196,
+      "end_ns": 701681386883,
+      "wall_ns": 662922178687
+    },
+    {
+      "span": "Prove:Prove bus:Bus grind{mu=29 bits=26}",
+      "start_ns": 701681422749,
+      "end_ns": 726159636592,
+      "wall_ns": 24478213843
+    }
+  ],
+  "unfinished_spans": [
+    {
+      "span": "Prove",
+      "start_ns": 16028054184
+    },
+    {
+      "span": "Prove:Prove bus",
+      "start_ns": 701681401159
+    },
+    {
+      "span": "Prove:Prove bus:Bus leaves",
+      "start_ns": 726159677789
+    }
+  ],
+  "events": [
+    {
+      "at_ns": 16028054184,
+      "span": "Prove",
+      "event": "new"
+    },
+    {
+      "at_ns": 16028093837,
+      "span": "Prove:Execute program",
+      "event": "new"
+    },
+    {
+      "at_ns": 27216054733,
+      "span": "Prove:Execute program",
+      "event": "close time.busy=11.2s time.idle=5.37\u00b5s"
+    },
+    {
+      "at_ns": 27216438324,
+      "span": "Prove:Build witness",
+      "event": "new"
+    },
+    {
+      "at_ns": 32026174834,
+      "span": "Prove:Build witness:Fill columns",
+      "event": "new"
+    },
+    {
+      "at_ns": 38569520730,
+      "span": "Prove:Build witness:Fill columns",
+      "event": "close time.busy=6.54s time.idle=39.4\u00b5s"
+    },
+    {
+      "at_ns": 38569570993,
+      "span": "Prove:Build witness:Build q_keccak",
+      "event": "new"
+    },
+    {
+      "at_ns": 38570325261,
+      "span": "Prove:Build witness:Build q_keccak",
+      "event": "close time.busy=747\u00b5s time.idle=6.73\u00b5s"
+    },
+    {
+      "at_ns": 38584621633,
+      "span": "Prove:Build witness",
+      "event": "close time.busy=11.4s time.idle=8.09\u00b5s"
+    },
+    {
+      "at_ns": 38759208196,
+      "span": "Prove:Commit",
+      "event": "new"
+    },
+    {
+      "at_ns": 38864356667,
+      "span": "Prove:Commit:NTT{kind=\"base encode\" log_domain=25 lanes=53}",
+      "event": "new"
+    },
+    {
+      "at_ns": 645902800460,
+      "span": "Prove:Commit:NTT{kind=\"base encode\" log_domain=25 lanes=53}",
+      "event": "close time.busy=607s time.idle=26.0\u00b5s"
+    },
+    {
+      "at_ns": 645902843489,
+      "span": "Prove:Commit:Merkle",
+      "event": "new"
+    },
+    {
+      "at_ns": 661387519616,
+      "span": "Prove:Commit:Merkle",
+      "event": "close time.busy=15.5s time.idle=6.81\u00b5s"
+    },
+    {
+      "at_ns": 661395533903,
+      "span": "Prove:Commit:OOD",
+      "event": "new"
+    },
+    {
+      "at_ns": 701681349393,
+      "span": "Prove:Commit:OOD",
+      "event": "close time.busy=40.3s time.idle=9.38\u00b5s"
+    },
+    {
+      "at_ns": 701681386883,
+      "span": "Prove:Commit",
+      "event": "close time.busy=663s time.idle=36.4\u00b5s"
+    },
+    {
+      "at_ns": 701681401159,
+      "span": "Prove:Prove bus",
+      "event": "new"
+    },
+    {
+      "at_ns": 701681422749,
+      "span": "Prove:Prove bus:Bus grind{mu=29 bits=26}",
+      "event": "new"
+    },
+    {
+      "at_ns": 726159636592,
+      "span": "Prove:Prove bus:Bus grind{mu=29 bits=26}",
+      "event": "close time.busy=24.5s time.idle=11.0\u00b5s"
+    },
+    {
+      "at_ns": 726159677789,
+      "span": "Prove:Prove bus:Bus leaves",
+      "event": "new"
+    }
+  ]
+}

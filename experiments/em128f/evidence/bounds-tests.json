@@ -1,0 +1,37 @@
+[
+  {
+    "test": "bounds-all-256-values",
+    "expected_accept": true,
+    "exit_code": 0,
+    "passed": true,
+    "elapsed_ns": 54383647
+  },
+  {
+    "test": "bounds-exponent-256",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 51862314
+  },
+  {
+    "test": "bounds-exponent-512",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 50714317
+  },
+  {
+    "test": "bounds-zero",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 51865579
+  },
+  {
+    "test": "bounds-high-limb",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 52275881
+  }
+]

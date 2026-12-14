@@ -1,0 +1,211 @@
+{
+  "scope": "partial-BAVC-seed-tree-parents-0-through-127",
+  "full_signature": false,
+  "scheme": "FAEST-EM-128f-v3",
+  "common_binding_hex": "fb0e121a0ca310ff3254935ec514098df1dc10d6e830dcfbad700549e878f825",
+  "source_sha256": "fdc165ba953a75d731c3f54174c5a46a3012c5d70f319bddf1e4576826e0c57f",
+  "proofs": [
+    {
+      "scope": "partial_BAVC_leaf_0",
+      "variant": "checked-paired-rounds-common-bytecode",
+      "vector": "kat",
+      "status": "partial_proof_verified",
+      "repeats": 1,
+      "cycles": 578027,
+      "compile_ns": 1682959075,
+      "witness_preparation_ns": 2518528,
+      "guest_exec_ns": 83510520,
+      "total_elapsed_ns": 46453193179,
+      "peak_process_rss_bytes": 768991232,
+      "sampled_peak_tree_rss_bytes": 769638400,
+      "cgroup_peak_bytes": 773836800,
+      "memory_limit_bytes": 8589934592,
+      "leaf_count": 1,
+      "partial_proof_bytes": 278472,
+      "final_proof_check_ns": 81294590,
+      "log_committed": 24,
+      "committed_stack_bytes": 106954752,
+      "bytecode_id": "dd387a890093f626f5d29d524805af9282832cb7fd7ed4945afb8e2af0e800f1",
+      "proof_sha256": "96ed85616bd56e2efa03beb399696ca8d644031ecaac2ba63b08d1c1a2ce5bfa",
+      "verification": "accepted_partial_only",
+      "notes": "Partial BAVC seed-tree only; envelope bytes include header/deferred claim; no full FAEST proof",
+      "leaf_proving_ns": 44583992664
+    },
+    {
+      "scope": "partial_BAVC_leaf_1",
+      "variant": "checked-paired-rounds-common-bytecode",
+      "vector": "kat",
+      "status": "partial_proof_verified",
+      "repeats": 1,
+      "cycles": 635133,
+      "compile_ns": 1624760621,
+      "witness_preparation_ns": 3065711,
+      "guest_exec_ns": 104195952,
+      "total_elapsed_ns": 57271113437,
+      "peak_process_rss_bytes": 1036115968,
+      "sampled_peak_tree_rss_bytes": 1037070336,
+      "cgroup_peak_bytes": 1044176896,
+      "memory_limit_bytes": 8589934592,
+      "leaf_count": 1,
+      "partial_proof_bytes": 261176,
+      "final_proof_check_ns": 77712012,
+      "log_committed": 25,
+      "committed_stack_bytes": 146800640,
+      "bytecode_id": "dd387a890093f626f5d29d524805af9282832cb7fd7ed4945afb8e2af0e800f1",
+      "proof_sha256": "a92f983305809a3b0e8e9f8248280bc87c059b5a65af66c3c98bdd602e36516b",
+      "verification": "accepted_partial_only",
+      "notes": "Partial BAVC seed-tree only; envelope bytes include header/deferred claim; no full FAEST proof",
+      "leaf_proving_ns": 55433395083
+    },
+    {
+      "scope": "partial_BAVC_recursive_root",
+      "variant": "checked-paired-rounds-common-bytecode",
+      "vector": "kat",
+      "status": "partial_proof_verified",
+      "repeats": 1,
+      "cycles": 413395,
+      "compile_ns": 1682677610,
+      "witness_preparation_ns": 1035054225,
+      "guest_exec_ns": 83219409,
+      "total_elapsed_ns": 61667772081,
+      "peak_process_rss_bytes": 790364160,
+      "sampled_peak_tree_rss_bytes": 790835200,
+      "cgroup_peak_bytes": 797376512,
+      "memory_limit_bytes": 8589934592,
+      "leaf_count": 2,
+      "partial_proof_bytes": 278504,
+      "final_proof_check_ns": 119794972,
+      "log_committed": 24,
+      "committed_stack_bytes": 106954752,
+      "bytecode_id": "dd387a890093f626f5d29d524805af9282832cb7fd7ed4945afb8e2af0e800f1",
+      "proof_sha256": "9407d7fc960a18a8582962a9ca7fb484dfa789bf7e626f8158d9d2975b456c4b",
+      "verification": "accepted_partial_only",
+      "notes": "Partial BAVC seed-tree only; envelope bytes include header/deferred claim; no full FAEST proof",
+      "recursive_aggregation_ns": 58727755398,
+      "claim_id": "15c8cf3c3a3687d2d5e83bc81231262279350932a484f0f7e3582eef263e075b"
+    }
+  ],
+  "sum_serial_process_wall_ns": 165392078697,
+  "sum_serial_process_wall_is_not_one_contiguous_run": true,
+  "input_preparation_ns": 23439472,
+  "final_verification": {
+    "deferred_bytecode_check_ns": 62575553,
+    "deferred_bytecode_evaluation": true,
+    "deferred_point_nonzero_coordinates": 23,
+    "end_tile": 2,
+    "final_envelope_bytes": 278504,
+    "full_signature": false,
+    "kind": "verification",
+    "public_input_hex": "15c8cf3c3a3687d2d5e83bc81231262279350932a484f0f7e3582eef263e075b",
+    "scope": "partial_BAVC_seed_tree",
+    "start_tile": 0,
+    "verification": "accepted",
+    "vm_check_ns": 69437360
+  },
+  "tests": [
+    {
+      "test": "tile-root-positive-final",
+      "expected_accept": true,
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_ns": 1891740986,
+      "rejection_inside_guest_required": false
+    },
+    {
+      "test": "tile-root-positive-exec",
+      "expected_accept": true,
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_ns": 2822910286,
+      "rejection_inside_guest_required": false
+    },
+    {
+      "test": "tile-root-reordered",
+      "expected_accept": false,
+      "exit_code": 1,
+      "passed": true,
+      "elapsed_ns": 2761551074,
+      "rejection_inside_guest_required": true
+    },
+    {
+      "test": "tile-root-mixed-message",
+      "expected_accept": false,
+      "exit_code": 1,
+      "passed": true,
+      "elapsed_ns": 2888104058,
+      "rejection_inside_guest_required": true
+    },
+    {
+      "test": "tile-root-changed-boundary",
+      "expected_accept": false,
+      "exit_code": 1,
+      "passed": true,
+      "elapsed_ns": 2734113057,
+      "rejection_inside_guest_required": true
+    },
+    {
+      "test": "tile-root-missing-child-proof",
+      "expected_accept": false,
+      "exit_code": 1,
+      "passed": true,
+      "elapsed_ns": 1761906354,
+      "rejection_inside_guest_required": true
+    },
+    {
+      "test": "tile-root-invalid-child-proof-scalar",
+      "expected_accept": false,
+      "exit_code": 1,
+      "passed": true,
+      "elapsed_ns": 1683091497,
+      "rejection_inside_guest_required": true
+    },
+    {
+      "test": "tile-root-wrong-expected-pk",
+      "expected_accept": false,
+      "exit_code": 1,
+      "passed": true,
+      "elapsed_ns": 1669639863,
+      "rejection_inside_guest_required": false
+    },
+    {
+      "test": "tile-root-wrong-expected-message",
+      "expected_accept": false,
+      "exit_code": 1,
+      "passed": true,
+      "elapsed_ns": 1673602644,
+      "rejection_inside_guest_required": false
+    },
+    {
+      "test": "tile-root-wrong-expected-signature",
+      "expected_accept": false,
+      "exit_code": 1,
+      "passed": true,
+      "elapsed_ns": 1729472135,
+      "rejection_inside_guest_required": false
+    },
+    {
+      "test": "tile-root-incomplete-coverage",
+      "expected_accept": false,
+      "exit_code": 1,
+      "passed": true,
+      "elapsed_ns": 1684364198,
+      "rejection_inside_guest_required": false
+    },
+    {
+      "test": "tile-root-corrupted-proof",
+      "expected_accept": false,
+      "exit_code": 1,
+      "passed": true,
+      "elapsed_ns": 1670732757,
+      "rejection_inside_guest_required": false
+    },
+    {
+      "test": "tile-root-full-signature-verifier",
+      "expected_accept": false,
+      "exit_code": 1,
+      "passed": true,
+      "elapsed_ns": 5036648398,
+      "rejection_inside_guest_required": false
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "scheme": "FAEST-EM-128f",
+  "reference_version": "3.0.4",
+  "kat_count": 0,
+  "source_sha256": "7bd5faedf89ac598991906eaa8445009e4c5d97cc8b1ac489e2478bac77d7df0",
+  "repositories": {
+    "leanvm": {
+      "commit": "05d8a464e96ee79132fdfc3ca9323ea6b427f76f"
+    },
+    "faest": {
+      "commit": "d2f15dd7ff570ec00adb5bf0ceec4296a7d2109f"
+    },
+    "leanfaest": {
+      "commit": "f8bb6337d1193f5a9cfe514d94dfcdb7499ba392"
+    }
+  },
+  "files": {
+    "kat.message.bin": {
+      "bytes": 33,
+      "sha256": "3eed63c9f5990c8e436e12f5765cbbba5d7b90b1297b9b0d7547b659bcc8af58"
+    },
+    "kat.pk.bin": {
+      "bytes": 32,
+      "sha256": "52a7d09094177ba60ad64bbae62f451f660452533895eb7daa8cd5affd9b8e18"
+    },
+    "kat.sig.bin": {
+      "bytes": 4170,
+      "sha256": "5ebde6560927f8f676a9152427e52c4d039cc20fbe9c6158ebd194de8515990e"
+    },
+    "independent.message.bin": {
+      "bytes": 61,
+      "sha256": "b25874f47954b53b1cb98dec6e19e47e6d10532531275c21cf5a988c932ab802"
+    },
+    "independent.pk.bin": {
+      "bytes": 32,
+      "sha256": "61b6fce904422172d5ea97f44a8f3fec0cfdbd69ab47033bf01eeb5e0518ef0f"
+    },
+    "independent.sig.bin": {
+      "bytes": 4170,
+      "sha256": "757245769b40274c2378c64355a9fc1a8cad2dd90515fce82fae76d9a3b4d15e"
+    }
+  }
+}
