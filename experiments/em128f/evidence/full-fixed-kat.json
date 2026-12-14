@@ -1,0 +1,8 @@
+{
+  "scope": "full-FAEST-verifier-candidate",
+  "preparation_ns": 791906872,
+  "source_sha256": "649405187462ef0e58a93b4325ce717287a38bdd805094d17786230942a60ef4",
+  "signature_sha256": "5ebde6560927f8f676a9152427e52c4d039cc20fbe9c6158ebd194de8515990e",
+  "pk_sha256": "52a7d09094177ba60ad64bbae62f451f660452533895eb7daa8cd5affd9b8e18",
+  "message_sha256": "3eed63c9f5990c8e436e12f5765cbbba5d7b90b1297b9b0d7547b659bcc8af58"
+}

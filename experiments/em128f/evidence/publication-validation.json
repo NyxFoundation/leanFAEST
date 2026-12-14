@@ -1,0 +1,679 @@
+{
+  "scope": "publication validation, distinct from historical benchmark",
+  "base": "dcea5b6bd4d5ff33246121bc18444f878fb87018",
+  "proof_generations": 0,
+  "full_signature_proof": "unmeasured",
+  "baseline": "unmeasured",
+  "dependency_revisions_checked": true,
+  "measured_guest_source_hashes_match": true,
+  "public_fixture_checks": 4,
+  "native_model_checks": 7,
+  "budget_checks": 8,
+  "rss_sampler_checks": 1,
+  "tests": {
+    "full_guest": {
+      "count": 11,
+      "status": "passed",
+      "records": [
+        {
+          "test": "full-fixed-kat",
+          "expected_accept": true,
+          "exit_code": 0,
+          "passed": true,
+          "elapsed_ns": 16352922329
+        },
+        {
+          "test": "full-fixed-independent",
+          "expected_accept": true,
+          "exit_code": 0,
+          "passed": true,
+          "elapsed_ns": 16338141767
+        },
+        {
+          "test": "full-fixed-negative-message",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 16231336442,
+          "native_reject": true,
+          "all_advice_recomputed": true,
+          "same_source_sha256": "649405187462ef0e58a93b4325ce717287a38bdd805094d17786230942a60ef4"
+        },
+        {
+          "test": "full-fixed-negative-pk-input",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 16334342616,
+          "native_reject": true,
+          "all_advice_recomputed": true,
+          "same_source_sha256": "649405187462ef0e58a93b4325ce717287a38bdd805094d17786230942a60ef4"
+        },
+        {
+          "test": "full-fixed-negative-pk-output",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 16269776818,
+          "native_reject": true,
+          "all_advice_recomputed": true,
+          "same_source_sha256": "649405187462ef0e58a93b4325ce717287a38bdd805094d17786230942a60ef4"
+        },
+        {
+          "test": "full-fixed-negative-signature",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 16259843723,
+          "native_reject": true,
+          "all_advice_recomputed": true,
+          "same_source_sha256": "649405187462ef0e58a93b4325ce717287a38bdd805094d17786230942a60ef4"
+        },
+        {
+          "test": "full-fixed-negative-signature-a1",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 16384580803,
+          "native_reject": true,
+          "all_advice_recomputed": true,
+          "same_source_sha256": "649405187462ef0e58a93b4325ce717287a38bdd805094d17786230942a60ef4"
+        },
+        {
+          "test": "full-fixed-advice-qraw-0",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 16133184295
+        },
+        {
+          "test": "full-fixed-advice-qraw-10799",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 16043637991
+        },
+        {
+          "test": "full-fixed-advice-v_tilde-63",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 16286796683
+        },
+        {
+          "test": "full-fixed-advice-a0_tilde-15",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 16286460388
+        }
+      ]
+    },
+    "bounds": {
+      "count": 5,
+      "status": "passed",
+      "records": [
+        {
+          "test": "bounds-all-256-values",
+          "expected_accept": true,
+          "exit_code": 0,
+          "passed": true,
+          "elapsed_ns": 54767198
+        },
+        {
+          "test": "bounds-exponent-256",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 47145688
+        },
+        {
+          "test": "bounds-exponent-512",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 52248736
+        },
+        {
+          "test": "bounds-zero",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 48790555
+        },
+        {
+          "test": "bounds-high-limb",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 51242855
+        }
+      ]
+    },
+    "shake_prefix_execution_only": {
+      "count": 36,
+      "status": "passed",
+      "records": [
+        {
+          "test": "shake-0-337",
+          "expected_accept": true,
+          "exit_code": 0,
+          "passed": true,
+          "elapsed_ns": 46192787
+        },
+        {
+          "test": "shake-1-337",
+          "expected_accept": true,
+          "exit_code": 0,
+          "passed": true,
+          "elapsed_ns": 43967872
+        },
+        {
+          "test": "shake-166-337",
+          "expected_accept": true,
+          "exit_code": 0,
+          "passed": true,
+          "elapsed_ns": 57991878
+        },
+        {
+          "test": "shake-167-337",
+          "expected_accept": true,
+          "exit_code": 0,
+          "passed": true,
+          "elapsed_ns": 55854074
+        },
+        {
+          "test": "shake-168-337",
+          "expected_accept": true,
+          "exit_code": 0,
+          "passed": true,
+          "elapsed_ns": 55554564
+        },
+        {
+          "test": "shake-169-337",
+          "expected_accept": true,
+          "exit_code": 0,
+          "passed": true,
+          "elapsed_ns": 60249856
+        },
+        {
+          "test": "shake-335-337",
+          "expected_accept": true,
+          "exit_code": 0,
+          "passed": true,
+          "elapsed_ns": 76430332
+        },
+        {
+          "test": "shake-336-337",
+          "expected_accept": true,
+          "exit_code": 0,
+          "passed": true,
+          "elapsed_ns": 74936343
+        },
+        {
+          "test": "keccak-all-lanes",
+          "expected_accept": true,
+          "exit_code": 0,
+          "passed": true,
+          "elapsed_ns": 45044094
+        },
+        {
+          "test": "keccak-lane-0",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 46091010
+        },
+        {
+          "test": "keccak-lane-127",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 48622686
+        },
+        {
+          "test": "keccak-lane-128",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 42810459
+        },
+        {
+          "test": "keccak-lane-135",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 46136775
+        },
+        {
+          "test": "keccak-lane-136",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 40927088
+        },
+        {
+          "test": "keccak-lane-151",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 43575263
+        },
+        {
+          "test": "keccak-lane-152",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 43642768
+        },
+        {
+          "test": "keccak-lane-167",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 49889432
+        },
+        {
+          "test": "keccak-lane-168",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 40885542
+        },
+        {
+          "test": "keccak-lane-183",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 44098696
+        },
+        {
+          "test": "keccak-lane-184",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 42974573
+        },
+        {
+          "test": "keccak-lane-199",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 41887335
+        },
+        {
+          "test": "prefix-kat",
+          "expected_accept": true,
+          "exit_code": 0,
+          "passed": true,
+          "elapsed_ns": 421106358
+        },
+        {
+          "test": "prefix-independent",
+          "expected_accept": true,
+          "exit_code": 0,
+          "passed": true,
+          "elapsed_ns": 432669809
+        },
+        {
+          "test": "message-0",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 434849260
+        },
+        {
+          "test": "pk-0",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 433098086
+        },
+        {
+          "test": "pk-16",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 430205277
+        },
+        {
+          "test": "signature-0",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 442087333
+        },
+        {
+          "test": "signature-4150",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 427568595
+        },
+        {
+          "test": "mu-0",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 425796463
+        },
+        {
+          "test": "mu-31",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 433245060
+        },
+        {
+          "test": "iv-15",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 438578290
+        },
+        {
+          "test": "commitment-31",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 432360988
+        },
+        {
+          "test": "byte-overflow",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 414748933
+        },
+        {
+          "test": "byte-high-limb",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 413827499
+        },
+        {
+          "test": "short-signature",
+          "expected_accept": false,
+          "exit_code": 1,
+          "passed": true,
+          "elapsed_ns": 423204453
+        },
+        {
+          "test": "invalid-signature-rebound-prefix-accepts",
+          "expected_accept": true,
+          "exit_code": 0,
+          "passed": true,
+          "elapsed_ns": 428398291
+        }
+      ]
+    },
+    "archived_partial_root": {
+      "count": 8,
+      "status": "passed",
+      "records": [
+        {
+          "name": "published-partial-accept",
+          "accepted": true,
+          "exit_code": 0,
+          "elapsed_ns": 1822106952,
+          "full_signature": false
+        },
+        {
+          "name": "published-partial-wrong-input-0",
+          "accepted": false,
+          "exit_code": 1,
+          "elapsed_ns": 1671994271,
+          "full_signature": false
+        },
+        {
+          "name": "published-partial-wrong-input-1",
+          "accepted": false,
+          "exit_code": 1,
+          "elapsed_ns": 1685631333,
+          "full_signature": false
+        },
+        {
+          "name": "published-partial-wrong-input-2",
+          "accepted": false,
+          "exit_code": 1,
+          "elapsed_ns": 1661852916,
+          "full_signature": false
+        },
+        {
+          "name": "published-partial-incomplete",
+          "accepted": false,
+          "exit_code": 1,
+          "elapsed_ns": 1655513444,
+          "full_signature": false
+        },
+        {
+          "name": "published-partial-reordered",
+          "accepted": false,
+          "exit_code": 1,
+          "elapsed_ns": 1179496077,
+          "full_signature": false
+        },
+        {
+          "name": "published-partial-corrupt",
+          "accepted": false,
+          "exit_code": 1,
+          "elapsed_ns": 1485920704,
+          "full_signature": false
+        },
+        {
+          "name": "published-full-verifier-rejection",
+          "accepted": false,
+          "exit_code": 1,
+          "elapsed_ns": 4629493630
+        }
+      ]
+    }
+  },
+  "final_partial_verification": {
+    "deferred_bytecode_check_ns": 58249446,
+    "deferred_bytecode_evaluation": true,
+    "deferred_point_nonzero_coordinates": 23,
+    "end_tile": 38,
+    "final_envelope_bytes": 278696,
+    "full_signature": false,
+    "kind": "verification",
+    "public_input_hex": "4ca7af3c517445ed669b82ed7396dfce62c82721364d350194058d868c1ad6f4",
+    "scope": "partial_BAVC_seed_tree_and_leaf_commitments",
+    "start_tile": 34,
+    "verification": "accepted",
+    "vm_check_ns": 73412671
+  },
+  "resource_records": [
+    {
+      "stage": "publication-bounds-tests",
+      "elapsed_ns": 309248572,
+      "kernel_peak_process_rss_bytes": 20516864,
+      "sampled_peak_tree_rss_bytes": 36564992,
+      "cgroup_peak_bytes": 31825920,
+      "cgroup_swap_peak_bytes": 0,
+      "cgroup_memory_max": "8589934592",
+      "cgroup_swap_max": "0",
+      "exit_code": 0
+    },
+    {
+      "stage": "publication-budget-unit",
+      "elapsed_ns": 41755925,
+      "kernel_peak_process_rss_bytes": 22241280,
+      "sampled_peak_tree_rss_bytes": 19791872,
+      "cgroup_peak_bytes": 14704640,
+      "cgroup_swap_peak_bytes": 0,
+      "cgroup_memory_max": "8589934592",
+      "cgroup_swap_max": "0",
+      "exit_code": 0
+    },
+    {
+      "stage": "publication-clippy",
+      "elapsed_ns": 10311527006,
+      "kernel_peak_process_rss_bytes": 288210944,
+      "sampled_peak_tree_rss_bytes": 342822912,
+      "cgroup_peak_bytes": 218767360,
+      "cgroup_swap_peak_bytes": 0,
+      "cgroup_memory_max": "8589934592",
+      "cgroup_swap_max": "0",
+      "exit_code": 0
+    },
+    {
+      "stage": "publication-dependencies",
+      "elapsed_ns": 103665781,
+      "kernel_peak_process_rss_bytes": 19369984,
+      "sampled_peak_tree_rss_bytes": 27459584,
+      "cgroup_peak_bytes": 21004288,
+      "cgroup_swap_peak_bytes": 0,
+      "cgroup_memory_max": "8589934592",
+      "cgroup_swap_max": "0",
+      "exit_code": 0
+    },
+    {
+      "stage": "publication-full-tests",
+      "elapsed_ns": 183051824822,
+      "kernel_peak_process_rss_bytes": 3076694016,
+      "sampled_peak_tree_rss_bytes": 3106693120,
+      "cgroup_peak_bytes": 3102515200,
+      "cgroup_swap_peak_bytes": 0,
+      "cgroup_memory_max": "8589934592",
+      "cgroup_swap_max": "0",
+      "exit_code": 0
+    },
+    {
+      "stage": "publication-measure-unit",
+      "elapsed_ns": 123894801,
+      "kernel_peak_process_rss_bytes": 20410368,
+      "sampled_peak_tree_rss_bytes": 43720704,
+      "cgroup_peak_bytes": 43159552,
+      "cgroup_swap_peak_bytes": 0,
+      "cgroup_memory_max": "8589934592",
+      "cgroup_swap_max": "0",
+      "exit_code": 0
+    },
+    {
+      "stage": "publication-native-build",
+      "elapsed_ns": 332231136,
+      "kernel_peak_process_rss_bytes": 35737600,
+      "sampled_peak_tree_rss_bytes": 60411904,
+      "cgroup_peak_bytes": 29970432,
+      "cgroup_swap_peak_bytes": 0,
+      "cgroup_memory_max": "8589934592",
+      "cgroup_swap_max": "0",
+      "exit_code": 0
+    },
+    {
+      "stage": "publication-native-independent",
+      "elapsed_ns": 1633474375,
+      "kernel_peak_process_rss_bytes": 16470016,
+      "sampled_peak_tree_rss_bytes": 6459392,
+      "cgroup_peak_bytes": 8003584,
+      "cgroup_swap_peak_bytes": 0,
+      "cgroup_memory_max": "8589934592",
+      "cgroup_swap_max": "0",
+      "exit_code": 0
+    },
+    {
+      "stage": "publication-native-kat",
+      "elapsed_ns": 1634963105,
+      "kernel_peak_process_rss_bytes": 16400384,
+      "sampled_peak_tree_rss_bytes": 6569984,
+      "cgroup_peak_bytes": 8617984,
+      "cgroup_swap_peak_bytes": 0,
+      "cgroup_memory_max": "8589934592",
+      "cgroup_swap_max": "0",
+      "exit_code": 0
+    },
+    {
+      "stage": "publication-partial-check",
+      "elapsed_ns": 15843330751,
+      "kernel_peak_process_rss_bytes": 686153728,
+      "sampled_peak_tree_rss_bytes": 709505024,
+      "cgroup_peak_bytes": 701251584,
+      "cgroup_swap_peak_bytes": 0,
+      "cgroup_memory_max": "8589934592",
+      "cgroup_swap_max": "0",
+      "exit_code": 0
+    },
+    {
+      "stage": "publication-prepare",
+      "elapsed_ns": 4041714151,
+      "kernel_peak_process_rss_bytes": 35594240,
+      "sampled_peak_tree_rss_bytes": 50298880,
+      "cgroup_peak_bytes": 35913728,
+      "cgroup_swap_peak_bytes": 0,
+      "cgroup_memory_max": "8589934592",
+      "cgroup_swap_max": "0",
+      "exit_code": 0
+    },
+    {
+      "stage": "publication-reference-unit",
+      "elapsed_ns": 205870022,
+      "kernel_peak_process_rss_bytes": 31825920,
+      "sampled_peak_tree_rss_bytes": 31821824,
+      "cgroup_peak_bytes": 20594688,
+      "cgroup_swap_peak_bytes": 0,
+      "cgroup_memory_max": "8589934592",
+      "cgroup_swap_max": "0",
+      "exit_code": 0
+    },
+    {
+      "stage": "publication-rust-build",
+      "elapsed_ns": 83511347,
+      "kernel_peak_process_rss_bytes": 32505856,
+      "sampled_peak_tree_rss_bytes": 31457280,
+      "cgroup_peak_bytes": 32436224,
+      "cgroup_swap_peak_bytes": 0,
+      "cgroup_memory_max": "8589934592",
+      "cgroup_swap_max": "0",
+      "exit_code": 0
+    },
+    {
+      "stage": "publication-shake-tests",
+      "elapsed_ns": 7542386206,
+      "kernel_peak_process_rss_bytes": 59842560,
+      "sampled_peak_tree_rss_bytes": 77492224,
+      "cgroup_peak_bytes": 71892992,
+      "cgroup_swap_peak_bytes": 0,
+      "cgroup_memory_max": "8589934592",
+      "cgroup_swap_max": "0",
+      "exit_code": 0
+    },
+    {
+      "stage": "publication-unit",
+      "elapsed_ns": 82987722,
+      "kernel_peak_process_rss_bytes": 26263552,
+      "sampled_peak_tree_rss_bytes": 26120192,
+      "cgroup_peak_bytes": 18767872,
+      "cgroup_swap_peak_bytes": 0,
+      "cgroup_memory_max": "8589934592",
+      "cgroup_swap_max": "0",
+      "exit_code": 0
+    }
+  ],
+  "clippy": "passed --all-targets -- -D warnings",
+  "independent_review": {
+    "bonsai2": "not_run: implementation_done unavailable",
+    "gemini-3.8-flash": "not_run: implementation_done unavailable"
+  },
+  "independently_unreviewed_scope": "all implementation, preparation, recursion, packaging and documentation",
+  "optional_nine_proof_wrapper": "not_run",
+  "packaging_findings_fixed": [
+    "nested Cargo workspace discovery and dependency exclusion",
+    "preserve executable mode when copying native runner",
+    "standalone CI uses pinned public intermediate-state fixtures",
+    "remove private orchestration identifier and preserve virtualenv PATH in optional guard"
+  ],
+  "coverage_percentage": "unmeasured",
+  "formal_verification": "not_performed",
+  "clean_export_checks": {
+    "status": "passed",
+    "scope": "staged public files only, no dependency/build/trace trees",
+    "fixture_tests": 4,
+    "native_model_tests": 7,
+    "budget_tests": 8,
+    "shell_syntax": "passed"
+  },
+  "self_review": "completed; no independent panel approval",
+  "resource_record_scope": "last successful invocation per stage; setup records may include cached builds"
+}

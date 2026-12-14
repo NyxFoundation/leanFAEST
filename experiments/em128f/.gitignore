@@ -1,0 +1,14 @@
+.deps/
+.venv/
+build/
+target/
+vendor/
+__pycache__/
+*.pyc
+guest/
+logs/
+out/
+inputs/*.json
+!inputs/manifest.json
+inputs/*negative*
+inputs/*mixed*

@@ -1,0 +1,202 @@
+[
+  {
+    "test": "boundary-test-final",
+    "expected_accept": true,
+    "exit_code": 0,
+    "passed": true,
+    "elapsed_ns": 1804285732,
+    "rejection_inside_guest_required": false
+  },
+  {
+    "test": "boundary-test-level2-exec",
+    "expected_accept": true,
+    "exit_code": 0,
+    "passed": true,
+    "elapsed_ns": 3420248951,
+    "rejection_inside_guest_required": false
+  },
+  {
+    "test": "boundary-test-phase-crossing",
+    "expected_accept": true,
+    "exit_code": 0,
+    "passed": true,
+    "elapsed_ns": 2823211446,
+    "rejection_inside_guest_required": false
+  },
+  {
+    "test": "boundary-test-level2-crossing",
+    "expected_accept": true,
+    "exit_code": 0,
+    "passed": true,
+    "elapsed_ns": 3193770585,
+    "rejection_inside_guest_required": false
+  },
+  {
+    "test": "boundary-test-level2-mixed-input",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 3227792889,
+    "rejection_inside_guest_required": true
+  },
+  {
+    "test": "boundary-test-level2-forged-boundary",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 3092499235,
+    "rejection_inside_guest_required": true
+  },
+  {
+    "test": "boundary-test-level2-missing-range",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 3080937874,
+    "rejection_inside_guest_required": true
+  },
+  {
+    "test": "boundary-test-reordered-level1",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 3551740941,
+    "rejection_inside_guest_required": true
+  },
+  {
+    "test": "boundary-test-mixed-input",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 3035254368,
+    "rejection_inside_guest_required": true
+  },
+  {
+    "test": "boundary-test-forged-boundary",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 2928767169,
+    "rejection_inside_guest_required": true
+  },
+  {
+    "test": "boundary-test-missing-range",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 2960441572,
+    "rejection_inside_guest_required": true
+  },
+  {
+    "test": "boundary-test-duplicated-range",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 3026964518,
+    "rejection_inside_guest_required": true
+  },
+  {
+    "test": "boundary-test-missing-child",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 2130078344,
+    "rejection_inside_guest_required": true
+  },
+  {
+    "test": "boundary-test-invalid-child",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 1851611281,
+    "rejection_inside_guest_required": true
+  },
+  {
+    "test": "boundary-test-fake-count",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 1807048736,
+    "rejection_inside_guest_required": true
+  },
+  {
+    "test": "boundary-test-fake-completion",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 1894894717,
+    "rejection_inside_guest_required": true
+  },
+  {
+    "test": "boundary-test-wrong-phase",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 1795057688,
+    "rejection_inside_guest_required": true
+  },
+  {
+    "test": "boundary-test-output-change",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 1849000961,
+    "rejection_inside_guest_required": true
+  },
+  {
+    "test": "boundary-test-uncleared-commitments",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 1703277712,
+    "rejection_inside_guest_required": true
+  },
+  {
+    "test": "boundary-test-wrong-pk",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 1689581979,
+    "rejection_inside_guest_required": false
+  },
+  {
+    "test": "boundary-test-wrong-message",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 1701418009,
+    "rejection_inside_guest_required": false
+  },
+  {
+    "test": "boundary-test-wrong-signature",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 1664165841,
+    "rejection_inside_guest_required": false
+  },
+  {
+    "test": "boundary-test-incomplete-range",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 1656543313,
+    "rejection_inside_guest_required": false
+  },
+  {
+    "test": "boundary-test-corrupt-root",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 1693707736,
+    "rejection_inside_guest_required": false
+  },
+  {
+    "test": "boundary-test-original-full-verifier",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 4904379734,
+    "rejection_inside_guest_required": false
+  }
+]

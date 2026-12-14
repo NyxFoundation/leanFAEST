@@ -1,0 +1,66 @@
+[
+  {
+    "test": "boundary-pretest-output",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 1863121666,
+    "rejection_inside_guest_required": true
+  },
+  {
+    "test": "boundary-pretest-uncleared",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 1878059993,
+    "rejection_inside_guest_required": true
+  },
+  {
+    "test": "boundary-pretest-position",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 1931415237,
+    "rejection_inside_guest_required": true
+  },
+  {
+    "test": "boundary-pretest-phase",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 1887078068,
+    "rejection_inside_guest_required": true
+  },
+  {
+    "test": "boundary-pretest-suffix",
+    "expected_accept": false,
+    "exit_code": 1,
+    "passed": true,
+    "elapsed_ns": 1712014275,
+    "rejection_inside_guest_required": true
+  },
+  {
+    "test": "boundary-pretest-mixed",
+    "expected_accept": true,
+    "exit_code": 0,
+    "passed": true,
+    "elapsed_ns": 1856126867,
+    "rejection_inside_guest_required": false
+  },
+  {
+    "test": "boundary-pretest-forged",
+    "expected_accept": true,
+    "exit_code": 0,
+    "passed": true,
+    "elapsed_ns": 1826250760,
+    "rejection_inside_guest_required": false
+  },
+  {
+    "test": "boundary-pretest-original-root",
+    "expected_accept": true,
+    "exit_code": 0,
+    "passed": true,
+    "elapsed_ns": 1763503582,
+    "rejection_inside_guest_required": false
+  }
+]

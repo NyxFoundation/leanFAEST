@@ -1,0 +1,41 @@
+{
+  "self_review": "completed; not independent approval",
+  "independent_review": [
+    {
+      "reviewer": "bonsai2",
+      "status": "not_run",
+      "reason": "implementation_done tool unavailable"
+    },
+    {
+      "reviewer": "gemini-3.8-flash",
+      "status": "not_run",
+      "reason": "implementation_done tool unavailable"
+    }
+  ],
+  "independently_unreviewed_scope": "all new boundary guest, profile reuse, preparation, recursive integration, budget guard and reporting changes",
+  "findings_fixed": [
+    "DSL unsupported comparison in const condition; replaced with supported equality",
+    "DSL branch-local after variable; moved final state assertion into each branch",
+    "shared CLI usage named the wrong runner; made the label profile-specific and preserved proof producer",
+    "diagnostic CSV rows initially shared the KAT label; distinguished changed-message and forged-state vectors"
+  ],
+  "tests": {
+    "preflight": 8,
+    "recursive": 25,
+    "budget_admission": 8,
+    "artifact_groups": 4,
+    "clippy": "passed -D warnings",
+    "full_fresh_wrapper": "not_run"
+  },
+  "all_proofs_share_one_source_and_producer": true,
+  "final_verification": "accepted with original expected binding, range34..38, and nontrivial deferred bytecode evaluation",
+  "source_hash": "81f96b2164bb54ca375081951fdc4a946af08ffaa2e67a5eb238c0296f225918",
+  "post_proof_host_change": "CLI usage labels only; final proof rechecked and full 25-case suite passed after rebuild",
+  "measured_budget_ns": 868412171015,
+  "proof_attempts": 9,
+  "formal_verification": "not_performed",
+  "combined_128bit_soundness_claim": false,
+  "coverage_percentage": "unmeasured",
+  "full_signature_proof": "unmeasured",
+  "baseline": "unmeasured"
+}

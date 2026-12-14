@@ -1,0 +1,50 @@
+[package]
+name = "faest-full-experiment"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+exclude = [".deps/leanvm"]
+
+[[bin]]
+name = "faest-run"
+path = "harness/src/main.rs"
+
+[[bin]]
+name = "field-map"
+path = "harness/src/field_map.rs"
+
+[[bin]]
+name = "identify-claim"
+path = "harness/src/identify_claim.rs"
+
+[[bin]]
+name = "tile-run"
+path = "harness/src/tile_main.rs"
+
+[[bin]]
+name = "boundary-run"
+path = "harness/src/boundary_main.rs"
+
+[dependencies]
+isa = { path = ".deps/leanvm/crates/isa" }
+verifier = { path = ".deps/leanvm/crates/verifier" }
+zkdsl_compiler = { path = ".deps/leanvm/crates/zkdsl_compiler" }
+stable_lean_vm_core = { path = ".deps/leanvm/crates/stable_prover/lean_vm_core" }
+stable_primitives = { path = ".deps/leanvm/crates/stable_prover/primitives" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing-subscriber = { version = "0.3", features = ["fmt"] }
+tracing = "0.1"
+stable_pcs = { path = ".deps/leanvm/crates/stable_prover/pcs" }
+fiat_shamir_prover = { path = ".deps/leanvm/crates/fiat_shamir_prover" }
+keccak256 = { path = ".deps/leanvm/crates/keccak256" }
+claims = { path = ".deps/leanvm/crates/claims" }
+lean_xmss = { path = ".deps/leanvm/crates/lean_xmss" }
+lean_sphincs = { path = ".deps/leanvm/crates/lean_sphincs" }
+lean_da = { path = ".deps/leanvm/crates/lean_da" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
