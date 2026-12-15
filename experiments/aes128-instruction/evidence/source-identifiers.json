@@ -1,0 +1,18 @@
+{
+  "leanvm_revision": "05d8a464e96ee79132fdfc3ca9323ea6b427f76f",
+  "leanfaest_base_revision": "3791fd9c1dd8aab98fa480e799599fe143dba2b8",
+  "transcript_identifier": "leanfaest-aes128-v1",
+  "source_sha256": {
+    "Cargo.lock": "9891276cd137470e2e3e2c06af4ef97de31006f8355e7524fa98837af771b995",
+    "Cargo.toml": "ce0325d64449fc4df606b0894027651ae181fa253e370b37afa091f31ca5f8dc",
+    "build.rs": "36a3b0b2659bd7e3f53fddbceb0158c6828a50b31ac10a3d774814699fe8db1f",
+    "src/main.rs": "0850a9ab3c403c51cfcfae24e0541bf22251917eea7938b6c023444be930e178",
+    "src/guest.rs": "62daa6319dea977af17ddb7f6c2e768d0197c4832c989bf32f5150ea5f0d1ad6",
+    "tools/paired_source.py": "3f47df066380883720f81c8805a228711df43cdaa9f5fd33aa9db8c9c5f0a028",
+    "patches/manifest.json": "bd72931a4260c7603b1650a09a3bc2d46bae251c903166aa18759801fdee3258",
+    "../em128f/dsl/aes_paired.py": "ea758485013ab0bdba86020c234282016f66024d2e8b95b9d20b9722a4fbe5c9",
+    "../em128f/dsl/key_schedule_paired.py": "f6d87fb36fbd1dd4ddd13a8c700678d80b76895621ef13330440614d2fe37e28",
+    "../em128f/dsl/prg.py": "a2cdfb9030f2ce25265d87b6de2bdd9134a475284878fa094d08fd78fdce239c",
+    "../em128f/tools/prepare_prg_guest.py": "bd683a673c53066be04be399b6598c2e973110c56674a3bc26cf5d44dd610bf2"
+  }
+}

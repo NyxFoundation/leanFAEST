@@ -1,0 +1,20 @@
+--- a/crates/stable_prover/lean_vm_core/src/cpu/trace.rs
++++ b/crates/stable_prover/lean_vm_core/src/cpu/trace.rs
+@@ -56,6 +56,7 @@
+ }
+ 
+ pub(crate) struct Trace {
++    pub(crate) aes: Vec<Xrow>,
+     pub(crate) xor: Vec<Xrow>,
+     pub(crate) mul: Vec<Xrow>,
+     pub(crate) set: Vec<Srow>,
+@@ -79,6 +80,9 @@
+             self.deref.len(),
+             self.jump.len(),
+             self.keccak.len(),
++            self.aes.len(),
++            10 * self.aes.len(),
++            6 * self.aes.len(),
+         ]
+     }
+ }

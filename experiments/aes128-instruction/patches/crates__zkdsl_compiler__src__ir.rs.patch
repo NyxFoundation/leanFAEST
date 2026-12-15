@@ -1,0 +1,14 @@
+--- a/crates/zkdsl_compiler/src/ir.rs
++++ b/crates/zkdsl_compiler/src/ir.rs
+@@ -41,6 +41,11 @@
+ 
+ #[derive(Clone, Debug)]
+ pub(crate) enum LOp {
++    Aes128Enc {
++        key: Off,
++        block: Off,
++        out: Off,
++    },
+     Set {
+         o: Off,
+         k: KVal,

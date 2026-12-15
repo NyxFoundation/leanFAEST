@@ -1,0 +1,304 @@
+--- /dev/null
++++ b/crates/verifier/src/layout/aes128.rs
+@@ -0,0 +1,301 @@
++//! Experimental AES-128 opcode, round and byte-packing tables.
++//! Internal tuples carry (pc, fp, bytecode access count), not a prover-chosen ID.
++
++use super::{E, Flushes, Form, Table, col, constant, prod};
++use std::sync::OnceLock;
++
++pub const OP_WIDTH: usize = 15;
++pub const ROUND_WIDTH: usize = 241;
++pub const PACK_WIDTH: usize = 71;
++pub const FLAGS: usize = 3;
++pub const STATE: usize = 13;
++pub const KEY: usize = 29;
++pub const SUB: usize = 45;
++pub const INV: usize = 61;
++pub const BITS: usize = 7;
++pub const RCON: [u8; 10] = [1, 2, 4, 8, 16, 32, 64, 128, 27, 54];
++pub const BASIS: [u64; 8] = [
++    1,
++    233317187178767958,
++    5847396588373319944,
++    909273441170553857,
++    13425015913296524956,
++    13413663147086793287,
++    5077413140227349505,
++    4906863661133905360,
++];
++pub const AFFINE: [u64; 8] = [
++    5847396588373319945,
++    909273441170553856,
++    1052029157740814602,
++    16933754119322725198,
++    5990295093268380674,
++    1,
++    1537792354547671042,
++    1917413492442809998,
++];
++const PACK_TAG: u64 = 8;
++const KEY_TAG: u64 = 32;
++const STATE_TAG: u64 = 64;
++const DUMMY_TAG: u64 = 128;
++
++pub fn embed(byte: u8) -> E {
++    E::new((0..8).filter(|b| byte >> b & 1 != 0).fold(0, |v, b| v ^ BASIS[b]), 0)
++}
++
++fn c(value: u64) -> Form {
++    constant(E::new(value, 0))
++}
++fn v(column: usize) -> Form {
++    col(column, 0)
++}
++fn scaled(form: &Form, weight: E) -> Form {
++    let mut out = Form::default();
++    out.add_scaled(form, weight);
++    out
++}
++fn sum(forms: impl IntoIterator<Item = Form>) -> Form {
++    Form::sum(forms)
++}
++
++fn times(a: &Form, b: &Form) -> Form {
++    let mut out = Form::default();
++    for (x, cx) in a.terms() {
++        for (y, cy) in b.terms() {
++            let mut monomial = [x, y].concat();
++            assert!(monomial.len() <= 2, "AES identities must be quadratic");
++            monomial.sort_unstable();
++            out.add_scaled(&Form::term(monomial, cx * cy), E::ONE);
++        }
++    }
++    out
++}
++
++fn one_hot(start: usize, count: usize) -> Vec<Form> {
++    let mut forms = vec![c(1) + sum((start..start + count).map(v))];
++    for i in start..start + count {
++        forms.push(prod(i, i, 0) + v(i));
++        for j in i + 1..start + count {
++            forms.push(prod(i, j, 0));
++        }
++    }
++    forms
++}
++
++fn sbox_output(index: usize) -> Form {
++    constant(embed(0x63)) + sum((0..8).map(|j| scaled(&v(INV + 9 * index + j), E::new(AFFINE[j], 0))))
++}
++
++pub fn next_key() -> Vec<Form> {
++    let rcon = sum(RCON
++        .into_iter()
++        .enumerate()
++        .map(|(r, byte)| scaled(&v(FLAGS + r), embed(byte))));
++    let mut out: Vec<Form> = (0..4).map(|j| v(KEY + j) + sbox_output(16 + j)).collect();
++    out[0] = out[0].clone() + rcon;
++    for j in 4..16 {
++        out.push(v(KEY + j) + out[j - 4].clone());
++    }
++    out
++}
++
++pub fn next_state() -> Vec<Form> {
++    let shifted: Vec<Form> = (0..16)
++        .map(|j| sbox_output(4 * ((j / 4 + j % 4) % 4) + j % 4))
++        .collect();
++    let key = next_key();
++    (0..16)
++        .map(|j| {
++            let column = 4 * (j / 4);
++            let mixed = sum((0..4).map(|k| {
++                let coefficient = [2, 3, 1, 1][k];
++                scaled(&shifted[column + (j % 4 + k) % 4], embed(coefficient))
++            }));
++            mixed.clone() + times(&v(FLAGS + 9), &(mixed + shifted[j].clone())) + key[j].clone()
++        })
++        .collect()
++}
++
++fn round_constraints() -> Vec<Form> {
++    let mut forms = one_hot(FLAGS, 10);
++    for j in 0..16 {
++        forms.push(v(SUB + j) + v(STATE + j) + prod(FLAGS, KEY + j, 0));
++    }
++    for s in 0..20 {
++        let x = if s < 16 { SUB + s } else { KEY + 12 + (s - 16 + 1) % 4 };
++        let y = INV + 9 * s;
++        let zero = y + 8;
++        forms.extend([prod(x, y, 0) + c(1) + v(zero), prod(x, zero, 0), prod(y, zero, 0)]);
++        for j in 0..7 {
++            forms.push(prod(y + j, y + j, 0) + v(y + j + 1));
++        }
++        forms.push(prod(y + 7, y + 7, 0) + v(y));
++    }
++    forms
++}
++
++fn tuple(tag: u64, id: [usize; 3], round: Form, half: Form, bytes: Vec<Form>) -> Vec<Form> {
++    [vec![c(tag)], id.map(v).to_vec(), vec![round, half], bytes].concat()
++}
++
++fn dummy() -> Vec<Form> {
++    vec![c(DUMMY_TAG)]
++}
++
++fn gated(flag: &Form, tuple: Vec<Form>) -> Vec<Form> {
++    tuple
++        .into_iter()
++        .enumerate()
++        .map(|(j, value)| {
++            if j == 0 {
++                c(DUMMY_TAG) + times(flag, &(value + c(DUMMY_TAG)))
++            } else {
++                times(flag, &value)
++            }
++        })
++        .collect()
++}
++
++fn round_flushes() -> Flushes {
++    let mut flushes = Flushes::default();
++    let step = |offset| sum((0..10).map(|r| col(FLAGS + r, (r + offset) as u64)));
++    for (base, tag, output) in [(STATE, STATE_TAG, next_state()), (KEY, KEY_TAG, next_key())] {
++        for half in 0..2 {
++            let input = (base + 8 * half..base + 8 * half + 8).map(v).collect();
++            let out = output[8 * half..8 * half + 8]
++                .iter()
++                .map(|x| {
++                    if tag == KEY_TAG {
++                        times(&(c(1) + v(FLAGS + 9)), x)
++                    } else {
++                        x.clone()
++                    }
++                })
++                .collect();
++            flushes.pair(
++                tuple(tag, [0, 1, 2], step(1), c(half as u64), out),
++                tuple(tag, [0, 1, 2], step(0), c(half as u64), input),
++            );
++        }
++    }
++    flushes
++}
++
++fn pack_bytes() -> Vec<Form> {
++    (0..8)
++        .map(|byte| sum((0..8).map(|bit| scaled(&v(BITS + 8 * byte + bit), E::new(BASIS[bit], 0)))))
++        .collect()
++}
++
++fn pack_flushes() -> Flushes {
++    let mut flushes = Flushes::default();
++    let raw = sum((0..64).map(|bit| col(BITS + bit, bit as u64)));
++    let kind = v(3) + col(4, 1) + col(5, 2);
++    flushes.pair(
++        dummy(),
++        [vec![c(PACK_TAG)], [0, 1, 2].map(v).to_vec(), vec![kind, v(6), raw]].concat(),
++    );
++    let bytes = pack_bytes();
++    let mut begin = tuple(KEY_TAG, [0, 1, 2], c(1), v(6), bytes.clone());
++    // The first coordinate selects key versus plaintext; the output row emits a dummy.
++    begin[0] =
++        scaled(&v(3), E::new(KEY_TAG, 0)) + scaled(&v(4), E::new(STATE_TAG, 0)) + scaled(&v(5), E::new(DUMMY_TAG, 0));
++    for value in &mut begin[1..] {
++        *value = times(&(c(1) + v(5)), value);
++    }
++    let end = gated(&v(5), tuple(STATE_TAG, [0, 1, 2], c(1 << 10), v(6), bytes));
++    flushes.pair(begin, end);
++    flushes.pair(
++        dummy(),
++        gated(&v(5), tuple(KEY_TAG, [0, 1, 2], c(1 << 10), v(6), vec![c(0); 8])),
++    );
++    flushes
++}
++
++fn op_flushes() -> Flushes {
++    let mut flushes = Flushes::default();
++    flushes.state_step(0, 1);
++    flushes.bytecode(0, 14, super::OP_AES128, vec![v(2), v(3), v(4)]);
++    for j in 0..3 {
++        flushes.memory(prod(1, 2 + j, 0), 11 + j, &[v(5 + 2 * j), v(6 + 2 * j)]);
++        for half in 0..2 {
++            let request = [
++                vec![c(PACK_TAG)],
++                [0, 1, 14].map(v).to_vec(),
++                vec![c(1 << j), c(half as u64), v(5 + 2 * j + half)],
++            ]
++            .concat();
++            flushes.pair(request, dummy());
++        }
++    }
++    flushes
++}
++
++pub struct Spec {
++    pub columns: Vec<String>,
++    pub constraints: Vec<Form>,
++    pub flushes: Flushes,
++    pub padding: Vec<E>,
++}
++
++fn round_padding() -> Vec<E> {
++    let mut row = vec![E::ZERO; ROUND_WIDTH];
++    row[FLAGS] = E::ONE;
++    for s in 0..20 {
++        row[INV + 9 * s + 8] = E::ONE;
++    }
++    row
++}
++
++pub fn spec(which: usize) -> &'static Spec {
++    static SPECS: OnceLock<[Spec; 3]> = OnceLock::new();
++    &SPECS.get_or_init(|| {
++        let mut op_names: Vec<String> = (0..OP_WIDTH).map(|j| format!("aes_op_{j}")).collect();
++        for (j, name) in op_names.iter_mut().enumerate().skip(11) {
++            *name = format!("cnt_{j}");
++        }
++        let mut pack_pad = vec![E::ZERO; PACK_WIDTH];
++        pack_pad[3] = E::ONE;
++        let mut pack_constraints = one_hot(3, 3);
++        pack_constraints.push(prod(6, 6, 0) + v(6));
++        pack_constraints.extend((BITS..PACK_WIDTH).map(|j| prod(j, j, 0) + v(j)));
++        [
++            Spec {
++                columns: op_names,
++                constraints: vec![],
++                flushes: op_flushes(),
++                padding: vec![E::ZERO; OP_WIDTH],
++            },
++            Spec {
++                columns: (0..ROUND_WIDTH).map(|j| format!("aes_round_{j}")).collect(),
++                constraints: round_constraints(),
++                flushes: round_flushes(),
++                padding: round_padding(),
++            },
++            Spec {
++                columns: (0..PACK_WIDTH).map(|j| format!("aes_pack_{j}")).collect(),
++                constraints: pack_constraints,
++                flushes: pack_flushes(),
++                padding: pack_pad,
++            },
++        ]
++    })[which]
++}
++
++fn evaluate(which: usize, row: &[E]) -> Vec<E> {
++    spec(which).constraints.iter().map(|f| f.evaluate(row)).collect()
++}
++
++pub fn tables() -> Vec<Table> {
++    type ConstraintFn = fn(&[E]) -> Vec<E>;
++    let evaluate: [ConstraintFn; 3] = [|v| evaluate(0, v), |v| evaluate(1, v), |v| evaluate(2, v)];
++    (0..3)
++        .map(|which| Table {
++            opcode: super::OP_AES128 + which,
++            columns: spec(which).columns.clone(),
++            padding: spec(which).padding.clone(),
++            flushes: spec(which).flushes.clone(),
++            constraints: evaluate[which],
++        })
++        .collect()
++}

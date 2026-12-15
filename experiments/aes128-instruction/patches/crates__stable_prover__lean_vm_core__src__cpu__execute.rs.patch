@@ -1,0 +1,40 @@
+--- a/crates/stable_prover/lean_vm_core/src/cpu/execute.rs
++++ b/crates/stable_prover/lean_vm_core/src/cpu/execute.rs
+@@ -511,6 +511,7 @@
+         (Vec::new(), Vec::new(), Vec::new(), Vec::new(), Vec::new(), Vec::new());
+     // Each KECCAK row's input lanes.
+     let mut keccak_inputs = Vec::new();
++    let mut aes = Vec::new();
+     let (mut pc, mut fp) = (0u32, 0u32);
+     let mut steps = 0usize;
+     loop {
+@@ -583,6 +584,21 @@
+                 } else {
+                     mul.push(row)
+                 }
++                pc += 1;
++            }
++            Op::Aes128Enc { key, block, out } => {
++                let (ka, ba, oa) = (at(fp, key)?, at(fp, block)?, at(fp, out)?);
++                let (k, b) = (m.read(ka), m.read(ba));
++                let encrypted = isa::aes128::encrypt(verifier::E::new(k.c0, k.c1), verifier::E::new(b.c0, b.c1));
++                m.put(oa, F128::new(encrypted.c0, encrypted.c1)).map_err(fail)?;
++                aes.push(Xrow {
++                    pc,
++                    fp,
++                    ra: m.bump_access_count(ka),
++                    rb: m.bump_access_count(ba),
++                    rc: m.bump_access_count(oa),
++                    bytecode_read,
++                });
+                 pc += 1;
+             }
+             Op::Set { o, k } => {
+@@ -736,6 +752,7 @@
+         jump,
+         keccak,
+         keccak_inputs,
++        aes,
+         bytecode_count,
+         counts,
+     };

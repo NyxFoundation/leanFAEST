@@ -1,0 +1,28 @@
+{
+  "stage": "guest-tests",
+  "command": [
+    "cargo",
+    "test",
+    "--release",
+    "--locked",
+    "-j1",
+    "--",
+    "--test-threads=1"
+  ],
+  "status": "completed",
+  "clock": "monotonic_ns",
+  "tree_sample_interval_ms": 20,
+  "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4061380-i75313951.service",
+  "cgroup_peak_bytes": 301383680,
+  "cgroup_swap_peak_bytes": 0,
+  "cgroup_memory_max": "8589934592",
+  "cgroup_swap_max": "0",
+  "elapsed_ns": 49908269692,
+  "sampled_peak_tree_rss_bytes": 431943680,
+  "monitor_pid": 4061381,
+  "command_pid": 4061394,
+  "exit_code": 0,
+  "kernel_peak_process_rss_bytes": 410316800,
+  "user_cpu_seconds": 49.200501,
+  "system_cpu_seconds": 0.7683749999999999
+}

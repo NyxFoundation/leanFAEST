@@ -1,0 +1,30 @@
+--- a/crates/stable_prover/lean_vm_core/src/tables.rs
++++ b/crates/stable_prover/lean_vm_core/src/tables.rs
+@@ -13,6 +13,8 @@
+ //! indicator as the one identity any table has. Every identity is `K`-valued,
+ //! so a relation on machine words is written out lane by lane. A table hands its
+ //! identities to the table sumcheck as a degree-2 form (`Table::constraint`).
++
++pub(crate) mod aes128;
+ 
+ use crate::constraints::Form;
+ use crate::cpu::{Drow, Jrow, Krow, Memory, Op, Srow, Trace};
+@@ -310,6 +312,9 @@
+         &DerefTable,
+         &JumpTable,
+         &KeccakTable,
++        &aes128::AesTable(0),
++        &aes128::AesTable(1),
++        &aes128::AesTable(2),
+     ]
+ }
+ 
+@@ -892,7 +897,7 @@
+         let mut stacked = [0u64; 1 << verifier::layout::BUS_BITS];
+         stacked[3] = OP_XOR.0;
+         let bytecode = Bytecode::new(&stacked).expect("a one-instruction program");
+-        let layout = build_layout(&bytecode, 1, &[1; N_TABLES]).expect("the least sizes are valid");
++        let layout = build_layout(&bytecode, 1, &[1, 1, 1, 1, 1, 1, 1, 10, 6]).expect("the least sizes are valid");
+         [layout.push, layout.pull, layout.count]
+     }
+ 

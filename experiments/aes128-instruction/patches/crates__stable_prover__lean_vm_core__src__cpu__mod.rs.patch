@@ -1,0 +1,44 @@
+--- a/crates/stable_prover/lean_vm_core/src/cpu/mod.rs
++++ b/crates/stable_prover/lean_vm_core/src/cpu/mod.rs
+@@ -154,9 +154,19 @@
+         total_committed: layout.committed_size(),
+         memory_used: exec.mem_used,
+     };
+-    let mut w = crate::stage!("Build witness", || build(program, &exec, layout));
++    let w = crate::stage!("Build witness", || build(program, &exec, layout));
+     drop(exec);
+-
++    prove_built(program, public_input, log_inv_rate, log_mem, stats, w)
++}
++
++fn prove_built(
++    program: &Program,
++    public_input: [F128; 2],
++    log_inv_rate: usize,
++    log_mem: usize,
++    stats: Stats,
++    mut w: Witness,
++) -> Result<(Vec<u8>, Stats), ProveError> {
+     // The statement, the program's IV and the public input, seeds the transcript; the sizes and the commitment come
+     // before any challenge.
+     let mut ps = ProverState::new(
+@@ -575,7 +585,11 @@
+         let jumping = program(Op::Jump { oc: 1, od: 2, of: 1 });
+         let exec = execute(&jumping, &[], pi).expect("the run halts in the final state");
+         assert_eq!(exec.cycles, 5, "three SETs and both JUMPs, the last slot's included");
+-        assert_eq!(exec.rows(), [0, 0, 3, 0, 2, 0], "XOR, MUL, SET, DEREF, JUMP, KECCAK");
++        assert_eq!(
++            exec.rows(),
++            [0, 0, 3, 0, 2, 0, 0, 0, 0],
++            "XOR, MUL, SET, DEREF, JUMP, KECCAK"
++        );
+         let (proof, _) = prove(&jumping, &[], pi, crate::pcs::TEST_LOG_INV_RATE).unwrap();
+         verify(&jumping, &pi, &proof).expect("the verifier accepts the run");
+ 
+@@ -587,3 +601,6 @@
+         assert!(matches!(err.fault, Fault::HaltOutsideMain { fp: 1 }), "{err}");
+     }
+ }
++
++#[cfg(test)]
++pub(crate) mod aes128_tests;

@@ -1,0 +1,197 @@
+--- /dev/null
++++ b/crates/stable_prover/lean_vm_core/src/cpu/aes128_tests.rs
+@@ -0,0 +1,194 @@
++use super::*;
++use std::collections::HashMap;
++use verifier::layout::{OP_AES_PACK, OP_AES_ROUND, OP_AES128, aes128 as a};
++
++fn program() -> (Program, [F128; 2]) {
++    let pi = [
++        F128::new(0x0706050403020100, 0x0f0e0d0c0b0a0908),
++        F128::new(0x7766554433221100, 0xffeeddccbbaa9988),
++    ];
++    let pairs = [(0, 1), (1, 0), (0, 0)];
++    let mut prog = Vec::new();
++    for (j, &(key, block)) in pairs.iter().enumerate() {
++        prog.push(Op::Aes128Enc {
++            key,
++            block,
++            out: 2 + j as u32,
++        });
++        let output = isa::aes128::encrypt(to_scalar(&pi[key as usize]), to_scalar(&pi[block as usize]));
++        prog.push(Op::Set {
++            o: 2 + j as u32,
++            k: output,
++        });
++    }
++    while prog.len() < 8 {
++        prog.push(Op::Set {
++            o: 5,
++            k: verifier::E::ZERO,
++        });
++    }
++    (
++        isa::CompiledProgram {
++            prog,
++            hints: HashMap::new(),
++            main_frame: 6,
++            fn_ranges: vec![],
++            src_lines: vec![],
++        }
++        .into(),
++        pi,
++    )
++}
++
++fn witness(program: &Program, pi: [F128; 2]) -> (Witness, Stats, usize) {
++    let exec = execute(program, &[], pi).unwrap();
++    let log_mem = exec.mem.len().ilog2() as usize;
++    let layout = layout_of(program.prog.len().ilog2() as usize, log_mem, exec.rows());
++    let stats = Stats {
++        cycles: exec.cycles,
++        table_heights: exec.rows(),
++        total_committed: layout.committed_size(),
++        memory_used: exec.mem_used,
++    };
++    (build(program, &exec, layout), stats, log_mem)
++}
++
++fn at(w: &Witness, table: usize, column: usize, row: usize) -> usize {
++    w.layout.window(GLOBAL_COLUMN_BASES[table] + column).0 + row
++}
++
++fn reject(label: &str, mutate: impl FnOnce(&mut Witness)) {
++    let (program, pi) = program();
++    let (mut w, stats, log_mem) = witness(&program, pi);
++    mutate(&mut w);
++    let (proof, _) = prove_built(&program, pi, 1, log_mem, stats, w).unwrap();
++    let error = verify(&program, &pi, &proof).expect_err(label);
++    eprintln!("AES verifier rejected {label}: {error}");
++}
++
++#[test]
++fn should_verify_multiple_calls_and_reordered_internal_rows() {
++    let (program, pi) = program();
++    let (mut w, stats, log_mem) = witness(&program, pi);
++    for table in [OP_AES_ROUND, OP_AES_PACK] {
++        for column in 0..TABLE_WIDTHS[table] {
++            let (start, end) = (
++                at(&w, table, column, 0),
++                at(&w, table, column, w.layout.rows[table] - 1),
++            );
++            w.q.swap(start, end);
++        }
++    }
++    let (proof, _) = prove_built(&program, pi, 1, log_mem, stats, w).unwrap();
++    let summary = verifier::verify_execution(program.bytecode(), &public_input_bytes(&pi), &proof).unwrap();
++    assert!(summary.stacked_claims <= 512);
++    eprintln!("AES actual stacked claims: {}", summary.stacked_claims);
++    for lane in 0..2 {
++        let mut bad = pi;
++        bad[lane] += F128::ONE;
++        assert!(verify(&program, &bad, &proof).is_err());
++    }
++    assert!(verify(&program, &pi, &proof[..proof.len() - 1]).is_err());
++    let mut bad = proof.clone();
++    bad[proof.len() / 2] ^= 1;
++    assert!(verify(&program, &pi, &bad).is_err());
++    for table in [OP_AES_ROUND, OP_AES_PACK] {
++        let mut bad = proof.clone();
++        bad[16 * (1 + table)] ^= 1;
++        assert!(verifier::verify_execution(program.bytecode(), &public_input_bytes(&pi), &bad).is_err());
++    }
++}
++
++#[test]
++fn should_reject_mutated_round_key_sbox_order_identity_and_padding() {
++    for (label, column, row) in [
++        ("round state", a::STATE, 4),
++        ("expanded key", a::KEY, 5),
++        ("initial AddRoundKey", a::SUB, 0),
++        ("state S-box inverse", a::INV, 1),
++        ("key S-box inverse", a::INV + 9 * 16, 3),
++        ("subfield square", a::INV + 4, 2),
++        ("zero inverse selector", a::INV + 8, 0),
++        ("round selector", a::FLAGS + 3, 3),
++        ("final round flag", a::FLAGS + 9, 9),
++        ("call pc", 0, 4),
++        ("call fp", 1, 4),
++        ("call access count", 2, 4),
++        ("padding row", a::INV, 31),
++    ] {
++        reject(label, |w| {
++            let index = at(w, OP_AES_ROUND, column, row);
++            w.q[index] += F64::ONE;
++        });
++    }
++    reject("multi-hot selector", |w| {
++        for round in [1, 2] {
++            let index = at(w, OP_AES_ROUND, a::FLAGS + round, 0);
++            w.q[index] = F64::ONE;
++        }
++    });
++    reject("cross-call round splice", |w| {
++        for row in 0..10 {
++            for column in 0..3 {
++                let (left, right) = (at(w, OP_AES_ROUND, column, row), at(w, OP_AES_ROUND, column, row + 10));
++                w.q.swap(left, right);
++            }
++        }
++    });
++}
++
++#[test]
++fn should_reject_input_output_memory_and_packing_mutations() {
++    for (label, table, column, row) in [
++        ("nonboolean pack bit", OP_AES_PACK, a::BITS, 0),
++        ("key packing", OP_AES_PACK, a::BITS + 3, 0),
++        ("block packing", OP_AES_PACK, a::BITS + 9, 2),
++        ("ciphertext packing", OP_AES_PACK, a::BITS + 7, 4),
++        ("limb order", OP_AES_PACK, 6, 0),
++        ("packing role", OP_AES_PACK, 3, 0),
++        ("opcode key value", OP_AES128, 5, 0),
++        ("opcode block value", OP_AES128, 8, 0),
++        ("opcode ciphertext", OP_AES128, 9, 0),
++        ("opcode output address", OP_AES128, 4, 0),
++        ("opcode bytecode count", OP_AES128, 14, 0),
++        ("pack padding", OP_AES_PACK, a::BITS, 31),
++    ] {
++        reject(label, |w| {
++            let index = at(w, table, column, row);
++            w.q[index] += F64(2);
++        });
++    }
++    reject("memory output", |w| {
++        let index = w.layout.window(MEMORY_0).0 + 2;
++        w.q[index] += F64::ONE;
++    });
++}
++
++#[test]
++fn should_reject_a_coherent_aes_trace_with_key_detached_from_vm_memory() {
++    reject("coherent wrong-key AES trace", |w| {
++        let mut data: Vec<verifier::E> = (0..a::OP_WIDTH)
++            .map(|column| verifier::E::new(w.q[at(w, OP_AES128, column, 0)].0, 0))
++            .collect();
++        data[5] += verifier::E::ONE;
++        let output = isa::aes128::encrypt(
++            verifier::E::new(data[5].c0, data[6].c0),
++            verifier::E::new(data[7].c0, data[8].c0),
++        );
++        data[9] = verifier::E::new(output.c0, 0);
++        data[10] = verifier::E::new(output.c1, 0);
++        let tables = [
++            (OP_AES128, vec![data.clone()]),
++            (OP_AES_ROUND, crate::tables::aes128::rounds(&data)),
++            (OP_AES_PACK, crate::tables::aes128::packing(&data)),
++        ];
++        for (table, rows) in tables {
++            for (row, values) in rows.iter().enumerate() {
++                for (column, value) in values.iter().enumerate() {
++                    let index = at(w, table, column, row);
++                    w.q[index] = F64(value.c0);
++                }
++            }
++        }
++    });
++}

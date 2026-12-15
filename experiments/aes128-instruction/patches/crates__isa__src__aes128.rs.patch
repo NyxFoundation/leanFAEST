@@ -1,0 +1,25 @@
+--- /dev/null
++++ b/crates/isa/src/aes128.rs
+@@ -0,0 +1,22 @@
++//! Executor semantics. The proof's independent algebraic tables constrain this result.
++use aes::{
++    Aes128,
++    cipher::{BlockEncrypt, KeyInit},
++};
++use verifier::E;
++
++pub fn bytes(value: E) -> [u8; 16] {
++    (u128::from(value.c0) | (u128::from(value.c1) << 64)).to_le_bytes()
++}
++
++pub fn word(bytes: [u8; 16]) -> E {
++    let value = u128::from_le_bytes(bytes);
++    E::new(value as u64, (value >> 64) as u64)
++}
++
++pub fn encrypt(key: E, block: E) -> E {
++    let cipher = Aes128::new(&bytes(key).into());
++    let mut output = bytes(block).into();
++    cipher.encrypt_block(&mut output);
++    word(output.into())
++}

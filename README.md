@@ -4,6 +4,10 @@ An experimental FAEST verifier and claim-type investigation for leanVM. The curr
 implementation targets **FAEST-EM-128f v3** with checked paired-row AES lookups,
 SHAKE128 and the original reference parameters. It makes no ISA changes.
 
+A separate [AES128_ENC prototype](experiments/aes128-instruction/README.md) carries
+a local leanVM opcode patch and proves single-block AES with the stable prover.
+It is not integrated into the complete signature guest.
+
 **The complete signature predicate executes; a complete FAEST proof is still missing.**
 Native verification, guest execution, verified partial proofs and failed full-proof
 attempts are distinct results. This repository is not affiliated with the FAEST or

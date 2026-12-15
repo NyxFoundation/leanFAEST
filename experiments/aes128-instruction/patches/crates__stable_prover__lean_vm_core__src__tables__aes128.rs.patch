@@ -1,0 +1,186 @@
+--- /dev/null
++++ b/crates/stable_prover/lean_vm_core/src/tables/aes128.rs
+@@ -0,0 +1,183 @@
++use super::*;
++use verifier::{E, layout::aes128 as model};
++
++pub(super) struct AesTable(pub usize);
++
++fn base(e: E) -> F64 {
++    assert_eq!(e.c1, 0, "AES columns lie in K");
++    F64(e.c0)
++}
++
++// Express arbitrary K coefficients in the existing coordinate vocabulary.
++fn coordinate(form: &verifier::layout::Form) -> Coord {
++    let mut terms = Vec::new();
++    for (monomial, coefficient) in form.terms() {
++        assert_eq!(coefficient.c1, 0);
++        if monomial.is_empty() {
++            terms.push(Const(F64(coefficient.c0)));
++            continue;
++        }
++        for bit in 0..64 {
++            if coefficient.c0 >> bit & 1 == 0 {
++                continue;
++            }
++            terms.push(match *monomial {
++                [i] => GCol(i, bit),
++                [i, j] => Prod(i, j, bit),
++                _ => unreachable!("AES forms are quadratic"),
++            });
++        }
++    }
++    Coord::Sum(terms)
++}
++
++impl Table for AesTable {
++    fn n_committed_columns(&self) -> usize {
++        model::spec(self.0).columns.len()
++    }
++    fn count_columns(&self) -> Range<usize> {
++        if self.0 == 0 { 11..15 } else { 0..0 }
++    }
++    fn padding(&self) -> Vec<F64> {
++        model::spec(self.0).padding.iter().copied().map(base).collect()
++    }
++    fn constraint(&self, pows: &[F128]) -> Form {
++        let constraints = &model::spec(self.0).constraints;
++        assert_eq!(constraints.len(), pows.len());
++        let mut out = Form::new(self.n_committed_columns());
++        for (constraint, &weight) in constraints.iter().zip(pows) {
++            for (monomial, coefficient) in constraint.terms() {
++                let value = weight * F128::new(coefficient.c0, coefficient.c1);
++                match monomial {
++                    [] => out.constant += value,
++                    &[i] => out.coeffs[i] += value,
++                    &[i, j] => out.prods.push((i, j, value)),
++                    _ => unreachable!("AES identities are quadratic"),
++                }
++            }
++        }
++        out
++    }
++    fn flushes(&self, flushes: &mut FlushBuilder) {
++        let spec = model::spec(self.0);
++        let convert = |rows: &[Vec<verifier::layout::Form>]| {
++            rows.iter()
++                .map(|row| row.iter().map(coordinate).collect())
++                .collect::<Vec<_>>()
++        };
++        flushes.push.extend(convert(spec.flushes.push()));
++        flushes.pull.extend(convert(spec.flushes.pull()));
++    }
++    fn fill(&self, ctx: &FillCtx, out: &mut [&mut [F64]]) {
++        for (column, &padding) in out.iter_mut().zip(&self.padding()) {
++            column.fill(padding);
++        }
++        let per_call = [1, 10, 6][self.0];
++        for (call, row) in ctx.trace.aes.iter().enumerate() {
++            let data = opcode_row(ctx, row);
++            let rows = match self.0 {
++                0 => vec![data],
++                1 => rounds(&data),
++                2 => packing(&data),
++                _ => unreachable!(),
++            };
++            for (j, row) in rows.iter().enumerate() {
++                for (column, &value) in out.iter_mut().zip(row) {
++                    column[call * per_call + j] = base(value);
++                }
++            }
++        }
++    }
++}
++
++fn opcode_row(ctx: &FillCtx, row: &crate::cpu::Xrow) -> Vec<E> {
++    let Op::Aes128Enc { key, block, out } = ctx.prog[row.pc as usize] else {
++        unreachable!()
++    };
++    let g = |n| E::new(ctx.g_at(n).0, 0);
++    let mut data = vec![g(row.pc), g(row.fp), g(key), g(block), g(out)];
++    for offset in [key, block, out] {
++        data.extend(ctx.limbs(row.fp + offset).map(|v| E::new(v.0, 0)));
++    }
++    data.extend([row.ra, row.rb, row.rc, row.bytecode_read].map(g));
++    data
++}
++
++pub(crate) fn rounds(data: &[E]) -> Vec<Vec<E>> {
++    let bytes = |at: usize| {
++        isa::aes128::bytes(E::new(data[at].c0, data[at + 1].c0))
++            .map(model::embed)
++            .to_vec()
++    };
++    let (mut key, mut state) = (bytes(5), bytes(7));
++    let key_forms = model::next_key();
++    let state_forms = model::next_state();
++    (0..10)
++        .map(|round| {
++            let mut row = vec![E::ZERO; model::ROUND_WIDTH];
++            row[..3].copy_from_slice(&[data[0], data[1], data[14]]);
++            row[model::FLAGS + round] = E::ONE;
++            row[model::STATE..model::STATE + 16].copy_from_slice(&state);
++            row[model::KEY..model::KEY + 16].copy_from_slice(&key);
++            for j in 0..16 {
++                row[model::SUB + j] = state[j] + if round == 0 { key[j] } else { E::ZERO };
++            }
++            for s in 0..20 {
++                let x = if s < 16 {
++                    row[model::SUB + s]
++                } else {
++                    key[12 + (s - 16 + 1) % 4]
++                };
++                let at = model::INV + 9 * s;
++                row[at] = x.pow(254);
++                row[at + 8] = if x == E::ZERO { E::ONE } else { E::ZERO };
++                for j in 1..8 {
++                    row[at + j] = row[at + j - 1] * row[at + j - 1];
++                }
++            }
++            key = key_forms.iter().map(|f| f.evaluate(&row)).collect();
++            state = state_forms.iter().map(|f| f.evaluate(&row)).collect();
++            row
++        })
++        .collect()
++}
++
++pub(crate) fn packing(data: &[E]) -> Vec<Vec<E>> {
++    (0..6)
++        .map(|limb| {
++            let mut row = vec![E::ZERO; model::PACK_WIDTH];
++            row[..3].copy_from_slice(&[data[0], data[1], data[14]]);
++            row[3 + limb / 2] = E::ONE;
++            row[6] = E::new((limb % 2) as u64, 0);
++            for bit in 0..64 {
++                row[model::BITS + bit] = E::new(data[5 + limb].c0 >> bit & 1, 0);
++            }
++            row
++        })
++        .collect()
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn should_match_rustcrypto_for_256_deterministic_blocks() {
++        for case in 0..256u16 {
++            let key = isa::aes128::word(std::array::from_fn(|j| (case + j as u16 * 17) as u8));
++            let block = isa::aes128::word(std::array::from_fn(|j| (case * 13 + j as u16 * 31) as u8));
++            let cipher = isa::aes128::encrypt(key, block);
++            let mut data = vec![E::ONE; model::OP_WIDTH];
++            for (j, value) in [key, block, cipher].into_iter().enumerate() {
++                data[5 + 2 * j] = E::new(value.c0, 0);
++                data[6 + 2 * j] = E::new(value.c1, 0);
++            }
++            let rows = rounds(&data);
++            for row in &rows {
++                assert!(model::spec(1).constraints.iter().all(|f| f.evaluate(row) == E::ZERO));
++            }
++            let actual: Vec<E> = model::next_state().iter().map(|f| f.evaluate(&rows[9])).collect();
++            assert_eq!(actual, isa::aes128::bytes(cipher).map(model::embed), "case {case}");
++        }
++    }
++}
