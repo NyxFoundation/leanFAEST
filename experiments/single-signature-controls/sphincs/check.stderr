@@ -1,0 +1,2 @@
+   0.007132984s  INFO Hashing blobs: lean_da::commit: new
+   0.009051485s  INFO Hashing blobs: lean_da::commit: close time.busy=1.86ms time.idle=60.2µs

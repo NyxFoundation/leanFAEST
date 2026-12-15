@@ -1,0 +1,13 @@
+{
+  "execution_cases_passed": 8,
+  "historical_source_and_cycles_match": true,
+  "profile_attribution_passed": true,
+  "bundled_support_regeneration_passed": true,
+  "rustfmt_passed": true,
+  "clippy_warnings_denied_passed": true,
+  "python_syntax_passed": true,
+  "implementation_patch_check_passed": true,
+  "panel_review": "unavailable_not_run",
+  "proofs_run": 0,
+  "published": false
+}

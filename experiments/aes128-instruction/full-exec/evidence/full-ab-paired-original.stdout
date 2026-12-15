@@ -1,0 +1,2 @@
+{"aes_sites":[],"bytecode_len":33554432,"compile_ns":4653009448,"kind":"setup","log_inv_rate":1,"low_memory":false,"prover":"stable","threads":1,"witness_load_ns":5882431}
+{"accepted":true,"cycles":44310496,"dynamic_aes128_enc":0,"execution_ns":11457025660,"guest_returned":true,"kind":"execution","memory_cells":47361266,"public_cells_match":true,"rows":[11322701,15410118,788819,16734703,53346,809,0,0,0],"unconstrained_reads":0}

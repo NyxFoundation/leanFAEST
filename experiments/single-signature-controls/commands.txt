@@ -1,0 +1,62 @@
+Historical command record; paths normalized for publication, not a runnable script.
+For portable build and saved-proof checks, use README.md.
+The metadata collector and original FAEST workspace are not required or included.
+
+Original cwd:
+${CONTROL_REPOSITORY}
+
+Read-only baseline inspection:
+git log -6 --oneline
+git -C ${LEANVM} rev-parse HEAD
+git -C ${LEANVM} status --short
+hostnamectl
+lscpu
+cat /proc/meminfo
+cat /proc/swaps
+rustc +nightly-2026-08-18 -Vv
+
+Before creating the local-only harness:
+git symbolic-ref --short refs/remotes/origin/HEAD
+git fetch origin --prune
+git status --short
+Base: origin/master, 3791fd9; task branch: adust09/single-signature-controls.
+
+Build (executed once, no proof generation):
+systemd-run --user --wait --pipe --unit=lean-controls-build-20261215 -p MemoryMax=32G -p MemorySwapMax=0 -p RuntimeMaxSec=900 -p TimeoutStopSec=1 -p KillMode=control-group -p OOMPolicy=continue --working-directory=${CONTROL_EXPERIMENT} --setenv=PATH=${HOME}/.cargo/bin:/usr/local/bin:/usr/bin:/bin --setenv=RUSTFLAGS= --setenv=RUSTC_WRAPPER= ${HOME}/.cargo/bin/cargo build --release --offline -j1 -v > experiments/single-signature-controls/build.log 2>&1
+
+The initial lock was copied from ${ORIGINAL_FAEST_EXPERIMENT}/Cargo.lock.
+The new manifest changes the root package and adds aggregation; shared dependency versions/checksums did not change.
+For a fresh reproduction with the resulting Cargo.lock, add --locked to the build command.
+
+Fixture extraction (public values only; already saved and hashed):
+XMSS: first 1930 bytes of ${LEANVM}/target/signers-cache/lean_xmss_signers_9e1de5bd94b514ef.bin
+XMSS message: bytes((i*5+1)%256 for i in range(36))
+SPHINCS: first 5682 bytes of ${LEANVM}/target/signers-cache/lean_sphincs_signers_cf58073396bb25f4.bin
+SPHINCS message: bytes(8) + bytes([197])*28
+No secret key was extracted or stored.
+
+Reproducibility capture:
+python3 experiments/single-signature-controls/provenance.py
+
+Measured cases (each executed once, in this order, waiting for completion):
+sh experiments/single-signature-controls/run-case.sh xmss > experiments/single-signature-controls/xmss/service.log 2>&1
+sh experiments/single-signature-controls/run-case.sh sphincs > experiments/single-signature-controls/sphincs/service.log 2>&1
+
+run-case.sh uses systemd MemoryMax=32G, MemorySwapMax=0, RuntimeMaxSec=900,
+TimeoutStopSec=1, KillMode=control-group, OOMPolicy=continue and TasksMax=2.
+measure.py runs exactly these child commands serially inside each case service:
+target/release/single-signature-controls prove <xmss|sphincs> <absolute-case-directory>
+target/release/single-signature-controls check <xmss|sphincs> <absolute-case-directory>
+The prove mode executes once separately and generates one actual proof.
+The check mode re-reads it in a new process and runs positive and negative proof checks.
+No warmup proof, no FAEST command, no batch benchmark was run.
+
+Record validation and CSV generation (no proofs):
+python3 experiments/single-signature-controls/summarize.py
+python3 -m py_compile experiments/single-signature-controls/measure.py
+sh -n experiments/single-signature-controls/run-case.sh
+git -C ${LEANVM} status --short
+
+To reproduce, copy source/manifest/lockfile/runner and the two public fixtures/messages
+into a fresh experiment directory. Keep historical proof/log/started files intact.
+The runner refuses to overwrite existing case output; do not run inside the archived results.

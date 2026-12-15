@@ -1,0 +1,623 @@
+{
+  "scope": "execution_only_no_proof",
+  "positive_runs_per_variant": 1,
+  "comparison": {
+    "baseline_cycles": 44310496,
+    "opcode_cycles": 15237764,
+    "delta_cycles": -29072732,
+    "reduction_percent": 65.61138922931488,
+    "opcode_over_baseline": 0.34388610770685124,
+    "baseline_over_opcode": 2.907939511335128,
+    "historical_cycles_difference": 0,
+    "dynamic_aes_by_site": {
+      "expand_node": 4370,
+      "commitment_leaf": 4608,
+      "vole_leaf": 13824
+    },
+    "changed_function_cycles": {
+      "vole_leaf": {
+        "paired": 24325632,
+        "opcode": 7303680
+      },
+      "commitment_leaf": {
+        "paired": 8188416,
+        "opcode": 2002176
+      },
+      "expand_node": {
+        "paired": 7757987,
+        "opcode": 1893447
+      }
+    },
+    "unchanged_function_cycles": 4038461
+  },
+  "runs": [
+    {
+      "variant": "paired",
+      "case": "original",
+      "setup": {
+        "aes_sites": [],
+        "bytecode_len": 33554432,
+        "compile_ns": 4653009448,
+        "kind": "setup",
+        "log_inv_rate": 1,
+        "low_memory": false,
+        "prover": "stable",
+        "threads": 1,
+        "witness_load_ns": 5882431
+      },
+      "execution": {
+        "accepted": true,
+        "cycles": 44310496,
+        "dynamic_aes128_enc": 0,
+        "execution_ns": 11457025660,
+        "guest_returned": true,
+        "kind": "execution",
+        "memory_cells": 47361266,
+        "public_cells_match": true,
+        "rows": [
+          11322701,
+          15410118,
+          788819,
+          16734703,
+          53346,
+          809,
+          0,
+          0,
+          0
+        ],
+        "unconstrained_reads": 0
+      },
+      "resource": {
+        "stage": "full-ab-paired-original",
+        "command": [
+          "target/release/full_faest_exec",
+          "full-exec/generated/original.py",
+          "full-exec/generated/original.json",
+          "accept"
+        ],
+        "status": "completed",
+        "clock": "monotonic_ns",
+        "tree_sample_interval_ms": 20,
+        "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4133629-i75356265.service",
+        "cgroup_peak_bytes": 3122950144,
+        "cgroup_swap_peak_bytes": 0,
+        "cgroup_memory_max": "8589934592",
+        "cgroup_swap_max": "0",
+        "elapsed_ns": 16355298283,
+        "sampled_peak_tree_rss_bytes": 3101171712,
+        "monitor_pid": 4133630,
+        "command_pid": 4133631,
+        "exit_code": 0,
+        "kernel_peak_process_rss_bytes": 3100196864,
+        "user_cpu_seconds": 15.063857,
+        "system_cpu_seconds": 1.271987
+      }
+    },
+    {
+      "variant": "opcode",
+      "case": "original",
+      "setup": {
+        "aes_sites": [
+          {
+            "pc": 521767,
+            "site": "expand_node (line 188)"
+          },
+          {
+            "pc": 522185,
+            "site": "expand_node (line 188)"
+          },
+          {
+            "pc": 522640,
+            "site": "commitment_leaf (line 188)"
+          },
+          {
+            "pc": 523060,
+            "site": "commitment_leaf (line 188)"
+          },
+          {
+            "pc": 523509,
+            "site": "vole_leaf (line 188)"
+          },
+          {
+            "pc": 523929,
+            "site": "vole_leaf (line 188)"
+          },
+          {
+            "pc": 524317,
+            "site": "vole_leaf (line 188)"
+          },
+          {
+            "pc": 524705,
+            "site": "vole_leaf (line 188)"
+          },
+          {
+            "pc": 525093,
+            "site": "vole_leaf (line 188)"
+          },
+          {
+            "pc": 525481,
+            "site": "vole_leaf (line 188)"
+          }
+        ],
+        "bytecode_len": 33554432,
+        "compile_ns": 4643414806,
+        "kind": "setup",
+        "log_inv_rate": 1,
+        "low_memory": false,
+        "prover": "stable",
+        "threads": 1,
+        "witness_load_ns": 4593771
+      },
+      "execution": {
+        "accepted": true,
+        "cycles": 15237764,
+        "dynamic_aes128_enc": 22802,
+        "execution_ns": 2070892429,
+        "guest_returned": true,
+        "kind": "execution",
+        "memory_cells": 15299426,
+        "public_cells_match": true,
+        "rows": [
+          4578545,
+          8014439,
+          874824,
+          1692999,
+          53346,
+          809,
+          22802,
+          228020,
+          136812
+        ],
+        "unconstrained_reads": 0
+      },
+      "resource": {
+        "stage": "full-ab-opcode-original",
+        "command": [
+          "target/release/full_faest_exec",
+          "full-exec/generated/opcode.py",
+          "full-exec/generated/original.json",
+          "accept"
+        ],
+        "status": "completed",
+        "clock": "monotonic_ns",
+        "tree_sample_interval_ms": 20,
+        "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4134649-i75356345.service",
+        "cgroup_peak_bytes": 1388240896,
+        "cgroup_swap_peak_bytes": 0,
+        "cgroup_memory_max": "8589934592",
+        "cgroup_swap_max": "0",
+        "elapsed_ns": 6869367828,
+        "sampled_peak_tree_rss_bytes": 1370480640,
+        "monitor_pid": 4134650,
+        "command_pid": 4134651,
+        "exit_code": 0,
+        "kernel_peak_process_rss_bytes": 1369509888,
+        "user_cpu_seconds": 6.277227,
+        "system_cpu_seconds": 0.5721109999999999
+      }
+    },
+    {
+      "variant": "paired",
+      "case": "rebound",
+      "setup": {
+        "aes_sites": [],
+        "bytecode_len": 33554432,
+        "compile_ns": 4620881255,
+        "kind": "setup",
+        "log_inv_rate": 1,
+        "low_memory": false,
+        "prover": "stable",
+        "threads": 1,
+        "witness_load_ns": 5218866
+      },
+      "execution": {
+        "accepted": false,
+        "execution_ns": 11374854232,
+        "fault": "Conflict { cell: 9223, had: F128 { c0: 2, c1: 0 }, new: F128 { c0: 83, c1: 0 }, hint: None }",
+        "guest_returned": false,
+        "kind": "execution",
+        "pc": 400816,
+        "site": "main (line 963)",
+        "rejection_statement": "assert chall_3_computed[byte] == signature[4134 + byte]"
+      },
+      "resource": {
+        "stage": "full-ab-paired-rebound",
+        "command": [
+          "target/release/full_faest_exec",
+          "full-exec/generated/original.py",
+          "full-exec/generated/rebound.json",
+          "reject"
+        ],
+        "status": "completed",
+        "clock": "monotonic_ns",
+        "tree_sample_interval_ms": 20,
+        "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4135085-i75360258.service",
+        "cgroup_peak_bytes": 3088908288,
+        "cgroup_swap_peak_bytes": 0,
+        "cgroup_memory_max": "8589934592",
+        "cgroup_swap_max": "0",
+        "elapsed_ns": 16109099647,
+        "sampled_peak_tree_rss_bytes": 3078459392,
+        "monitor_pid": 4135086,
+        "command_pid": 4135088,
+        "exit_code": 0,
+        "kernel_peak_process_rss_bytes": 3077545984,
+        "user_cpu_seconds": 14.921028,
+        "system_cpu_seconds": 1.163456
+      }
+    },
+    {
+      "variant": "opcode",
+      "case": "rebound",
+      "setup": {
+        "aes_sites": [
+          {
+            "pc": 521767,
+            "site": "expand_node (line 188)"
+          },
+          {
+            "pc": 522185,
+            "site": "expand_node (line 188)"
+          },
+          {
+            "pc": 522640,
+            "site": "commitment_leaf (line 188)"
+          },
+          {
+            "pc": 523060,
+            "site": "commitment_leaf (line 188)"
+          },
+          {
+            "pc": 523509,
+            "site": "vole_leaf (line 188)"
+          },
+          {
+            "pc": 523929,
+            "site": "vole_leaf (line 188)"
+          },
+          {
+            "pc": 524317,
+            "site": "vole_leaf (line 188)"
+          },
+          {
+            "pc": 524705,
+            "site": "vole_leaf (line 188)"
+          },
+          {
+            "pc": 525093,
+            "site": "vole_leaf (line 188)"
+          },
+          {
+            "pc": 525481,
+            "site": "vole_leaf (line 188)"
+          }
+        ],
+        "bytecode_len": 33554432,
+        "compile_ns": 4573750170,
+        "kind": "setup",
+        "log_inv_rate": 1,
+        "low_memory": false,
+        "prover": "stable",
+        "threads": 1,
+        "witness_load_ns": 4341331
+      },
+      "execution": {
+        "accepted": false,
+        "execution_ns": 2000362141,
+        "fault": "Conflict { cell: 9223, had: F128 { c0: 2, c1: 0 }, new: F128 { c0: 83, c1: 0 }, hint: None }",
+        "guest_returned": false,
+        "kind": "execution",
+        "pc": 400816,
+        "site": "main (line 975)",
+        "rejection_statement": "assert chall_3_computed[byte] == signature[4134 + byte]"
+      },
+      "resource": {
+        "stage": "full-ab-opcode-rebound",
+        "command": [
+          "target/release/full_faest_exec",
+          "full-exec/generated/opcode.py",
+          "full-exec/generated/rebound.json",
+          "reject"
+        ],
+        "status": "completed",
+        "clock": "monotonic_ns",
+        "tree_sample_interval_ms": 20,
+        "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4136010-i75375892.service",
+        "cgroup_peak_bytes": 1355407360,
+        "cgroup_swap_peak_bytes": 0,
+        "cgroup_memory_max": "8589934592",
+        "cgroup_swap_max": "0",
+        "elapsed_ns": 6665598000,
+        "sampled_peak_tree_rss_bytes": 1340948480,
+        "monitor_pid": 4136011,
+        "command_pid": 4136013,
+        "exit_code": 0,
+        "kernel_peak_process_rss_bytes": 1347334144,
+        "user_cpu_seconds": 6.162182,
+        "system_cpu_seconds": 0.495853
+      }
+    },
+    {
+      "variant": "paired",
+      "case": "wrong-public-0",
+      "setup": {
+        "aes_sites": [],
+        "bytecode_len": 33554432,
+        "compile_ns": 4621726679,
+        "kind": "setup",
+        "log_inv_rate": 1,
+        "low_memory": false,
+        "prover": "stable",
+        "threads": 1,
+        "witness_load_ns": 5119510
+      },
+      "execution": {
+        "accepted": false,
+        "execution_ns": 11454763590,
+        "fault": "Conflict { cell: 382181, had: F128 { c0: 18379369351671320315, c1: 10162676872066061362 }, new: F128 { c0: 18379369351671320314, c1: 10162676872066061362 }, hint: None }",
+        "guest_returned": false,
+        "kind": "execution",
+        "pc": 409901,
+        "site": "main (line 1049)",
+        "rejection_statement": "public[1] = commitment[0] + (commitment[1]) * 256 + (commitment[2]) * 65536 + (commitment[3]) * 16777216 + (commitment[4]) * 4294967296 + (commitment[5]) * 1099511627776 + (commitment[6]) * 281474976710656 + (commitment[7]) * 72057594037927936 + (commitment[8]) * 18446744073709551616 + (commitment[9]) * 4722366482869645213696 + (commitment[10]) * 1208925819614629174706176 + (commitment[11]) * 309485009821345068724781056 + (commitment[12]) * 79228162514264337593543950336 + (commitment[13]) * 20282409603651670423947251286016 + (commitment[14]) * 5192296858534827628530496329220096 + (commitment[15]) * 1329227995784915872903807060280344576"
+      },
+      "resource": {
+        "stage": "full-ab-paired-wrong-public-0",
+        "command": [
+          "target/release/full_faest_exec",
+          "full-exec/generated/original.py",
+          "full-exec/generated/wrong-public-0.json",
+          "reject"
+        ],
+        "status": "completed",
+        "clock": "monotonic_ns",
+        "tree_sample_interval_ms": 20,
+        "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4136416-i75403274.service",
+        "cgroup_peak_bytes": 3090305024,
+        "cgroup_swap_peak_bytes": 0,
+        "cgroup_memory_max": "8589934592",
+        "cgroup_swap_max": "0",
+        "elapsed_ns": 16178728023,
+        "sampled_peak_tree_rss_bytes": 3074932736,
+        "monitor_pid": 4136417,
+        "command_pid": 4136436,
+        "exit_code": 0,
+        "kernel_peak_process_rss_bytes": 3078201344,
+        "user_cpu_seconds": 14.968612,
+        "system_cpu_seconds": 1.196048
+      }
+    },
+    {
+      "variant": "opcode",
+      "case": "wrong-public-0",
+      "setup": {
+        "aes_sites": [
+          {
+            "pc": 521767,
+            "site": "expand_node (line 188)"
+          },
+          {
+            "pc": 522185,
+            "site": "expand_node (line 188)"
+          },
+          {
+            "pc": 522640,
+            "site": "commitment_leaf (line 188)"
+          },
+          {
+            "pc": 523060,
+            "site": "commitment_leaf (line 188)"
+          },
+          {
+            "pc": 523509,
+            "site": "vole_leaf (line 188)"
+          },
+          {
+            "pc": 523929,
+            "site": "vole_leaf (line 188)"
+          },
+          {
+            "pc": 524317,
+            "site": "vole_leaf (line 188)"
+          },
+          {
+            "pc": 524705,
+            "site": "vole_leaf (line 188)"
+          },
+          {
+            "pc": 525093,
+            "site": "vole_leaf (line 188)"
+          },
+          {
+            "pc": 525481,
+            "site": "vole_leaf (line 188)"
+          }
+        ],
+        "bytecode_len": 33554432,
+        "compile_ns": 4563070298,
+        "kind": "setup",
+        "log_inv_rate": 1,
+        "low_memory": false,
+        "prover": "stable",
+        "threads": 1,
+        "witness_load_ns": 4185574
+      },
+      "execution": {
+        "accepted": false,
+        "execution_ns": 1962016704,
+        "fault": "Conflict { cell: 382181, had: F128 { c0: 18379369351671320315, c1: 10162676872066061362 }, new: F128 { c0: 18379369351671320314, c1: 10162676872066061362 }, hint: None }",
+        "guest_returned": false,
+        "kind": "execution",
+        "pc": 409901,
+        "site": "main (line 1061)",
+        "rejection_statement": "public[1] = commitment[0] + (commitment[1]) * 256 + (commitment[2]) * 65536 + (commitment[3]) * 16777216 + (commitment[4]) * 4294967296 + (commitment[5]) * 1099511627776 + (commitment[6]) * 281474976710656 + (commitment[7]) * 72057594037927936 + (commitment[8]) * 18446744073709551616 + (commitment[9]) * 4722366482869645213696 + (commitment[10]) * 1208925819614629174706176 + (commitment[11]) * 309485009821345068724781056 + (commitment[12]) * 79228162514264337593543950336 + (commitment[13]) * 20282409603651670423947251286016 + (commitment[14]) * 5192296858534827628530496329220096 + (commitment[15]) * 1329227995784915872903807060280344576"
+      },
+      "resource": {
+        "stage": "full-ab-opcode-wrong-public-0",
+        "command": [
+          "target/release/full_faest_exec",
+          "full-exec/generated/opcode.py",
+          "full-exec/generated/wrong-public-0.json",
+          "reject"
+        ],
+        "status": "completed",
+        "clock": "monotonic_ns",
+        "tree_sample_interval_ms": 20,
+        "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4137328-i75349436.service",
+        "cgroup_peak_bytes": 1355890688,
+        "cgroup_swap_peak_bytes": 0,
+        "cgroup_memory_max": "8589934592",
+        "cgroup_swap_max": "0",
+        "elapsed_ns": 6620275346,
+        "sampled_peak_tree_rss_bytes": 1344020480,
+        "monitor_pid": 4137329,
+        "command_pid": 4137330,
+        "exit_code": 0,
+        "kernel_peak_process_rss_bytes": 1348251648,
+        "user_cpu_seconds": 6.174934,
+        "system_cpu_seconds": 0.439639
+      }
+    },
+    {
+      "variant": "paired",
+      "case": "wrong-public-1",
+      "setup": {
+        "aes_sites": [],
+        "bytecode_len": 33554432,
+        "compile_ns": 4721004323,
+        "kind": "setup",
+        "log_inv_rate": 1,
+        "low_memory": false,
+        "prover": "stable",
+        "threads": 1,
+        "witness_load_ns": 5638536
+      },
+      "execution": {
+        "accepted": false,
+        "execution_ns": 11919568905,
+        "fault": "Conflict { cell: 382211, had: F128 { c0: 18148434374978231537, c1: 2736069712680415405 }, new: F128 { c0: 18148434374978231536, c1: 2736069712680415405 }, hint: None }",
+        "guest_returned": false,
+        "kind": "execution",
+        "pc": 409902,
+        "site": "main (line 1050)",
+        "rejection_statement": "public[GEN] = commitment[16] + (commitment[17]) * 256 + (commitment[18]) * 65536 + (commitment[19]) * 16777216 + (commitment[20]) * 4294967296 + (commitment[21]) * 1099511627776 + (commitment[22]) * 281474976710656 + (commitment[23]) * 72057594037927936 + (commitment[24]) * 18446744073709551616 + (commitment[25]) * 4722366482869645213696 + (commitment[26]) * 1208925819614629174706176 + (commitment[27]) * 309485009821345068724781056 + (commitment[28]) * 79228162514264337593543950336 + (commitment[29]) * 20282409603651670423947251286016 + (commitment[30]) * 5192296858534827628530496329220096 + (commitment[31]) * 1329227995784915872903807060280344576"
+      },
+      "resource": {
+        "stage": "full-ab-paired-wrong-public-1",
+        "command": [
+          "target/release/full_faest_exec",
+          "full-exec/generated/original.py",
+          "full-exec/generated/wrong-public-1.json",
+          "reject"
+        ],
+        "status": "completed",
+        "clock": "monotonic_ns",
+        "tree_sample_interval_ms": 20,
+        "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4137719-i75391758.service",
+        "cgroup_peak_bytes": 3090817024,
+        "cgroup_swap_peak_bytes": 0,
+        "cgroup_memory_max": "8589934592",
+        "cgroup_swap_max": "0",
+        "elapsed_ns": 16750240523,
+        "sampled_peak_tree_rss_bytes": 3074772992,
+        "monitor_pid": 4137720,
+        "command_pid": 4137721,
+        "exit_code": 0,
+        "kernel_peak_process_rss_bytes": 3078848512,
+        "user_cpu_seconds": 15.358843,
+        "system_cpu_seconds": 1.3838949999999999
+      }
+    },
+    {
+      "variant": "opcode",
+      "case": "wrong-public-1",
+      "setup": {
+        "aes_sites": [
+          {
+            "pc": 521767,
+            "site": "expand_node (line 188)"
+          },
+          {
+            "pc": 522185,
+            "site": "expand_node (line 188)"
+          },
+          {
+            "pc": 522640,
+            "site": "commitment_leaf (line 188)"
+          },
+          {
+            "pc": 523060,
+            "site": "commitment_leaf (line 188)"
+          },
+          {
+            "pc": 523509,
+            "site": "vole_leaf (line 188)"
+          },
+          {
+            "pc": 523929,
+            "site": "vole_leaf (line 188)"
+          },
+          {
+            "pc": 524317,
+            "site": "vole_leaf (line 188)"
+          },
+          {
+            "pc": 524705,
+            "site": "vole_leaf (line 188)"
+          },
+          {
+            "pc": 525093,
+            "site": "vole_leaf (line 188)"
+          },
+          {
+            "pc": 525481,
+            "site": "vole_leaf (line 188)"
+          }
+        ],
+        "bytecode_len": 33554432,
+        "compile_ns": 4711021419,
+        "kind": "setup",
+        "log_inv_rate": 1,
+        "low_memory": false,
+        "prover": "stable",
+        "threads": 1,
+        "witness_load_ns": 4068995
+      },
+      "execution": {
+        "accepted": false,
+        "execution_ns": 2105717701,
+        "fault": "Conflict { cell: 382211, had: F128 { c0: 18148434374978231537, c1: 2736069712680415405 }, new: F128 { c0: 18148434374978231536, c1: 2736069712680415405 }, hint: None }",
+        "guest_returned": false,
+        "kind": "execution",
+        "pc": 409902,
+        "site": "main (line 1062)",
+        "rejection_statement": "public[GEN] = commitment[16] + (commitment[17]) * 256 + (commitment[18]) * 65536 + (commitment[19]) * 16777216 + (commitment[20]) * 4294967296 + (commitment[21]) * 1099511627776 + (commitment[22]) * 281474976710656 + (commitment[23]) * 72057594037927936 + (commitment[24]) * 18446744073709551616 + (commitment[25]) * 4722366482869645213696 + (commitment[26]) * 1208925819614629174706176 + (commitment[27]) * 309485009821345068724781056 + (commitment[28]) * 79228162514264337593543950336 + (commitment[29]) * 20282409603651670423947251286016 + (commitment[30]) * 5192296858534827628530496329220096 + (commitment[31]) * 1329227995784915872903807060280344576"
+      },
+      "resource": {
+        "stage": "full-ab-opcode-wrong-public-1",
+        "command": [
+          "target/release/full_faest_exec",
+          "full-exec/generated/opcode.py",
+          "full-exec/generated/wrong-public-1.json",
+          "reject"
+        ],
+        "status": "completed",
+        "clock": "monotonic_ns",
+        "tree_sample_interval_ms": 20,
+        "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4138925-i75380526.service",
+        "cgroup_peak_bytes": 1359245312,
+        "cgroup_swap_peak_bytes": 0,
+        "cgroup_memory_max": "8589934592",
+        "cgroup_swap_max": "0",
+        "elapsed_ns": 6912493725,
+        "sampled_peak_tree_rss_bytes": 1341513728,
+        "monitor_pid": 4138926,
+        "command_pid": 4138934,
+        "exit_code": 0,
+        "kernel_peak_process_rss_bytes": 1351598080,
+        "user_cpu_seconds": 6.445488,
+        "system_cpu_seconds": 0.45638799999999996
+      }
+    }
+  ]
+}

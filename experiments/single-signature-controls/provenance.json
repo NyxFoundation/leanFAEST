@@ -1,0 +1,424 @@
+{
+  "captured_utc": "2026-12-14T22:01:46.502263+00:00",
+  "hostname": "adust",
+  "platform": "Linux-7.2.15+kali-amd64-x86_64-with-glibc2.43",
+  "cpu": {
+    "lscpu": [
+      {
+        "field": "Architecture:",
+        "data": "x86_64"
+      },
+      {
+        "field": "CPU op-mode(s):",
+        "data": "32-bit, 64-bit"
+      },
+      {
+        "field": "Address sizes:",
+        "data": "48 bits physical, 48 bits virtual"
+      },
+      {
+        "field": "Byte Order:",
+        "data": "Little Endian"
+      },
+      {
+        "field": "CPU(s):",
+        "data": "16"
+      },
+      {
+        "field": "On-line CPU(s) list:",
+        "data": "0-15"
+      },
+      {
+        "field": "Vendor ID:",
+        "data": "AuthenticAMD"
+      },
+      {
+        "field": "Model name:",
+        "data": "AMD Ryzen 9 PRO 8945HS w/ Radeon 780M Graphics"
+      },
+      {
+        "field": "CPU family:",
+        "data": "25"
+      },
+      {
+        "field": "Model:",
+        "data": "117"
+      },
+      {
+        "field": "Thread(s) per core:",
+        "data": "2"
+      },
+      {
+        "field": "Core(s) per socket:",
+        "data": "8"
+      },
+      {
+        "field": "Socket(s):",
+        "data": "1"
+      },
+      {
+        "field": "Stepping:",
+        "data": "2"
+      },
+      {
+        "field": "Microcode version:",
+        "data": "0xa705208"
+      },
+      {
+        "field": "Frequency boost:",
+        "data": "enabled"
+      },
+      {
+        "field": "CPU(s) scaling MHz:",
+        "data": "38%"
+      },
+      {
+        "field": "CPU max MHz:",
+        "data": "5263.0610"
+      },
+      {
+        "field": "CPU min MHz:",
+        "data": "402.7860"
+      },
+      {
+        "field": "BogoMIPS:",
+        "data": "7985.17"
+      },
+      {
+        "field": "Flags:",
+        "data": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpuid_fault cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid overflow_recov succor smca fsrm flush_l1d"
+      },
+      {
+        "field": "Virtualization:",
+        "data": "AMD-V"
+      },
+      {
+        "field": "L1d cache:",
+        "data": "256 KiB (8 instances)"
+      },
+      {
+        "field": "L1i cache:",
+        "data": "256 KiB (8 instances)"
+      },
+      {
+        "field": "L2 cache:",
+        "data": "8 MiB (8 instances)"
+      },
+      {
+        "field": "L3 cache:",
+        "data": "16 MiB (1 instance)"
+      },
+      {
+        "field": "NUMA node(s):",
+        "data": "1"
+      },
+      {
+        "field": "NUMA node0 CPU(s):",
+        "data": "0-15"
+      },
+      {
+        "field": "Vulnerability Gather data sampling:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Ghostwrite:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Indirect target selection:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Itlb multihit:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability L1tf:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Mds:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Meltdown:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Mmio stale data:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Old microcode:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Reg file data sampling:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Retbleed:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Spec rstack overflow:",
+        "data": "Mitigation; Safe RET"
+      },
+      {
+        "field": "Vulnerability Spec store bypass:",
+        "data": "Mitigation; Speculative Store Bypass disabled via prctl"
+      },
+      {
+        "field": "Vulnerability Spectre v1:",
+        "data": "Mitigation; usercopy/swapgs barriers and __user pointer sanitization"
+      },
+      {
+        "field": "Vulnerability Spectre v2:",
+        "data": "Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP always-on; PBRSB-eIBRS Not affected; BHI Not affected"
+      },
+      {
+        "field": "Vulnerability Srbds:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Tsa:",
+        "data": "Mitigation; Clear CPU buffers"
+      },
+      {
+        "field": "Vulnerability Tsx async abort:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Vmscape:",
+        "data": "Mitigation; IBPB before exit to userspace"
+      }
+    ]
+  },
+  "memory": "MemTotal:       63556100 kB\nMemFree:         9667056 kB\nMemAvailable:   43012232 kB\nBuffers:         3681116 kB\nCached:         29665836 kB\nSwapCached:       437080 kB\nActive:         11927468 kB\nInactive:       34507560 kB\nActive(anon):   10744532 kB\nInactive(anon):  6447180 kB\nActive(file):    1182936 kB\nInactive(file): 28060380 kB\nUnevictable:         832 kB\nMlocked:             832 kB\nSwapTotal:      51565564 kB\nSwapFree:       26263540 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:             26560 kB\nWriteback:             0 kB\nAnonPages:      10983460 kB\nMapped:          2160012 kB\nShmem:           4104372 kB\nKReclaimable:    4812532 kB\nSlab:            6301352 kB\nSReclaimable:    4812532 kB\nSUnreclaim:      1488820 kB\nKernelStack:       85680 kB\nPageTables:       278888 kB\nSecPageTables:      4472 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    83343612 kB\nCommitted_AS:   94529108 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:      162376 kB\nVmallocChunk:          0 kB\nPercpu:            27072 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:   3913728 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:    905216 kB\nFilePmdMapped:    763904 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:        240796 kB\nGPUReclaim:        22528 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:    17189800 kB\nDirectMap2M:    47595520 kB\nDirectMap1G:     1048576 kB\n",
+  "host_swap": "Filename\t\t\t\tType\t\tSize\t\tUsed\t\tPriority\n/dev/nvme0n1p3                          partition\t51565564\t25302024\t-1\n",
+  "rustc": "rustc 1.100.0-nightly (8fa1c96cf 2026-08-17)\nbinary: rustc\ncommit-hash: 8fa1c96cfd489e4c27654c144ae871ce2c4db6c6\ncommit-date: 2026-08-17\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0-nightly\nLLVM version: 23.1.0",
+  "leanvm_revision": "05d8a464e96ee79132fdfc3ca9323ea6b427f76f",
+  "leanvm_status": "",
+  "leanfaest_revision": "3791fd9c1dd8aab98fa480e799599fe143dba2b8",
+  "original_machine_record": "${ORIGINAL_FAEST_EXPERIMENT}/out/machine.json",
+  "original_machine_record_sha256": "ad4018eb8b1cf13680df16194ed24429dcc6ee6a1e81925f633b63a26955e7d7",
+  "original_platform": "Linux-7.2.15+kali-amd64-x86_64-with-glibc2.43",
+  "original_prover": {
+    "type": "stable",
+    "threads": 1,
+    "log_inv_rate": 1,
+    "low_memory": false
+  },
+  "original_safe_environment": {
+    "RUSTFLAGS": null,
+    "RUSTC_WRAPPER": null,
+    "CARGO_BUILD_JOBS": null
+  },
+  "shared_locked_dependency_differences": {},
+  "new_locked_dependencies": [
+    "aggregation",
+    "single-signature-controls"
+  ],
+  "rust_fingerprints": {
+    "stable_lean_vm_core": {
+      "rustc": 1013033668291776969,
+      "features": "[]",
+      "declared_features": "[]",
+      "target": 3892972884454628271,
+      "profile": 5915401396978840844,
+      "path": 11531034575109284117,
+      "deps": [
+        [
+          1426040661499982296,
+          "pcs",
+          false,
+          520757315312285030
+        ],
+        [
+          4112894098401619297,
+          "isa",
+          false,
+          12286124541031436244
+        ],
+        [
+          5075564021844614376,
+          "primitives",
+          false,
+          17800956583081698076
+        ],
+        [
+          12053075475512674262,
+          "keccak_gkr",
+          false,
+          11665551106678929371
+        ],
+        [
+          14629986186529257805,
+          "parallel",
+          false,
+          17617574796504495250
+        ],
+        [
+          14757622794040968908,
+          "tracing",
+          false,
+          1997440545892407209
+        ],
+        [
+          15323529716962714014,
+          "verifier",
+          false,
+          2553880993359602514
+        ]
+      ],
+      "local": [
+        {
+          "CheckDepInfo": {
+            "dep_info": "release/build/stable_lean_vm_core/580988ac7a723076/fingerprint/dep-lib-stable_lean_vm_core",
+            "checksum": false
+          }
+        }
+      ],
+      "rustflags": [],
+      "config": 9396254390672932401,
+      "compile_kind": 0
+    },
+    "stable_primitives": {
+      "rustc": 1013033668291776969,
+      "features": "[]",
+      "declared_features": "[\"test-util\"]",
+      "target": 3098100311500783842,
+      "profile": 5915401396978840844,
+      "path": 16074937515671457724,
+      "deps": [
+        [
+          4259484950800868821,
+          "fiat_shamir_prover",
+          false,
+          7908468878680022011
+        ],
+        [
+          6004957089058402465,
+          "keccak256",
+          false,
+          533188059270113993
+        ],
+        [
+          14629986186529257805,
+          "parallel",
+          false,
+          17617574796504495250
+        ],
+        [
+          15323529716962714014,
+          "verifier",
+          false,
+          2553880993359602514
+        ]
+      ],
+      "local": [
+        {
+          "CheckDepInfo": {
+            "dep_info": "release/build/stable_primitives/a1c9c342b6bd5527/fingerprint/dep-lib-stable_primitives",
+            "checksum": false
+          }
+        }
+      ],
+      "rustflags": [],
+      "config": 9396254390672932401,
+      "compile_kind": 0
+    },
+    "verifier": {
+      "rustc": 1013033668291776969,
+      "features": "[]",
+      "declared_features": "[]",
+      "target": 13461556680651852317,
+      "profile": 5915401396978840844,
+      "path": 3019708872015430809,
+      "deps": [],
+      "local": [
+        {
+          "CheckDepInfo": {
+            "dep_info": "release/build/verifier/c30e00309b22fd57/fingerprint/dep-lib-verifier",
+            "checksum": false
+          }
+        }
+      ],
+      "rustflags": [],
+      "config": 9396254390672932401,
+      "compile_kind": 0
+    },
+    "keccak256": {
+      "rustc": 1013033668291776969,
+      "features": "[\"std\"]",
+      "declared_features": "[\"std\"]",
+      "target": 8894110245193547771,
+      "profile": 5915401396978840844,
+      "path": 4896563124435869117,
+      "deps": [],
+      "local": [
+        {
+          "CheckDepInfo": {
+            "dep_info": "release/build/keccak256/8ba51f2a6ba27ad6/fingerprint/dep-lib-keccak256",
+            "checksum": false
+          }
+        }
+      ],
+      "rustflags": [],
+      "config": 9396254390672932401,
+      "compile_kind": 0
+    }
+  },
+  "artifact_sha256": {
+    "Cargo.toml": "51420e760a0ffc89e815b9c135d2f6bb8232dce7c0b0d6b06da164ee9448e174",
+    "Cargo.lock": "bf4225ab9c8cb93b4cc0ad83ca335cd50acae569703f7394f6be769adace0833",
+    "src/main.rs": "020cae5267c799972ea3ce6cc8180f3edf7b74715a551d5e93b84747f07752fe",
+    "rust-toolchain.toml": "6d10de0d8e39e7e70c27eac24c1819b6fe252680beaabcf724b4567de1db2132",
+    "measure.py": "0400992886a528459c29932ab9ae9ef32091136f965b069d62ace3be8c5df62f",
+    "run-case.sh": "003e7545be381e704e36a43baf61485ca99240808aa9e260e1ab4bf4d3139c5e",
+    "target/release/single-signature-controls": "1c9a7f34d8849474c37618cda5d280ac1ecded46d8379e2183c4d9f35c24127c",
+    "xmss/fixture.bin": "d244d819cf96c92584da12bffe9b644c98ddbdf7c323ce999c1af929fcb76f74",
+    "xmss/message.bin": "391f3e6a446202cf7f6df025481ade567e4dac5d40b6a05632f98a5532a886da",
+    "sphincs/fixture.bin": "20dd071941a204e80776bd8c2c5efa012885d1d60685d9ba5022ce03b15185ed",
+    "sphincs/message.bin": "fbd7b4514e8f15b923cfbfd00ec1f5f9469ada53533caaf450b14f5547336878"
+  },
+  "upstream_guest_sha256": "e66579fd5857090e6b4be3e587386bcac630b43a126f681b17d03a63f36cf8b8",
+  "fixtures": {
+    "xmss": {
+      "source": "target/signers-cache/lean_xmss_signers_9e1de5bd94b514ef.bin",
+      "record_index": 0,
+      "record_bytes": 1930,
+      "pruned_key": true,
+      "source_sha256": "d244d819cf96c92584da12bffe9b644c98ddbdf7c323ce999c1af929fcb76f74"
+    },
+    "sphincs": {
+      "source": "target/signers-cache/lean_sphincs_signers_cf58073396bb25f4.bin",
+      "record_index": 0,
+      "record_bytes": 5682,
+      "pruned_key": false,
+      "source_sha256": "da6babeab7e1905a5f56f55f839ff0d17aed1fefb344ca8b8eb49560ce3dfeff"
+    }
+  },
+  "configuration": {
+    "prover": "stable",
+    "threads": 1,
+    "allocator": "Rust system/glibc",
+    "RUSTFLAGS": "",
+    "RUSTC_WRAPPER": "",
+    "target_cpu": "default generic",
+    "opt_level": 3,
+    "lto": "thin",
+    "codegen_units": 1,
+    "log_inv_rate": 1,
+    "memory_max_bytes": 34359738368,
+    "swap_max_bytes": 0,
+    "runtime_max_seconds_per_case": 900,
+    "start_min_available_bytes": 42949672960,
+    "warmup_proofs": 0
+  },
+  "publication": {
+    "date": "2026-12-15",
+    "original_provenance_sha256": "6311917a03053405f68f5ab422cb96c03d553d433a4c5062bccf352a91002609",
+    "note": "Historical measurements and original artifact hashes retained. Machine paths normalized, machine/boot IDs removed. Cargo and run-case use .deps/leanvm. Published hashes are in publication-sha256.json. Original build binary, ZIP, build log and machine-specific metadata collector omitted."
+  }
+}

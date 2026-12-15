@@ -1,0 +1,262 @@
+   0.008196684s  INFO Hashing blobs: lean_da::commit: new
+   0.008802501s  INFO Hashing blobs: lean_da::commit: close time.busy=544µs time.idle=64.0µs
+   3.582215033s  INFO Replay children: aggregation::node: new
+   3.582234680s  INFO Replay children:Bytecode sums: aggregation::deferred: new
+   3.582960731s  INFO Replay children:Bytecode sums: aggregation::deferred: close time.busy=717µs time.idle=8.72µs
+   3.582982732s  INFO Replay children: aggregation::node: close time.busy=749µs time.idle=19.0µs
+   3.582991428s  INFO Build witness: aggregation::node: new
+   3.583632742s  INFO Build witness:Bytecode sums: aggregation::deferred: new
+   3.583645826s  INFO Build witness:Bytecode sums: aggregation::deferred: close time.busy=200ns time.idle=13.0µs
+   3.583656556s  INFO Build witness: aggregation::node: close time.busy=659µs time.idle=6.25µs
+   3.593308047s  INFO Prove: stable_lean_vm_core::cpu: new
+   3.593327123s  INFO Prove:Execute program: stable_lean_vm_core::cpu: new
+   3.597777034s  INFO Prove:Execute program: stable_lean_vm_core::cpu: close time.busy=4.44ms time.idle=9.17µs
+   3.598230468s  INFO Prove:Build witness: stable_lean_vm_core::cpu: new
+   3.601363308s  INFO Prove:Build witness:Fill columns: stable_lean_vm_core::cpu::layout: new
+   3.604729863s  INFO Prove:Build witness:Fill columns: stable_lean_vm_core::cpu::layout: close time.busy=3.33ms time.idle=38.0µs
+   3.604773524s  INFO Prove:Build witness:Build q_keccak: stable_lean_vm_core::cpu::layout: new
+   3.605478907s  INFO Prove:Build witness:Build q_keccak: stable_lean_vm_core::cpu::layout: close time.busy=697µs time.idle=8.39µs
+   3.605500527s  INFO Prove:Build witness: stable_lean_vm_core::cpu: close time.busy=7.25ms time.idle=17.3µs
+   3.605516747s  INFO Prove:Commit: stable_lean_vm_core::cpu: new
+   3.605588511s  INFO Prove:Commit:NTT{kind="base encode" log_domain=15 lanes=56}: stable_pcs::whir: new
+   4.087640468s  INFO Prove:Commit:NTT{kind="base encode" log_domain=15 lanes=56}: stable_pcs::whir: close time.busy=482ms time.idle=14.3µs
+   4.087717281s  INFO Prove:Commit:Merkle: stable_pcs::whir: new
+   4.091457161s  INFO Prove:Commit:Merkle: stable_pcs::whir: close time.busy=3.72ms time.idle=15.0µs
+   4.092150681s  INFO Prove:Commit:OOD: stable_pcs::stack_open: new
+   4.163051174s  INFO Prove:Commit:OOD: stable_pcs::stack_open: close time.busy=70.9ms time.idle=36.6µs
+   4.163118500s  INFO Prove:Commit: stable_lean_vm_core::cpu: close time.busy=558ms time.idle=7.08µs
+   4.163139940s  INFO Prove:Prove bus: stable_lean_vm_core::cpu: new
+   4.163169234s  INFO Prove:Prove bus:Bus grind{mu=20 bits=17}: stable_lean_vm_core::leaf: new
+   4.174368596s  INFO Prove:Prove bus:Bus grind{mu=20 bits=17}: stable_lean_vm_core::leaf: close time.busy=11.2ms time.idle=12.0µs
+   4.174452562s  INFO Prove:Prove bus:Bus leaves: stable_lean_vm_core::leaf: new
+   5.747762412s  INFO Prove:Prove bus:Bus leaves: stable_lean_vm_core::leaf: close time.busy=1.57s time.idle=14.0µs
+   5.747856146s  INFO Prove:Prove bus:Bus GKR: stable_lean_vm_core::leaf: new
+   7.421154324s  INFO Prove:Prove bus:Bus GKR: stable_lean_vm_core::leaf: close time.busy=1.67s time.idle=14.3µs
+   7.421217331s  INFO Prove:Prove bus:Bus decompose: stable_lean_vm_core::leaf: new
+   7.878837840s  INFO Prove:Prove bus:Bus decompose: stable_lean_vm_core::leaf: close time.busy=458ms time.idle=11.6µs
+   7.878904113s  INFO Prove:Prove bus: stable_lean_vm_core::cpu: close time.busy=3.72s time.idle=11.4µs
+   7.878916827s  INFO Prove:Prove constraints: stable_lean_vm_core::cpu: new
+   8.007611054s  INFO Prove:Prove constraints:Constraint evals: stable_lean_vm_core::constraints: new
+   8.027128375s  INFO Prove:Prove constraints:Constraint evals: stable_lean_vm_core::constraints: close time.busy=19.5ms time.idle=51.4µs
+   8.027323148s  INFO Prove:Prove constraints: stable_lean_vm_core::cpu: close time.busy=148ms time.idle=7.08µs
+   8.027504495s  INFO Prove:Keccak reduction: stable_lean_vm_core::cpu: new
+   8.027516027s  INFO Prove:Keccak reduction:Witness: stable_lean_vm_core::keccak: new
+   8.028875196s  INFO Prove:Keccak reduction:Witness: stable_lean_vm_core::keccak: close time.busy=1.35ms time.idle=8.11µs
+   8.029964674s  INFO Prove:Keccak reduction:Layer{step=0}: stable_keccak_gkr: new
+   8.029982567s  INFO Prove:Keccak reduction:Layer{step=0}:Product: stable_keccak_gkr::layer: new
+   8.080889815s  INFO Prove:Keccak reduction:Layer{step=0}:Product: stable_keccak_gkr::layer: close time.busy=50.9ms time.idle=8.48µs
+   8.080975996s  INFO Prove:Keccak reduction:Layer{step=0}:Skip: stable_keccak_gkr::layer: new
+   8.159848334s  INFO Prove:Keccak reduction:Layer{step=0}:Skip: stable_keccak_gkr::layer: close time.busy=78.9ms time.idle=13.0µs
+   8.160116153s  INFO Prove:Keccak reduction:Layer{step=0}:Tables: stable_keccak_gkr::layer: new
+   8.173756026s  INFO Prove:Keccak reduction:Layer{step=0}:Tables: stable_keccak_gkr::layer: close time.busy=13.6ms time.idle=9.68µs
+   8.173809976s  INFO Prove:Keccak reduction:Layer{step=0}:Tail: stable_keccak_gkr::layer: new
+   8.177344564s  INFO Prove:Keccak reduction:Layer{step=0}:Tail: stable_keccak_gkr::layer: close time.busy=3.53ms time.idle=7.96µs
+   8.181326715s  INFO Prove:Keccak reduction:Layer{step=0}: stable_keccak_gkr: close time.busy=151ms time.idle=17.4µs
+   8.181364194s  INFO Prove:Keccak reduction:Layer{step=1}: stable_keccak_gkr: new
+   8.181372510s  INFO Prove:Keccak reduction:Layer{step=1}:Product: stable_keccak_gkr::layer: new
+   8.225306840s  INFO Prove:Keccak reduction:Layer{step=1}:Product: stable_keccak_gkr::layer: close time.busy=43.9ms time.idle=5.95µs
+   8.225378463s  INFO Prove:Keccak reduction:Layer{step=1}:Skip: stable_keccak_gkr::layer: new
+   8.303731297s  INFO Prove:Keccak reduction:Layer{step=1}:Skip: stable_keccak_gkr::layer: close time.busy=78.3ms time.idle=9.24µs
+   8.303989017s  INFO Prove:Keccak reduction:Layer{step=1}:Tables: stable_keccak_gkr::layer: new
+   8.315529223s  INFO Prove:Keccak reduction:Layer{step=1}:Tables: stable_keccak_gkr::layer: close time.busy=11.5ms time.idle=12.1µs
+   8.315558347s  INFO Prove:Keccak reduction:Layer{step=1}:Tail: stable_keccak_gkr::layer: new
+   8.319437846s  INFO Prove:Keccak reduction:Layer{step=1}:Tail: stable_keccak_gkr::layer: close time.busy=3.87ms time.idle=8.01µs
+   8.323609349s  INFO Prove:Keccak reduction:Layer{step=1}: stable_keccak_gkr: close time.busy=142ms time.idle=8.46µs
+   8.323629226s  INFO Prove:Keccak reduction:Layer{step=2}: stable_keccak_gkr: new
+   8.323637221s  INFO Prove:Keccak reduction:Layer{step=2}:Product: stable_keccak_gkr::layer: new
+   8.361853160s  INFO Prove:Keccak reduction:Layer{step=2}:Product: stable_keccak_gkr::layer: close time.busy=38.2ms time.idle=6.14µs
+   8.361920986s  INFO Prove:Keccak reduction:Layer{step=2}:Skip: stable_keccak_gkr::layer: new
+   8.438446469s  INFO Prove:Keccak reduction:Layer{step=2}:Skip: stable_keccak_gkr::layer: close time.busy=76.5ms time.idle=10.2µs
+   8.438695733s  INFO Prove:Keccak reduction:Layer{step=2}:Tables: stable_keccak_gkr::layer: new
+   8.451570502s  INFO Prove:Keccak reduction:Layer{step=2}:Tables: stable_keccak_gkr::layer: close time.busy=12.9ms time.idle=10.2µs
+   8.451617420s  INFO Prove:Keccak reduction:Layer{step=2}:Tail: stable_keccak_gkr::layer: new
+   8.456962607s  INFO Prove:Keccak reduction:Layer{step=2}:Tail: stable_keccak_gkr::layer: close time.busy=5.33ms time.idle=12.7µs
+   8.461592723s  INFO Prove:Keccak reduction:Layer{step=2}: stable_keccak_gkr: close time.busy=138ms time.idle=8.04µs
+   8.461628530s  INFO Prove:Keccak reduction:Layer{step=3}: stable_keccak_gkr: new
+   8.461639330s  INFO Prove:Keccak reduction:Layer{step=3}:Product: stable_keccak_gkr::layer: new
+   8.504568480s  INFO Prove:Keccak reduction:Layer{step=3}:Product: stable_keccak_gkr::layer: close time.busy=42.9ms time.idle=7.42µs
+   8.504633511s  INFO Prove:Keccak reduction:Layer{step=3}:Skip: stable_keccak_gkr::layer: new
+   8.582654196s  INFO Prove:Keccak reduction:Layer{step=3}:Skip: stable_keccak_gkr::layer: close time.busy=78.0ms time.idle=8.74µs
+   8.582922526s  INFO Prove:Keccak reduction:Layer{step=3}:Tables: stable_keccak_gkr::layer: new
+   8.594411887s  INFO Prove:Keccak reduction:Layer{step=3}:Tables: stable_keccak_gkr::layer: close time.busy=11.5ms time.idle=22.3µs
+   8.594455448s  INFO Prove:Keccak reduction:Layer{step=3}:Tail: stable_keccak_gkr::layer: new
+   8.597953578s  INFO Prove:Keccak reduction:Layer{step=3}:Tail: stable_keccak_gkr::layer: close time.busy=3.49ms time.idle=10.1µs
+   8.601956988s  INFO Prove:Keccak reduction:Layer{step=3}: stable_keccak_gkr: close time.busy=140ms time.idle=10.6µs
+   8.601988577s  INFO Prove:Keccak reduction:Layer{step=4}: stable_keccak_gkr: new
+   8.601996792s  INFO Prove:Keccak reduction:Layer{step=4}:Product: stable_keccak_gkr::layer: new
+   8.643764621s  INFO Prove:Keccak reduction:Layer{step=4}:Product: stable_keccak_gkr::layer: close time.busy=41.8ms time.idle=5.78µs
+   8.643840512s  INFO Prove:Keccak reduction:Layer{step=4}:Skip: stable_keccak_gkr::layer: new
+   8.718566374s  INFO Prove:Keccak reduction:Layer{step=4}:Skip: stable_keccak_gkr::layer: close time.busy=74.7ms time.idle=9.15µs
+   8.718855241s  INFO Prove:Keccak reduction:Layer{step=4}:Tables: stable_keccak_gkr::layer: new
+   8.730616579s  INFO Prove:Keccak reduction:Layer{step=4}:Tables: stable_keccak_gkr::layer: close time.busy=11.8ms time.idle=10.4µs
+   8.730647847s  INFO Prove:Keccak reduction:Layer{step=4}:Tail: stable_keccak_gkr::layer: new
+   8.734101825s  INFO Prove:Keccak reduction:Layer{step=4}:Tail: stable_keccak_gkr::layer: close time.busy=3.45ms time.idle=7.15µs
+   8.738072115s  INFO Prove:Keccak reduction:Layer{step=4}: stable_keccak_gkr: close time.busy=136ms time.idle=8.09µs
+   8.738091631s  INFO Prove:Keccak reduction:Layer{step=5}: stable_keccak_gkr: new
+   8.738099205s  INFO Prove:Keccak reduction:Layer{step=5}:Product: stable_keccak_gkr::layer: new
+   8.775774228s  INFO Prove:Keccak reduction:Layer{step=5}:Product: stable_keccak_gkr::layer: close time.busy=37.7ms time.idle=7.34µs
+   8.775827637s  INFO Prove:Keccak reduction:Layer{step=5}:Skip: stable_keccak_gkr::layer: new
+   8.854053472s  INFO Prove:Keccak reduction:Layer{step=5}:Skip: stable_keccak_gkr::layer: close time.busy=78.2ms time.idle=7.09µs
+   8.854444510s  INFO Prove:Keccak reduction:Layer{step=5}:Tables: stable_keccak_gkr::layer: new
+   8.871447332s  INFO Prove:Keccak reduction:Layer{step=5}:Tables: stable_keccak_gkr::layer: close time.busy=17.0ms time.idle=16.5µs
+   8.871496133s  INFO Prove:Keccak reduction:Layer{step=5}:Tail: stable_keccak_gkr::layer: new
+   8.875675240s  INFO Prove:Keccak reduction:Layer{step=5}:Tail: stable_keccak_gkr::layer: close time.busy=4.17ms time.idle=10.9µs
+   8.880057064s  INFO Prove:Keccak reduction:Layer{step=5}: stable_keccak_gkr: close time.busy=142ms time.idle=7.32µs
+   8.880087300s  INFO Prove:Keccak reduction:Layer{step=6}: stable_keccak_gkr: new
+   8.880097289s  INFO Prove:Keccak reduction:Layer{step=6}:Product: stable_keccak_gkr::layer: new
+   8.923934791s  INFO Prove:Keccak reduction:Layer{step=6}:Product: stable_keccak_gkr::layer: close time.busy=43.8ms time.idle=8.39µs
+   8.924072207s  INFO Prove:Keccak reduction:Layer{step=6}:Skip: stable_keccak_gkr::layer: new
+   8.999828266s  INFO Prove:Keccak reduction:Layer{step=6}:Skip: stable_keccak_gkr::layer: close time.busy=75.7ms time.idle=20.8µs
+   9.000071829s  INFO Prove:Keccak reduction:Layer{step=6}:Tables: stable_keccak_gkr::layer: new
+   9.011158090s  INFO Prove:Keccak reduction:Layer{step=6}:Tables: stable_keccak_gkr::layer: close time.busy=11.1ms time.idle=9.69µs
+   9.011187034s  INFO Prove:Keccak reduction:Layer{step=6}:Tail: stable_keccak_gkr::layer: new
+   9.014522752s  INFO Prove:Keccak reduction:Layer{step=6}:Tail: stable_keccak_gkr::layer: close time.busy=3.33ms time.idle=7.32µs
+   9.018343602s  INFO Prove:Keccak reduction:Layer{step=6}: stable_keccak_gkr: close time.busy=138ms time.idle=10.2µs
+   9.018365413s  INFO Prove:Keccak reduction:Layer{step=7}: stable_keccak_gkr: new
+   9.018372396s  INFO Prove:Keccak reduction:Layer{step=7}:Product: stable_keccak_gkr::layer: new
+   9.056942904s  INFO Prove:Keccak reduction:Layer{step=7}:Product: stable_keccak_gkr::layer: close time.busy=38.6ms time.idle=5.19µs
+   9.057018946s  INFO Prove:Keccak reduction:Layer{step=7}:Skip: stable_keccak_gkr::layer: new
+   9.142539929s  INFO Prove:Keccak reduction:Layer{step=7}:Skip: stable_keccak_gkr::layer: close time.busy=85.5ms time.idle=9.00µs
+   9.142943470s  INFO Prove:Keccak reduction:Layer{step=7}:Tables: stable_keccak_gkr::layer: new
+   9.155531656s  INFO Prove:Keccak reduction:Layer{step=7}:Tables: stable_keccak_gkr::layer: close time.busy=12.6ms time.idle=16.7µs
+   9.155576610s  INFO Prove:Keccak reduction:Layer{step=7}:Tail: stable_keccak_gkr::layer: new
+   9.159777287s  INFO Prove:Keccak reduction:Layer{step=7}:Tail: stable_keccak_gkr::layer: close time.busy=4.19ms time.idle=7.51µs
+   9.166019894s  INFO Prove:Keccak reduction:Layer{step=7}: stable_keccak_gkr: close time.busy=148ms time.idle=7.59µs
+   9.166068254s  INFO Prove:Keccak reduction:Layer{step=8}: stable_keccak_gkr: new
+   9.166078053s  INFO Prove:Keccak reduction:Layer{step=8}:Product: stable_keccak_gkr::layer: new
+   9.207921472s  INFO Prove:Keccak reduction:Layer{step=8}:Product: stable_keccak_gkr::layer: close time.busy=41.8ms time.idle=8.45µs
+   9.207997744s  INFO Prove:Keccak reduction:Layer{step=8}:Skip: stable_keccak_gkr::layer: new
+   9.284334495s  INFO Prove:Keccak reduction:Layer{step=8}:Skip: stable_keccak_gkr::layer: close time.busy=76.3ms time.idle=10.8µs
+   9.284879830s  INFO Prove:Keccak reduction:Layer{step=8}:Tables: stable_keccak_gkr::layer: new
+   9.298720066s  INFO Prove:Keccak reduction:Layer{step=8}:Tables: stable_keccak_gkr::layer: close time.busy=13.8ms time.idle=15.3µs
+   9.298760482s  INFO Prove:Keccak reduction:Layer{step=8}:Tail: stable_keccak_gkr::layer: new
+   9.302333912s  INFO Prove:Keccak reduction:Layer{step=8}:Tail: stable_keccak_gkr::layer: close time.busy=3.57ms time.idle=8.16µs
+   9.306409065s  INFO Prove:Keccak reduction:Layer{step=8}: stable_keccak_gkr: close time.busy=140ms time.idle=9.38µs
+   9.306435354s  INFO Prove:Keccak reduction:Layer{step=9}: stable_keccak_gkr: new
+   9.306443249s  INFO Prove:Keccak reduction:Layer{step=9}:Product: stable_keccak_gkr::layer: new
+   9.346873118s  INFO Prove:Keccak reduction:Layer{step=9}:Product: stable_keccak_gkr::layer: close time.busy=40.4ms time.idle=6.84µs
+   9.346929122s  INFO Prove:Keccak reduction:Layer{step=9}:Skip: stable_keccak_gkr::layer: new
+   9.424238884s  INFO Prove:Keccak reduction:Layer{step=9}:Skip: stable_keccak_gkr::layer: close time.busy=77.3ms time.idle=7.86µs
+   9.424499790s  INFO Prove:Keccak reduction:Layer{step=9}:Tables: stable_keccak_gkr::layer: new
+   9.436191087s  INFO Prove:Keccak reduction:Layer{step=9}:Tables: stable_keccak_gkr::layer: close time.busy=11.7ms time.idle=11.4µs
+   9.436232885s  INFO Prove:Keccak reduction:Layer{step=9}:Tail: stable_keccak_gkr::layer: new
+   9.439690790s  INFO Prove:Keccak reduction:Layer{step=9}:Tail: stable_keccak_gkr::layer: close time.busy=3.45ms time.idle=9.15µs
+   9.443615503s  INFO Prove:Keccak reduction:Layer{step=9}: stable_keccak_gkr: close time.busy=137ms time.idle=7.65µs
+   9.443640570s  INFO Prove:Keccak reduction:Layer{step=10}: stable_keccak_gkr: new
+   9.443648405s  INFO Prove:Keccak reduction:Layer{step=10}:Product: stable_keccak_gkr::layer: new
+   9.487400446s  INFO Prove:Keccak reduction:Layer{step=10}:Product: stable_keccak_gkr::layer: close time.busy=43.7ms time.idle=5.79µs
+   9.487471398s  INFO Prove:Keccak reduction:Layer{step=10}:Skip: stable_keccak_gkr::layer: new
+   9.561605210s  INFO Prove:Keccak reduction:Layer{step=10}:Skip: stable_keccak_gkr::layer: close time.busy=74.1ms time.idle=9.30µs
+   9.561868159s  INFO Prove:Keccak reduction:Layer{step=10}:Tables: stable_keccak_gkr::layer: new
+   9.573917192s  INFO Prove:Keccak reduction:Layer{step=10}:Tables: stable_keccak_gkr::layer: close time.busy=12.0ms time.idle=10.5µs
+   9.573958259s  INFO Prove:Keccak reduction:Layer{step=10}:Tail: stable_keccak_gkr::layer: new
+   9.578611999s  INFO Prove:Keccak reduction:Layer{step=10}:Tail: stable_keccak_gkr::layer: close time.busy=4.64ms time.idle=13.3µs
+   9.582720555s  INFO Prove:Keccak reduction:Layer{step=10}: stable_keccak_gkr: close time.busy=139ms time.idle=7.99µs
+   9.582747876s  INFO Prove:Keccak reduction:Layer{step=11}: stable_keccak_gkr: new
+   9.582755961s  INFO Prove:Keccak reduction:Layer{step=11}:Product: stable_keccak_gkr::layer: new
+   9.622421397s  INFO Prove:Keccak reduction:Layer{step=11}:Product: stable_keccak_gkr::layer: close time.busy=39.7ms time.idle=6.08µs
+   9.622518648s  INFO Prove:Keccak reduction:Layer{step=11}:Skip: stable_keccak_gkr::layer: new
+   9.694430753s  INFO Prove:Keccak reduction:Layer{step=11}:Skip: stable_keccak_gkr::layer: close time.busy=71.9ms time.idle=13.3µs
+   9.694677042s  INFO Prove:Keccak reduction:Layer{step=11}:Tables: stable_keccak_gkr::layer: new
+   9.707071568s  INFO Prove:Keccak reduction:Layer{step=11}:Tables: stable_keccak_gkr::layer: close time.busy=12.4ms time.idle=8.99µs
+   9.707096203s  INFO Prove:Keccak reduction:Layer{step=11}:Tail: stable_keccak_gkr::layer: new
+   9.710361710s  INFO Prove:Keccak reduction:Layer{step=11}:Tail: stable_keccak_gkr::layer: close time.busy=3.26ms time.idle=6.99µs
+   9.714104716s  INFO Prove:Keccak reduction:Layer{step=11}: stable_keccak_gkr: close time.busy=131ms time.idle=8.08µs
+   9.714122890s  INFO Prove:Keccak reduction:Opening: stable_keccak_gkr: new
+   9.728769979s  INFO Prove:Keccak reduction:Opening: stable_keccak_gkr: close time.busy=14.6ms time.idle=6.91µs
+   9.728801999s  INFO Prove:Keccak reduction: stable_lean_vm_core::cpu: close time.busy=1.70s time.idle=11.4µs
+   9.728811376s  INFO Prove:PCS open: stable_lean_vm_core::cpu: new
+   9.730073385s  INFO Prove:PCS open:Basis: stable_pcs::stack_open: new
+   9.741401787s  INFO Prove:PCS open:Basis: stable_pcs::stack_open: close time.busy=11.3ms time.idle=9.11µs
+   9.741444216s  INFO Prove:PCS open:Fold round{level=0 round=0}: stable_pcs::whir: new
+   9.741456258s  INFO Prove:PCS open:Fold round{level=0 round=0}:Project{pairs=28}: stable_pcs::whir_lanes: new
+   9.925660167s  INFO Prove:PCS open:Fold round{level=0 round=0}:Project{pairs=28}: stable_pcs::whir_lanes: close time.busy=184ms time.idle=7.13µs
+   9.932646578s  INFO Prove:PCS open:Fold round{level=0 round=0}:Lanes: stable_pcs::whir_lanes: new
+  10.006523751s  INFO Prove:PCS open:Fold round{level=0 round=0}:Lanes: stable_pcs::whir_lanes: close time.busy=73.9ms time.idle=19.5µs
+  10.006572612s  INFO Prove:PCS open:Fold round{level=0 round=0}: stable_pcs::whir: close time.busy=265ms time.idle=10.5µs
+  10.006585516s  INFO Prove:PCS open:Fold round{level=0 round=1}: stable_pcs::whir: new
+  10.006593340s  INFO Prove:PCS open:Fold round{level=0 round=1}:Project{pairs=14}: stable_pcs::whir_lanes: new
+  10.076779486s  INFO Prove:PCS open:Fold round{level=0 round=1}:Project{pairs=14}: stable_pcs::whir_lanes: close time.busy=70.2ms time.idle=6.53µs
+  10.080502976s  INFO Prove:PCS open:Fold round{level=0 round=1}:Lanes: stable_pcs::whir_lanes: new
+  10.142865059s  INFO Prove:PCS open:Fold round{level=0 round=1}:Lanes: stable_pcs::whir_lanes: close time.busy=62.3ms time.idle=25.5µs
+  10.142911125s  INFO Prove:PCS open:Fold round{level=0 round=1}: stable_pcs::whir: close time.busy=136ms time.idle=6.29µs
+  10.142923177s  INFO Prove:PCS open:Fold round{level=0 round=2}: stable_pcs::whir: new
+  10.142931192s  INFO Prove:PCS open:Fold round{level=0 round=2}:Project{pairs=7}: stable_pcs::whir_lanes: new
+  10.194812121s  INFO Prove:PCS open:Fold round{level=0 round=2}:Project{pairs=7}: stable_pcs::whir_lanes: close time.busy=51.9ms time.idle=6.08µs
+  10.196532482s  INFO Prove:PCS open:Fold round{level=0 round=2}:Lanes: stable_pcs::whir_lanes: new
+  10.230535162s  INFO Prove:PCS open:Fold round{level=0 round=2}:Lanes: stable_pcs::whir_lanes: close time.busy=34.0ms time.idle=17.3µs
+  10.230585385s  INFO Prove:PCS open:Fold round{level=0 round=2}: stable_pcs::whir: close time.busy=87.7ms time.idle=7.11µs
+  10.230599832s  INFO Prove:PCS open:Fold round{level=0 round=3}: stable_pcs::whir: new
+  10.230607777s  INFO Prove:PCS open:Fold round{level=0 round=3}:Project{pairs=4}: stable_pcs::whir_lanes: new
+  10.262728773s  INFO Prove:PCS open:Fold round{level=0 round=3}:Project{pairs=4}: stable_pcs::whir_lanes: close time.busy=32.1ms time.idle=19.1µs
+  10.263691665s  INFO Prove:PCS open:Fold round{level=0 round=3}:Lanes: stable_pcs::whir_lanes: new
+  10.280035630s  INFO Prove:PCS open:Fold round{level=0 round=3}:Lanes: stable_pcs::whir_lanes: close time.busy=16.3ms time.idle=12.3µs
+  10.280069964s  INFO Prove:PCS open:Fold round{level=0 round=3}: stable_pcs::whir: close time.busy=49.5ms time.idle=6.85µs
+  10.280080344s  INFO Prove:PCS open:Fold round{level=0 round=4}: stable_pcs::whir: new
+  10.280086826s  INFO Prove:PCS open:Fold round{level=0 round=4}:Project{pairs=2}: stable_pcs::whir_lanes: new
+  10.305957420s  INFO Prove:PCS open:Fold round{level=0 round=4}:Project{pairs=2}: stable_pcs::whir_lanes: close time.busy=25.9ms time.idle=6.13µs
+  10.306851955s  INFO Prove:PCS open:Fold round{level=0 round=4}:Lanes: stable_pcs::whir_lanes: new
+  10.316083895s  INFO Prove:PCS open:Fold round{level=0 round=4}:Lanes: stable_pcs::whir_lanes: close time.busy=9.21ms time.idle=24.1µs
+  10.316115193s  INFO Prove:PCS open:Fold round{level=0 round=4}: stable_pcs::whir: close time.busy=36.0ms time.idle=5.65µs
+  10.316128959s  INFO Prove:PCS open:Fold round{level=0 round=5}: stable_pcs::whir: new
+  10.316137665s  INFO Prove:PCS open:Fold round{level=0 round=5}:Project{pairs=1}: stable_pcs::whir_lanes: new
+  10.326616325s  INFO Prove:PCS open:Fold round{level=0 round=5}:Project{pairs=1}: stable_pcs::whir_lanes: close time.busy=10.5ms time.idle=8.88µs
+  10.326913569s  INFO Prove:PCS open:Fold round{level=0 round=5}:Lanes: stable_pcs::whir_lanes: new
+  10.331279043s  INFO Prove:PCS open:Fold round{level=0 round=5}:Lanes: stable_pcs::whir_lanes: close time.busy=4.35ms time.idle=11.3µs
+  10.331314799s  INFO Prove:PCS open:Fold round{level=0 round=5}: stable_pcs::whir: close time.busy=15.2ms time.idle=8.07µs
+  10.331336710s  INFO Prove:PCS open:Lift: stable_pcs::whir_lanes: new
+  10.341192030s  INFO Prove:PCS open:Lift: stable_pcs::whir_lanes: close time.busy=9.85ms time.idle=9.08µs
+  10.341259205s  INFO Prove:PCS open:Commit{level=1}: stable_pcs::whir: new
+  10.341318225s  INFO Prove:PCS open:Commit{level=1}:NTT{kind="extension encode" log_domain=14 lanes=16}: stable_pcs::whir: new
+  10.419904313s  INFO Prove:PCS open:Commit{level=1}:NTT{kind="extension encode" log_domain=14 lanes=16}: stable_pcs::whir: close time.busy=78.6ms time.idle=16.3µs
+  10.419957281s  INFO Prove:PCS open:Commit{level=1}:Merkle: stable_pcs::whir: new
+  10.421850374s  INFO Prove:PCS open:Commit{level=1}:Merkle: stable_pcs::whir: close time.busy=1.88ms time.idle=15.5µs
+  10.421887263s  INFO Prove:PCS open:Commit{level=1}: stable_pcs::whir: close time.busy=80.6ms time.idle=9.98µs
+  10.448960876s  INFO Prove:PCS open:Induce{level=0}: stable_pcs::whir: new
+  10.663546584s  INFO Prove:PCS open:Induce{level=0}: stable_pcs::whir: close time.busy=215ms time.idle=38.8µs
+  10.665454054s  INFO Prove:PCS open:Fold round{level=1 round=0}: stable_pcs::whir: new
+  10.672422482s  INFO Prove:PCS open:Fold round{level=1 round=0}: stable_pcs::whir: close time.busy=6.95ms time.idle=16.0µs
+  10.672448500s  INFO Prove:PCS open:Fold round{level=1 round=1}: stable_pcs::whir: new
+  10.675946720s  INFO Prove:PCS open:Fold round{level=1 round=1}: stable_pcs::whir: close time.busy=3.49ms time.idle=7.43µs
+  10.675963682s  INFO Prove:PCS open:Fold round{level=1 round=2}: stable_pcs::whir: new
+  10.677685316s  INFO Prove:PCS open:Fold round{level=1 round=2}: stable_pcs::whir: close time.busy=1.72ms time.idle=6.13µs
+  10.677693952s  INFO Prove:PCS open:Fold round{level=1 round=3}: stable_pcs::whir: new
+  10.678568069s  INFO Prove:PCS open:Fold round{level=1 round=3}: stable_pcs::whir: close time.busy=869µs time.idle=5.49µs
+  10.678576835s  INFO Prove:PCS open:Commit{level=2}: stable_pcs::whir: new
+  10.678599477s  INFO Prove:PCS open:Commit{level=2}:NTT{kind="extension encode" log_domain=13 lanes=16}: stable_pcs::whir: new
+  10.701529649s  INFO Prove:PCS open:Commit{level=2}:NTT{kind="extension encode" log_domain=13 lanes=16}: stable_pcs::whir: close time.busy=22.9ms time.idle=29.9µs
+  10.701690188s  INFO Prove:PCS open:Commit{level=2}:Merkle: stable_pcs::whir: new
+  10.702608717s  INFO Prove:PCS open:Commit{level=2}:Merkle: stable_pcs::whir: close time.busy=881µs time.idle=37.6µs
+  10.702622834s  INFO Prove:PCS open:Commit{level=2}: stable_pcs::whir: close time.busy=24.0ms time.idle=5.75µs
+  10.713833178s  INFO Prove:PCS open:Induce{level=1}: stable_pcs::whir: new
+  10.717047920s  INFO Prove:PCS open:Induce{level=1}: stable_pcs::whir: close time.busy=3.19ms time.idle=20.7µs
+  10.717172031s  INFO Prove:PCS open:Fold round{level=2 round=0}: stable_pcs::whir: new
+  10.717608954s  INFO Prove:PCS open:Fold round{level=2 round=0}: stable_pcs::whir: close time.busy=430µs time.idle=7.01µs
+  10.717616939s  INFO Prove:PCS open:Fold round{level=2 round=1}: stable_pcs::whir: new
+  10.717851095s  INFO Prove:PCS open:Fold round{level=2 round=1}: stable_pcs::whir: close time.busy=227µs time.idle=6.76µs
+  10.717858619s  INFO Prove:PCS open:Fold round{level=2 round=2}: stable_pcs::whir: new
+  10.717990524s  INFO Prove:PCS open:Fold round{level=2 round=2}: stable_pcs::whir: close time.busy=126µs time.idle=5.83µs
+  10.717997748s  INFO Prove:PCS open:Fold round{level=2 round=3}: stable_pcs::whir: new
+  10.718070824s  INFO Prove:PCS open:Fold round{level=2 round=3}: stable_pcs::whir: close time.busy=67.2µs time.idle=5.84µs
+  10.718077496s  INFO Prove:PCS open:Commit{level=3}: stable_pcs::whir: new
+  10.718095450s  INFO Prove:PCS open:Commit{level=3}:NTT{kind="extension encode" log_domain=12 lanes=16}: stable_pcs::whir: new
+  10.725951189s  INFO Prove:PCS open:Commit{level=3}:NTT{kind="extension encode" log_domain=12 lanes=16}: stable_pcs::whir: close time.busy=7.85ms time.idle=7.00µs
+  10.725975744s  INFO Prove:PCS open:Commit{level=3}:Merkle: stable_pcs::whir: new
+  10.726322179s  INFO Prove:PCS open:Commit{level=3}:Merkle: stable_pcs::whir: close time.busy=339µs time.idle=7.15µs
+  10.726330465s  INFO Prove:PCS open:Commit{level=3}: stable_pcs::whir: close time.busy=8.25ms time.idle=5.65µs
+  10.730506155s  INFO Prove:PCS open:Induce{level=2}: stable_pcs::whir: new
+  10.730703423s  INFO Prove:PCS open:Induce{level=2}: stable_pcs::whir: close time.busy=185µs time.idle=11.7µs
+  10.730726756s  INFO Prove:PCS open:Fold round{level=3 round=0}: stable_pcs::whir: new
+  10.730806154s  INFO Prove:PCS open:Fold round{level=3 round=0}: stable_pcs::whir: close time.busy=69.8µs time.idle=9.61µs
+  10.730816112s  INFO Prove:PCS open:Fold round{level=3 round=1}: stable_pcs::whir: new
+  10.730859864s  INFO Prove:PCS open:Fold round{level=3 round=1}: stable_pcs::whir: close time.busy=33.7µs time.idle=9.88µs
+  10.730869772s  INFO Prove:PCS open:Fold round{level=3 round=2}: stable_pcs::whir: new
+  10.730954941s  INFO Prove:PCS open:Fold round{level=3 round=2}: stable_pcs::whir: close time.busy=76.8µs time.idle=8.41µs
+  10.730963937s  INFO Prove:PCS open:Fold round{level=3 round=3}: stable_pcs::whir: new
+  10.730986509s  INFO Prove:PCS open:Fold round{level=3 round=3}: stable_pcs::whir: close time.busy=16.7µs time.idle=5.93µs
+  10.730993723s  INFO Prove:PCS open:Final level: stable_pcs::whir: new
+  10.750220914s  INFO Prove:PCS open:Final level:Tail: stable_pcs::whir: new
+  10.750252062s  INFO Prove:PCS open:Final level:Tail: stable_pcs::whir: close time.busy=6.57µs time.idle=24.6µs
+  10.750260347s  INFO Prove:PCS open:Final level: stable_pcs::whir: close time.busy=19.3ms time.idle=5.09µs
+  10.750276978s  INFO Prove:PCS open: stable_lean_vm_core::cpu: close time.busy=1.02s time.idle=5.06µs
+  10.750537313s  INFO Prove: stable_lean_vm_core::cpu: close time.busy=7.16s time.idle=18.9µs

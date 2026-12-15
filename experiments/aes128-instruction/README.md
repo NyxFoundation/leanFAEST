@@ -9,8 +9,9 @@ is checked by the algebraic proof rather than accepted as host advice.
 The 21 per-file patches live in this leanFAEST directory. Bootstrap archives the
 exact upstream revision and applies the checksummed patches under ignored
 `.deps/leanvm`; it never edits or pushes an upstream checkout. No upstream merge
-or submission is part of this experiment. This does not integrate the opcode
-into a full FAEST signature guest.
+or submission is part of this experiment. The later
+[full execution A/B](full-exec/REPORT.md) integrates the opcode into the complete
+FAEST guest's PRG calls for execution measurements; no complete FAEST proof exists.
 
 ## Reproduce
 

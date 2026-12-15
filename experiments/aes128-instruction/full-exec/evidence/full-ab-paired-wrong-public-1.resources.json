@@ -1,0 +1,25 @@
+{
+  "stage": "full-ab-paired-wrong-public-1",
+  "command": [
+    "target/release/full_faest_exec",
+    "full-exec/generated/original.py",
+    "full-exec/generated/wrong-public-1.json",
+    "reject"
+  ],
+  "status": "completed",
+  "clock": "monotonic_ns",
+  "tree_sample_interval_ms": 20,
+  "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4137719-i75391758.service",
+  "cgroup_peak_bytes": 3090817024,
+  "cgroup_swap_peak_bytes": 0,
+  "cgroup_memory_max": "8589934592",
+  "cgroup_swap_max": "0",
+  "elapsed_ns": 16750240523,
+  "sampled_peak_tree_rss_bytes": 3074772992,
+  "monitor_pid": 4137720,
+  "command_pid": 4137721,
+  "exit_code": 0,
+  "kernel_peak_process_rss_bytes": 3078848512,
+  "user_cpu_seconds": 15.358843,
+  "system_cpu_seconds": 1.3838949999999999
+}

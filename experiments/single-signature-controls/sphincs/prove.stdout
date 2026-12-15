@@ -1,0 +1,5 @@
+{"kind":"input","message_bytes":36,"native_changed_message_rejected":true,"native_valid":true,"public_key_bytes":36,"scheme":"leanSPHINCS","signature_bytes":5646,"valid_signatures":1}
+{"bytecode_id":"1d8646addbf2baab0d24fb9d57c00f3fa6b7637038b5e52c5902873b6a6cbc9a","bytecode_len":8388608,"guest_compile_ns":3581333142,"kind":"setup","log_inv_rate":1,"protocol_version":7,"prover":"stable","threads":1}
+{"accepted":true,"bytecode_instructions":408205,"committed_stack_bytes":7340032,"committed_words":917504,"cycles":21081,"execution_ns":9130071,"kind":"execution","log_committed":20,"memory_used":25447,"padded_bytecode_rows":524288,"padded_memory_cells":32768,"rows":[480,574,15140,3819,230,838],"unconstrained_reads":0,"witness_conversion_ns":9147}
+{"core_proof_bytes":232352,"cycles":21081,"kind":"core_proof","log_inv_rate":1,"proving_includes_internal_execution":true,"proving_ns":7157277686,"total_committed_unpadded":917504}
+{"aggregate_with_standalone_execution_ns":7168385808,"blobs":0,"child_proofs":0,"claims_bytes":89,"cycles":21081,"kind":"saved_proof","proof_bytes":232736,"proof_calls":1,"sphincs_claims":1,"warmup_proofs":0,"xmss_claims":0}

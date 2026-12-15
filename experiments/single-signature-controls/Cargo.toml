@@ -1,0 +1,23 @@
+[package]
+name = "single-signature-controls"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+exclude = [".deps/leanvm"]
+
+[dependencies]
+aggregation = { path = ".deps/leanvm/crates/aggregation" }
+isa = { path = ".deps/leanvm/crates/isa" }
+verifier = { path = ".deps/leanvm/crates/verifier" }
+stable_lean_vm_core = { path = ".deps/leanvm/crates/stable_prover/lean_vm_core" }
+stable_primitives = { path = ".deps/leanvm/crates/stable_prover/primitives" }
+lean_xmss = { path = ".deps/leanvm/crates/lean_xmss" }
+lean_sphincs = { path = ".deps/leanvm/crates/lean_sphincs" }
+serde_json = "1"
+tracing-subscriber = { version = "0.3", features = ["fmt"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

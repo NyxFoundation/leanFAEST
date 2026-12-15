@@ -1,0 +1,7 @@
+{"stage": "full-ab-opcode-wrong-public-1", "command": ["target/release/full_faest_exec", "full-exec/generated/opcode.py", "full-exec/generated/wrong-public-1.json", "reject"], "status": "completed", "clock": "monotonic_ns", "tree_sample_interval_ms": 20, "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4138925-i75380526.service", "cgroup_peak_bytes": 1359245312, "cgroup_swap_peak_bytes": 0, "cgroup_memory_max": "8589934592", "cgroup_swap_max": "0", "elapsed_ns": 6912493725, "sampled_peak_tree_rss_bytes": 1341513728, "monitor_pid": 4138926, "command_pid": 4138934, "exit_code": 0, "kernel_peak_process_rss_bytes": 1351598080, "user_cpu_seconds": 6.445488, "system_cpu_seconds": 0.45638799999999996}
+Running as unit: run-p4138925-i75380526.service; invocation ID: 51e19a2c633d4ab390631bbaf0e5b909
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 7.008s
+             CPU time consumed: 7.091s
+                   Memory peak: 1.2G (swap: 0B)

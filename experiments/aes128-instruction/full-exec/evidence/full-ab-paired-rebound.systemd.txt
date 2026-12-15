@@ -1,0 +1,7 @@
+{"stage": "full-ab-paired-rebound", "command": ["target/release/full_faest_exec", "full-exec/generated/original.py", "full-exec/generated/rebound.json", "reject"], "status": "completed", "clock": "monotonic_ns", "tree_sample_interval_ms": 20, "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4135085-i75360258.service", "cgroup_peak_bytes": 3088908288, "cgroup_swap_peak_bytes": 0, "cgroup_memory_max": "8589934592", "cgroup_swap_max": "0", "elapsed_ns": 16109099647, "sampled_peak_tree_rss_bytes": 3078459392, "monitor_pid": 4135086, "command_pid": 4135088, "exit_code": 0, "kernel_peak_process_rss_bytes": 3077545984, "user_cpu_seconds": 14.921028, "system_cpu_seconds": 1.163456}
+Running as unit: run-p4135085-i75360258.service; invocation ID: ecffc61927e24f7f9f1e3d7a8ff4da95
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 16.190s
+             CPU time consumed: 16.410s
+                   Memory peak: 2.8G (swap: 0B)
