@@ -1,0 +1,9 @@
+
+running 5 tests
+test tests::should_execute_fips_vector_with_one_dedicated_opcode ... ok
+test tests::should_keep_padding_rows_valid_and_existing_parameter_limits ... ok
+test tests::should_match_current_paired_guest_on_differential_vectors ... ok
+test tests::should_reject_auxiliary_tables_as_guest_opcodes ... ok
+test tests::should_reject_malformed_hex_and_wrong_instruction_arity ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s

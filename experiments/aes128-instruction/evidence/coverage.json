@@ -1,0 +1,136 @@
+{
+  "scope": "Successful multi-call proof test only; new AES modules, not whole-project coverage",
+  "files": [
+    {
+      "file": "crates/isa/src/aes128.rs",
+      "summary": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "mcdc": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "functions": {
+          "count": 3,
+          "covered": 3,
+          "percent": 100.0
+        },
+        "instantiations": {
+          "count": 6,
+          "covered": 3,
+          "percent": 50.0
+        },
+        "lines": {
+          "count": 13,
+          "covered": 13,
+          "percent": 100.0
+        },
+        "regions": {
+          "count": 30,
+          "covered": 30,
+          "notcovered": 0,
+          "percent": 100.0
+        }
+      }
+    },
+    {
+      "file": "crates/stable_prover/lean_vm_core/src/tables/aes128.rs",
+      "summary": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "mcdc": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "functions": {
+          "count": 25,
+          "covered": 20,
+          "percent": 80.0
+        },
+        "instantiations": {
+          "count": 25,
+          "covered": 20,
+          "percent": 80.0
+        },
+        "lines": {
+          "count": 159,
+          "covered": 135,
+          "percent": 84.90566037735849
+        },
+        "regions": {
+          "count": 343,
+          "covered": 288,
+          "notcovered": 55,
+          "percent": 83.96501457725948
+        }
+      }
+    },
+    {
+      "file": "crates/verifier/src/layout/aes128.rs",
+      "summary": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "mcdc": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "functions": {
+          "count": 57,
+          "covered": 45,
+          "percent": 78.94736842105263
+        },
+        "instantiations": {
+          "count": 105,
+          "covered": 51,
+          "percent": 48.57142857142857
+        },
+        "lines": {
+          "count": 286,
+          "covered": 233,
+          "percent": 81.46853146853147
+        },
+        "regions": {
+          "count": 591,
+          "covered": 507,
+          "notcovered": 84,
+          "percent": 85.78680203045685
+        }
+      }
+    }
+  ],
+  "command": [
+    "cargo",
+    "llvm-cov",
+    "--release",
+    "--locked",
+    "--manifest-path",
+    ".deps/leanvm/Cargo.toml",
+    "-p",
+    "stable_lean_vm_core",
+    "--lib",
+    "--json",
+    "--output-path",
+    "out/coverage-valid.json",
+    "--",
+    "should_verify_multiple_calls_and_reordered_internal_rows",
+    "--test-threads=1"
+  ]
+}

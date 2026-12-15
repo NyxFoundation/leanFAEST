@@ -1,0 +1,10 @@
+--- a/crates/zkdsl_compiler/src/lower/hoist.rs
++++ b/crates/zkdsl_compiler/src/lower/hoist.rs
+@@ -272,6 +272,7 @@
+ /// are not counted, conservatively.
+ fn touched(op: &LOp) -> Vec<Off> {
+     match *op {
++        LOp::Aes128Enc { out, .. } => vec![out],
+         LOp::Set { o, .. } => vec![o],
+         LOp::Xor { a, b, c }
+         | LOp::Mul { a, b, c }

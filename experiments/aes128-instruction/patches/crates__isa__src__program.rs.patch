@@ -1,0 +1,10 @@
+--- a/crates/isa/src/program.rs
++++ b/crates/isa/src/program.rs
+@@ -84,6 +84,7 @@
+         }
+     };
+     match *op {
++        Op::Aes128Enc { key, block, out } => put(verifier::layout::OP_AES128, &[key, block, out], &[]),
+         Op::Xor { a, b, c } => put(OP_XOR, &[a, b, c], &[]),
+         Op::Mul { a, b, c } => put(OP_MUL, &[a, b, c], &[]),
+         Op::Set { o, k } => put(OP_SET, &[o], &[k.c0, k.c1]),

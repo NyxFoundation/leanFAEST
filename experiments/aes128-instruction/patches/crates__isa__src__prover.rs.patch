@@ -1,0 +1,19 @@
+--- a/crates/isa/src/prover.rs
++++ b/crates/isa/src/prover.rs
+@@ -58,5 +58,15 @@
+ 
+ impl Stats {
+     /// Table names in `table_heights` order.
+-    pub const TABLES: [&'static str; N_TABLES] = ["XOR", "MUL", "SET", "DEREF", "JUMP", "KECCAK"];
++    pub const TABLES: [&'static str; N_TABLES] = [
++        "XOR",
++        "MUL",
++        "SET",
++        "DEREF",
++        "JUMP",
++        "KECCAK",
++        "AES128_ENC",
++        "AES_ROUND",
++        "AES_PACK",
++    ];
+ }

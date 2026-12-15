@@ -1,0 +1,18 @@
+--- a/crates/verifier/src/lib.rs
++++ b/crates/verifier/src/lib.rs
+@@ -181,6 +181,7 @@
+ #[derive(Clone, Debug, PartialEq, Eq)]
+ pub struct Summary {
+     /// The announced sizes: the memory's log size and each table's row count.
++    pub stacked_claims: usize,
+     pub log_memory: usize,
+     pub table_rows: Vec<u64>,
+     pub log_inv_rate: usize,
+@@ -407,6 +408,7 @@
+     }
+     let read = transcript.finish()?;
+     Ok(Summary {
++        stacked_claims: stack_claims.len(),
+         log_memory: layout.log_memory,
+         table_rows,
+         log_inv_rate: log_inverse_rate as usize,

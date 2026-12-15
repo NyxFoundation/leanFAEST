@@ -1,0 +1,189 @@
+{
+  "variant": "paired",
+  "repeat": 1,
+  "prove": {
+    "resources": {
+      "stage": "paired-r1",
+      "command": [
+        "target/release/aes128-instruction-experiment",
+        "prove",
+        "paired",
+        "000102030405060708090a0b0c0d0e0f",
+        "00112233445566778899aabbccddeeff",
+        "69c4e0d86a7b0430d8cdb78070b4c55a",
+        "out/paired-r1.proof.bin"
+      ],
+      "status": "completed",
+      "clock": "monotonic_ns",
+      "tree_sample_interval_ms": 20,
+      "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4069439-i75287011.service",
+      "cgroup_peak_bytes": 30482432,
+      "cgroup_swap_peak_bytes": 0,
+      "cgroup_memory_max": "8589934592",
+      "cgroup_swap_max": "0",
+      "elapsed_ns": 2069726706,
+      "sampled_peak_tree_rss_bytes": 27594752,
+      "monitor_pid": 4069440,
+      "command_pid": 4069445,
+      "exit_code": 0,
+      "kernel_peak_process_rss_bytes": 27140096,
+      "user_cpu_seconds": 2.044148,
+      "system_cpu_seconds": 0.016000999999999998
+    },
+    "records": [
+      {
+        "compile_ns": 61649663,
+        "kind": "setup",
+        "log_inv_rate": 1,
+        "prover": "stable",
+        "shape": {
+          "batch_grinding_bits": 13,
+          "bytecode_instructions": 32768,
+          "dedicated_opcodes": 0,
+          "max_stacked_claims": 512,
+          "non_virtual_table_claims": 460,
+          "table_constraints": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            292,
+            72
+          ],
+          "table_widths": [
+            13,
+            13,
+            7,
+            14,
+            14,
+            128,
+            15,
+            241,
+            71
+          ],
+          "total_table_columns": 516
+        },
+        "threads": 1
+      },
+      {
+        "execution_ns": 17891587,
+        "kind": "execution",
+        "log_committed": 18,
+        "memory_cells": 6074,
+        "rows": [
+          651,
+          849,
+          3368,
+          802,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "steps": 5671,
+        "unconstrained_reads": 0
+      },
+      {
+        "kind": "proof",
+        "proof_bytes": 184960,
+        "proving_includes_execution": true,
+        "proving_ns": 1958502471,
+        "rows": [
+          651,
+          849,
+          3368,
+          802,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stacked_claims": 468,
+        "steps": 5671,
+        "total_committed": 176981,
+        "verification": "accepted",
+        "verification_ns": 14845117
+      }
+    ]
+  },
+  "check": {
+    "resources": {
+      "stage": "paired-r1-check",
+      "command": [
+        "target/release/aes128-instruction-experiment",
+        "check",
+        "paired",
+        "000102030405060708090a0b0c0d0e0f",
+        "00112233445566778899aabbccddeeff",
+        "69c4e0d86a7b0430d8cdb78070b4c55a",
+        "out/paired-r1.proof.bin"
+      ],
+      "status": "completed",
+      "clock": "monotonic_ns",
+      "tree_sample_interval_ms": 20,
+      "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4069605-i75251104.service",
+      "cgroup_peak_bytes": 19664896,
+      "cgroup_swap_peak_bytes": 0,
+      "cgroup_memory_max": "8589934592",
+      "cgroup_swap_max": "0",
+      "exit_code": 0,
+      "elapsed_ns": 104294102,
+      "sampled_peak_tree_rss_bytes": 15405056,
+      "monitor_pid": 4069606,
+      "kernel_peak_process_rss_bytes": 16076800,
+      "user_cpu_seconds": 0.06708,
+      "system_cpu_seconds": 0.01677
+    },
+    "records": [
+      {
+        "compile_ns": 59572334,
+        "kind": "setup",
+        "log_inv_rate": 1,
+        "prover": "stable",
+        "shape": {
+          "batch_grinding_bits": 13,
+          "bytecode_instructions": 32768,
+          "dedicated_opcodes": 0,
+          "max_stacked_claims": 512,
+          "non_virtual_table_claims": 460,
+          "table_constraints": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            292,
+            72
+          ],
+          "table_widths": [
+            13,
+            13,
+            7,
+            14,
+            14,
+            128,
+            15,
+            241,
+            71
+          ],
+          "total_table_columns": 516
+        },
+        "threads": 1
+      },
+      {
+        "kind": "standalone_check",
+        "stacked_claims": 468,
+        "verification": "accepted",
+        "verification_ns": 19067208
+      }
+    ]
+  },
+  "proof_sha256": "768b963c77dc2137527a1b32adecf58803bd95f51a02f1ffae51b38bcf3144b3"
+}

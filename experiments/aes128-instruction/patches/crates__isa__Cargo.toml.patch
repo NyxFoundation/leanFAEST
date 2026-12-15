@@ -1,0 +1,8 @@
+--- a/crates/isa/Cargo.toml
++++ b/crates/isa/Cargo.toml
+@@ -8,4 +8,5 @@
+ workspace = true
+ 
+ [dependencies]
++aes = "=0.8.4"
+ verifier.workspace = true

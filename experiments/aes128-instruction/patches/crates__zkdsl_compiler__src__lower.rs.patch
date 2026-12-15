@@ -1,0 +1,19 @@
+--- a/crates/zkdsl_compiler/src/lower.rs
++++ b/crates/zkdsl_compiler/src/lower.rs
+@@ -1088,6 +1088,16 @@
+                     args[0]
+                 ))
+             }
++            Expr::Call(f, args) if f == "aes128_enc" => {
++                if args.len() != 2 {
++                    self.fail("aes128_enc takes (key, block), each one 128-bit cell");
++                }
++                let key = self.expr(&args[0]);
++                let block = self.expr(&args[1]);
++                let out = self.fresh();
++                self.emit(LOp::Aes128Enc { key, block, out });
++                out
++            }
+             Expr::Call(f, args) if f == "addr" => {
+                 let ga = self.stack_addr(args);
+                 self.materialize(ga)

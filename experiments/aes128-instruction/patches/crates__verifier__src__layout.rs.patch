@@ -1,0 +1,90 @@
+--- a/crates/verifier/src/layout.rs
++++ b/crates/verifier/src/layout.rs
+@@ -1,4 +1,6 @@
+ //! The instruction tables, their bus flushes, and where every committed column sits in the stack.
++
++pub mod aes128;
+ 
+ use crate::bytecode::Bytecode;
+ use crate::field::E;
+@@ -72,7 +74,7 @@
+ /// transcript. Its length is fixed and Keccak's padding binds the preimage's, so the bytecode that
+ /// follows needs no length field of its own. Nothing derives it from the constants below. It stays
+ /// `leanvm-v1` until leanVM ships on Ethereum. Mirrored in `formal/Statement/Verifier/Lib.lean`.
+-pub const TAG: &[u8] = b"leanvm-v1";
++pub const TAG: &[u8] = b"leanfaest-aes128-v1";
+ 
+ // The columns no instruction table owns. They come first in the global column numbering, the tables after.
+ pub const NUM_GLOBAL_COLUMNS: usize = 5;
+@@ -540,7 +542,10 @@
+ pub const OP_DEREF: usize = 3;
+ pub const OP_JUMP: usize = 4;
+ pub const OP_KECCAK: usize = 5;
+-pub const N_TABLES: usize = 6;
++pub const OP_AES128: usize = 6;
++pub const OP_AES_ROUND: usize = 7;
++pub const OP_AES_PACK: usize = 8;
++pub const N_TABLES: usize = 9;
+ 
+ #[rustfmt::skip]
+ const ARITH_COLUMNS: &[&str] = &["pc", "fp", "o_a", "o_b", "o_c", "va_0", "va_1", "vb_0", "vb_1", "cnt_a", "cnt_b", "cnt_c", "cnt_bc"];
+@@ -699,6 +704,9 @@
+         table(OP_JUMP, named(JUMP_COLUMNS), flushes_jump(), jump_constraints),
+         keccak,
+     ]
++    .into_iter()
++    .chain(aes128::tables())
++    .collect()
+ }
+ 
+ pub const TABLE_WIDTHS: [usize; N_TABLES] = [
+@@ -708,6 +716,9 @@
+     DEREF_COLUMNS.len(),
+     JUMP_COLUMNS.len(),
+     KECCAK_CNT_BC + 1,
++    aes128::OP_WIDTH,
++    aes128::ROUND_WIDTH,
++    aes128::PACK_WIDTH,
+ ];
+ pub const GLOBAL_COLUMN_BASES: [usize; N_TABLES] = {
+     let mut bases = [NUM_GLOBAL_COLUMNS; N_TABLES];
+@@ -723,7 +734,7 @@
+ pub const N_COLUMNS: usize = GLOBAL_COLUMN_BASES[N_TABLES - 1] + TABLE_WIDTHS[N_TABLES - 1];
+ 
+ /// Each table's least log height: 0, but the Keccak reduction's block of steps for KECCAK.
+-pub const TABLE_LOG_FLOORS: [usize; N_TABLES] = [0, 0, 0, 0, 0, KECCAK_MIN_STEPS_LOG];
++pub const TABLE_LOG_FLOORS: [usize; N_TABLES] = [0, 0, 0, 0, 0, KECCAK_MIN_STEPS_LOG, 0, 0, 0];
+ 
+ fn keccak_shape(table_log_heights: &[usize]) -> KeccakShape {
+     KeccakShape {
+@@ -885,6 +896,12 @@
+         (MIN_LOG_MEMORY as u64..=MAX_LOG_MEMORY as u64).contains(&log_memory)
+             && table_rows.iter().all(|&rows| rows <= 1 << MAX_TABLE_LOG)
+             && (BUS_BITS..=MAX_LOG_BYTECODE + BUS_BITS).contains(&log_bytecode),
++        VerifierError::AnnouncedTableSizes,
++    )?;
++    require(
++        table_rows.len() == N_TABLES
++            && table_rows[OP_AES_ROUND] == 10 * table_rows[OP_AES128]
++            && table_rows[OP_AES_PACK] == 6 * table_rows[OP_AES128],
+         VerifierError::AnnouncedTableSizes,
+     )?;
+     let log_bytecode = log_bytecode - BUS_BITS;
+@@ -941,7 +958,7 @@
+         // minimum, and its commitment the fewest lanes that hold them.
+         //
+         // Fixture state: every table at its floor (the smallest stack), a mixed run, and every size at its limit.
+-        let mixed = table_log_heights(&[1 << 20, 3, 40, 1 << 12, 700, 1 << 11]);
++        let mixed = table_log_heights(&[1 << 20, 3, 40, 1 << 12, 700, 1 << 11, 5, 50, 30]);
+         let limits = table_log_heights(&[1 << MAX_TABLE_LOG; N_TABLES]);
+         let shapes = [
+             (MIN_LOG_MEMORY, 0, TABLE_LOG_FLOORS.to_vec()),
+@@ -1002,7 +1019,7 @@
+         // Fixture state: memory 2^21, bytecode 2^9, and distinct table heights, so a block attributed to the wrong
+         // table changes its value.
+         let (log_memory, log_bytecode) = (21, 9);
+-        let table_rows = [1 << 20, 3, 40, 1 << 12, 700, 1 << 11];
++        let table_rows = [1 << 20, 3, 40, 1 << 12, 700, 1 << 11, 5, 50, 30];
+         let heights = table_log_heights(&table_rows);
+         let values = [&[0, log_memory], &heights[..]].concat();
+         let framework = [0, log_memory, log_bytecode];

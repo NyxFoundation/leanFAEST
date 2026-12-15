@@ -1,0 +1,112 @@
+{
+  "upstream": "https://github.com/leanEthereum/leanVM.git",
+  "revision": "05d8a464e96ee79132fdfc3ca9323ea6b427f76f",
+  "scope": "stable prover, native verifier, ISA and compiler only",
+  "patches": [
+    {
+      "patch": "Cargo.lock.patch",
+      "sha256": "a3a0db4f33446faa32aed8f0e1f9ef4b45a86e1191cd0a10c168bddea034015c",
+      "file": "Cargo.lock"
+    },
+    {
+      "patch": "crates__isa__Cargo.toml.patch",
+      "sha256": "307ab1c8ad4dba500fe01e0382e04817b298b18ee79ac202da8731d948f295f2",
+      "file": "crates/isa/Cargo.toml"
+    },
+    {
+      "patch": "crates__isa__src__aes128.rs.patch",
+      "sha256": "6381b890606e8cec92121d30c57f933096557bbd1f425b9b18e2dccb740677da",
+      "file": "crates/isa/src/aes128.rs"
+    },
+    {
+      "patch": "crates__isa__src__lib.rs.patch",
+      "sha256": "1d3247dd1361afb562d959af99afaada41c838858782e5d7f10221b527b14de7",
+      "file": "crates/isa/src/lib.rs"
+    },
+    {
+      "patch": "crates__isa__src__program.rs.patch",
+      "sha256": "844315f644bfa56aefdb59af6ba5a7190a9654547a7f02db7a405ba78eac0b57",
+      "file": "crates/isa/src/program.rs"
+    },
+    {
+      "patch": "crates__isa__src__prover.rs.patch",
+      "sha256": "ace46a6a990007e98f3f80a1a461adc89a857c5578d1188584c4a695bb3f6823",
+      "file": "crates/isa/src/prover.rs"
+    },
+    {
+      "patch": "crates__stable_prover__lean_vm_core__src__cpu__aes128_tests.rs.patch",
+      "sha256": "0e1b07ff191c11ad78ca27c6c991952fd816e29fbccfb7e297cf40940fbf54a7",
+      "file": "crates/stable_prover/lean_vm_core/src/cpu/aes128_tests.rs"
+    },
+    {
+      "patch": "crates__stable_prover__lean_vm_core__src__cpu__execute.rs.patch",
+      "sha256": "a5c061803fa18f56479dbb884c7c65757cd52174f3a7af97c88621a83c5a7796",
+      "file": "crates/stable_prover/lean_vm_core/src/cpu/execute.rs"
+    },
+    {
+      "patch": "crates__stable_prover__lean_vm_core__src__cpu__mod.rs.patch",
+      "sha256": "cc56c254e8b4cde2bf71372aac6ef4d0f8f357839978072bdc4dbbce3134ac3b",
+      "file": "crates/stable_prover/lean_vm_core/src/cpu/mod.rs"
+    },
+    {
+      "patch": "crates__stable_prover__lean_vm_core__src__cpu__trace.rs.patch",
+      "sha256": "9ea49047799263c71ac154fda69e381466a711222bd8f037f94319bbaf268fef",
+      "file": "crates/stable_prover/lean_vm_core/src/cpu/trace.rs"
+    },
+    {
+      "patch": "crates__stable_prover__lean_vm_core__src__tables.rs.patch",
+      "sha256": "f11eba26534d4538905b50a4ef8ebb4c43d5b3e7f772a999b130f31970eb1b23",
+      "file": "crates/stable_prover/lean_vm_core/src/tables.rs"
+    },
+    {
+      "patch": "crates__stable_prover__lean_vm_core__src__tables__aes128.rs.patch",
+      "sha256": "c52f12fc5d92671a1aa234b6d2380c84444562c2b6b9e3b7b78768ba122d1085",
+      "file": "crates/stable_prover/lean_vm_core/src/tables/aes128.rs"
+    },
+    {
+      "patch": "crates__verifier__src__bytecode.rs.patch",
+      "sha256": "ba7ef924379967633dad5e7b0f5c0d39245a401b7504c65f8b7cdd5e843fffdc",
+      "file": "crates/verifier/src/bytecode.rs"
+    },
+    {
+      "patch": "crates__verifier__src__layout.rs.patch",
+      "sha256": "54a247a9fb5423ee20c940c49485bec6cbd35eba0d29383998cf64bd9f5da03e",
+      "file": "crates/verifier/src/layout.rs"
+    },
+    {
+      "patch": "crates__verifier__src__layout__aes128.rs.patch",
+      "sha256": "7c4df3264d17d003ec4f412d1e02e3982fc7bf87dba01d205b4107be825f68b7",
+      "file": "crates/verifier/src/layout/aes128.rs"
+    },
+    {
+      "patch": "crates__verifier__src__lib.rs.patch",
+      "sha256": "788bf645a043cdcca568f8759dc3d0f1c5aeba8241da62032dda0306481272b9",
+      "file": "crates/verifier/src/lib.rs"
+    },
+    {
+      "patch": "crates__zkdsl_compiler__src__ir.rs.patch",
+      "sha256": "d923a37fbd61473c5ad9d8a15482662365c31e78130e3246abcfc2dab3f5f201",
+      "file": "crates/zkdsl_compiler/src/ir.rs"
+    },
+    {
+      "patch": "crates__zkdsl_compiler__src__lib.rs.patch",
+      "sha256": "2f757fdb5c176cac745beec3a4a8cda306ea8d5b59ddd3703497e96083a7407a",
+      "file": "crates/zkdsl_compiler/src/lib.rs"
+    },
+    {
+      "patch": "crates__zkdsl_compiler__src__lower.rs.patch",
+      "sha256": "d689a6d8fe3b8f36b5d4c7548c378bc2ee2c14f6ba865bc16e6dab99a589d776",
+      "file": "crates/zkdsl_compiler/src/lower.rs"
+    },
+    {
+      "patch": "crates__zkdsl_compiler__src__lower__hoist.rs.patch",
+      "sha256": "c340b9a8d784ce18898c857711f86443d618e54c141b5d8268243aa0bafdbd0b",
+      "file": "crates/zkdsl_compiler/src/lower/hoist.rs"
+    },
+    {
+      "patch": "crates__zkdsl_compiler__src__opt.rs.patch",
+      "sha256": "0ca580431852024d21de328bac7177508da3f8a317e2154345a416b2f7cb4d64",
+      "file": "crates/zkdsl_compiler/src/opt.rs"
+    }
+  ]
+}

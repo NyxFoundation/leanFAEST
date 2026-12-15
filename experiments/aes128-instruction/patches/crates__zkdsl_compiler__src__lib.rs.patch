@@ -1,0 +1,22 @@
+--- a/crates/zkdsl_compiler/src/lib.rs
++++ b/crates/zkdsl_compiler/src/lib.rs
+@@ -259,6 +259,7 @@
+     let mut out = String::new();
+     for (pc, op) in prog.iter().enumerate() {
+         let line = match op {
++            Op::Aes128Enc { key, block, out } => format!("AES128_ENC fp[{out}] = aes128(fp[{key}], fp[{block}])"),
+             Op::Set { o, k } => format!("SET    fp[{o}] = {}", kfmt(*k)),
+             Op::Xor { a, b, c } => format!("XOR    fp[{c}] = fp[{a}] ^ fp[{b}]"),
+             Op::Mul { a, b, c } => format!("MUL    fp[{c}] = fp[{a}] * fp[{b}]"),
+@@ -311,6 +312,11 @@
+         }
+     };
+     match op {
++        LOp::Aes128Enc { key, block, out } => Op::Aes128Enc {
++            key: *key,
++            block: *block,
++            out: *out,
++        },
+         LOp::Set { o, k: kv } => Op::Set {
+             o: *o,
+             k: resolve_kval(kv),

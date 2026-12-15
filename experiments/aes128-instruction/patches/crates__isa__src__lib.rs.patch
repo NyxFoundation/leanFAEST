@@ -1,0 +1,23 @@
+--- a/crates/isa/src/lib.rs
++++ b/crates/isa/src/lib.rs
+@@ -5,6 +5,7 @@
+ //! counts the compiler, provers and benchmarks print. [`keccak_input`] and [`place_value`] are `KECCAK`'s semantics on
+ //! memory words, which both executors run.
+ 
++pub mod aes128;
+ mod export_hints;
+ mod keccak;
+ mod pretty;
+@@ -75,6 +76,12 @@
+ 
+ #[derive(Clone, Copy, Debug)]
+ pub enum Op {
++    /// One AES-128 block, each operand a frame-relative 128-bit cell.
++    Aes128Enc {
++        key: u32,
++        block: u32,
++        out: u32,
++    },
+     Xor {
+         a: u32,
+         b: u32,
