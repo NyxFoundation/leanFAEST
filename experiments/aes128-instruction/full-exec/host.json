@@ -1,0 +1,11 @@
+{
+  "hostname": "adust",
+  "platform": "Linux 7.2.15+kali-amd64 x86_64",
+  "cpu": "AMD Ryzen 9 PRO 8945HS w/ Radeon 780M Graphics",
+  "repository_head": "98e7d6db918f3d5e7738b4d86238d863e19b14b5",
+  "rustc": "rustc 1.100.0-nightly (8fa1c96cf 2026-08-17)",
+  "vm_revision": "05d8a464e96ee79132fdfc3ca9323ea6b427f76f",
+  "vm_patch_manifest_sha256": "bd72931a4260c7603b1650a09a3bc2d46bae251c903166aa18759801fdee3258",
+  "runner_binary_sha256": "3c41e2e7487bb1dc044920a9836ca619925118b1436574c7928af262f2b4b96b",
+  "cargo_lock_sha256": "9891276cd137470e2e3e2c06af4ef97de31006f8355e7524fa98837af771b995"
+}

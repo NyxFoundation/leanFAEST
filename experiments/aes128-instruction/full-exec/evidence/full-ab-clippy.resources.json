@@ -1,0 +1,30 @@
+{
+  "stage": "full-ab-clippy",
+  "command": [
+    "cargo",
+    "clippy",
+    "--release",
+    "--locked",
+    "-j1",
+    "--bin",
+    "full_faest_exec",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "status": "completed",
+  "clock": "monotonic_ns",
+  "tree_sample_interval_ms": 20,
+  "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4143401-i75392149.service",
+  "cgroup_peak_bytes": 57274368,
+  "cgroup_swap_peak_bytes": 0,
+  "cgroup_memory_max": "8589934592",
+  "cgroup_swap_max": "0",
+  "exit_code": 0,
+  "elapsed_ns": 249619503,
+  "sampled_peak_tree_rss_bytes": 178831360,
+  "monitor_pid": 4143405,
+  "kernel_peak_process_rss_bytes": 140607488,
+  "user_cpu_seconds": 0.112664,
+  "system_cpu_seconds": 0.128751
+}

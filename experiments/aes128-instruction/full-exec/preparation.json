@@ -1,0 +1,19 @@
+{
+  "bindings": {
+    "original": "fb0e121a0ca310ff3254935ec514098df1dc10d6e830dcfbad700549e878f825",
+    "rebound": "8c4214175ee4edb34a74fa6c088bfa4151740ac666223def1177b51b3f95efc3"
+  },
+  "signature_mutation": "signature[1814] ^= 1",
+  "all_advice_recomputed": true,
+  "same_source_for_rebound": true,
+  "historical_source_sha256_matches": true,
+  "sha256": {
+    "opcode.py": "db87e1cc27145eb7867e5fc147a2c7622f16a529361c6395779a4b71d072c142",
+    "original.json": "cf861c559a16d3d141f5d36036b0388391f656a40cd469adaf4be8568664c4f7",
+    "original.py": "649405187462ef0e58a93b4325ce717287a38bdd805094d17786230942a60ef4",
+    "rebound.json": "8ef0977460df5965186723ecf00deb449ff25dc066642aaeff153c7f565c894b",
+    "rebound.py": "649405187462ef0e58a93b4325ce717287a38bdd805094d17786230942a60ef4",
+    "wrong-public-0.json": "2ecae1e3885723e2e3078602bf73b400e8fe4ff59992adf85b46a1513875e394",
+    "wrong-public-1.json": "750042fc56739893d2274236ded6554a56a85614f5616d7408aac36982512360"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "stage": "full-ab-opcode-original",
+  "command": [
+    "target/release/full_faest_exec",
+    "full-exec/generated/opcode.py",
+    "full-exec/generated/original.json",
+    "accept"
+  ],
+  "status": "completed",
+  "clock": "monotonic_ns",
+  "tree_sample_interval_ms": 20,
+  "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4134649-i75356345.service",
+  "cgroup_peak_bytes": 1388240896,
+  "cgroup_swap_peak_bytes": 0,
+  "cgroup_memory_max": "8589934592",
+  "cgroup_swap_max": "0",
+  "elapsed_ns": 6869367828,
+  "sampled_peak_tree_rss_bytes": 1370480640,
+  "monitor_pid": 4134650,
+  "command_pid": 4134651,
+  "exit_code": 0,
+  "kernel_peak_process_rss_bytes": 1369509888,
+  "user_cpu_seconds": 6.277227,
+  "system_cpu_seconds": 0.5721109999999999
+}

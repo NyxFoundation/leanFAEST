@@ -1,0 +1,25 @@
+{
+  "stage": "full-ab-prepare",
+  "command": [
+    "python3",
+    "full-exec/prepare.py",
+    "--reference",
+    "full-exec/support"
+  ],
+  "status": "completed",
+  "clock": "monotonic_ns",
+  "tree_sample_interval_ms": 20,
+  "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4148279-i75396383.service",
+  "cgroup_peak_bytes": 27217920,
+  "cgroup_swap_peak_bytes": 0,
+  "cgroup_memory_max": "8589934592",
+  "cgroup_swap_max": "0",
+  "elapsed_ns": 1803603227,
+  "sampled_peak_tree_rss_bytes": 35102720,
+  "monitor_pid": 4148280,
+  "command_pid": 4148282,
+  "exit_code": 0,
+  "kernel_peak_process_rss_bytes": 36552704,
+  "user_cpu_seconds": 1.741683,
+  "system_cpu_seconds": 0.048046
+}

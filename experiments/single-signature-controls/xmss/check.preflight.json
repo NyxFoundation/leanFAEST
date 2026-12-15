@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-14T22:01:54.270595+00:00",
+  "monotonic_ns": 1194587674418153,
+  "case": "xmss-check",
+  "host_available_bytes": 44603588608,
+  "start_min_bytes": 42949672960,
+  "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/lean-controls-xmss-20261215.service",
+  "cgroup_values": {
+    "memory.max": "34359738368",
+    "memory.swap.max": "0",
+    "memory.peak": "200622080",
+    "memory.swap.peak": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "pids.max": "2",
+    "pids.peak": "2"
+  },
+  "systemd": {
+    "TimeoutStopUSec": "1s",
+    "RuntimeMaxUSec": "15min",
+    "MemoryMax": "34359738368",
+    "MemorySwapMax": "0",
+    "KillMode": "control-group"
+  }
+}

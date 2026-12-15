@@ -1,0 +1,25 @@
+{
+  "stage": "full-ab-opcode-wrong-public-0",
+  "command": [
+    "target/release/full_faest_exec",
+    "full-exec/generated/opcode.py",
+    "full-exec/generated/wrong-public-0.json",
+    "reject"
+  ],
+  "status": "completed",
+  "clock": "monotonic_ns",
+  "tree_sample_interval_ms": 20,
+  "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4137328-i75349436.service",
+  "cgroup_peak_bytes": 1355890688,
+  "cgroup_swap_peak_bytes": 0,
+  "cgroup_memory_max": "8589934592",
+  "cgroup_swap_max": "0",
+  "elapsed_ns": 6620275346,
+  "sampled_peak_tree_rss_bytes": 1344020480,
+  "monitor_pid": 4137329,
+  "command_pid": 4137330,
+  "exit_code": 0,
+  "kernel_peak_process_rss_bytes": 1348251648,
+  "user_cpu_seconds": 6.174934,
+  "system_cpu_seconds": 0.439639
+}

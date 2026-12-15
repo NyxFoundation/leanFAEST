@@ -1,0 +1,7 @@
+{"stage": "full-ab-paired-original", "command": ["target/release/full_faest_exec", "full-exec/generated/original.py", "full-exec/generated/original.json", "accept"], "status": "completed", "clock": "monotonic_ns", "tree_sample_interval_ms": 20, "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4133629-i75356265.service", "cgroup_peak_bytes": 3122950144, "cgroup_swap_peak_bytes": 0, "cgroup_memory_max": "8589934592", "cgroup_swap_max": "0", "elapsed_ns": 16355298283, "sampled_peak_tree_rss_bytes": 3101171712, "monitor_pid": 4133630, "command_pid": 4133631, "exit_code": 0, "kernel_peak_process_rss_bytes": 3100196864, "user_cpu_seconds": 15.063857, "system_cpu_seconds": 1.271987}
+Running as unit: run-p4133629-i75356265.service
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 16.433s
+             CPU time consumed: 16.663s
+                   Memory peak: 2.9G (swap: 0B)

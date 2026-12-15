@@ -1,0 +1,9 @@
+scope,variant,case,accepted,guest_returned,cycles,dynamic_aes128_enc,execution_ns,compile_ns,wall_ns,peak_process_rss_bytes,cgroup_peak_bytes,memory_limit_bytes,time_limit_seconds,threads,proof
+full_faest_em128f_v3_execution_only,paired,original,True,True,44310496,0,11457025660,4653009448,16355298283,3100196864,3122950144,8589934592,120,1,not_run
+full_faest_em128f_v3_execution_only,opcode,original,True,True,15237764,22802,2070892429,4643414806,6869367828,1369509888,1388240896,8589934592,120,1,not_run
+full_faest_em128f_v3_execution_only,paired,rebound,False,False,unmeasured_rejected_run,unmeasured_rejected_run,11374854232,4620881255,16109099647,3077545984,3088908288,8589934592,120,1,not_run
+full_faest_em128f_v3_execution_only,opcode,rebound,False,False,unmeasured_rejected_run,unmeasured_rejected_run,2000362141,4573750170,6665598000,1347334144,1355407360,8589934592,120,1,not_run
+full_faest_em128f_v3_execution_only,paired,wrong-public-0,False,False,unmeasured_rejected_run,unmeasured_rejected_run,11454763590,4621726679,16178728023,3078201344,3090305024,8589934592,120,1,not_run
+full_faest_em128f_v3_execution_only,opcode,wrong-public-0,False,False,unmeasured_rejected_run,unmeasured_rejected_run,1962016704,4563070298,6620275346,1348251648,1355890688,8589934592,120,1,not_run
+full_faest_em128f_v3_execution_only,paired,wrong-public-1,False,False,unmeasured_rejected_run,unmeasured_rejected_run,11919568905,4721004323,16750240523,3078848512,3090817024,8589934592,120,1,not_run
+full_faest_em128f_v3_execution_only,opcode,wrong-public-1,False,False,unmeasured_rejected_run,unmeasured_rejected_run,2105717701,4711021419,6912493725,1351598080,1359245312,8589934592,120,1,not_run

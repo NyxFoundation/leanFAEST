@@ -1,0 +1,5 @@
+target/
+.deps/
+__pycache__/
+serial.lock
+*.zip

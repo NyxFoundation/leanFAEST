@@ -1,0 +1,28 @@
+{
+  "sampled_rss_peak_bytes": 197099520,
+  "sampled_hwm_bytes": 197099520,
+  "max_observed_threads": 1,
+  "minimum_available_bytes": 44155248640,
+  "exit_code": 0,
+  "wall_ns": 2892985892,
+  "kernel_peak_rss_bytes": 196698112,
+  "user_cpu_seconds": 2.813682,
+  "system_cpu_seconds": 0.07193999999999999,
+  "cgroup": {
+    "memory.max": "34359738368",
+    "memory.swap.max": "0",
+    "memory.peak": "202240000",
+    "memory.swap.peak": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "pids.max": "2",
+    "pids.peak": "2"
+  },
+  "command": [
+    "${CONTROL_EXPERIMENT}/target/release/single-signature-controls",
+    "check",
+    "xmss",
+    "${CONTROL_EXPERIMENT}/xmss"
+  ],
+  "status": "completed",
+  "started_monotonic_ns": 1194587674808089
+}

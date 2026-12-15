@@ -1,0 +1,28 @@
+{
+  "stage": "full-ab-build",
+  "command": [
+    "cargo",
+    "build",
+    "--release",
+    "--locked",
+    "-j1",
+    "--bin",
+    "full_faest_exec"
+  ],
+  "status": "completed",
+  "clock": "monotonic_ns",
+  "tree_sample_interval_ms": 20,
+  "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4131259-i75349137.service",
+  "cgroup_peak_bytes": 193830912,
+  "cgroup_swap_peak_bytes": 0,
+  "cgroup_memory_max": "8589934592",
+  "cgroup_swap_max": "0",
+  "elapsed_ns": 13683657166,
+  "sampled_peak_tree_rss_bytes": 272355328,
+  "monitor_pid": 4131290,
+  "command_pid": 4131292,
+  "exit_code": 0,
+  "kernel_peak_process_rss_bytes": 246697984,
+  "user_cpu_seconds": 13.447828,
+  "system_cpu_seconds": 0.263963
+}
