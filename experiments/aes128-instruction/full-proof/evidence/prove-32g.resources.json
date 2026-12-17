@@ -1,0 +1,86 @@
+{
+  "stage": "prove-32g",
+  "command": [
+    "${AES_EXPERIMENT}/target/release/full-faest-proof-measurement",
+    "prove",
+    "${AES_EXPERIMENT}/full-exec/generated/opcode.py",
+    "${AES_EXPERIMENT}/full-exec/generated/original.json",
+    "${AES_EXPERIMENT}/full-proof/evidence/prove-32g.proof"
+  ],
+  "status": "completed",
+  "wall_limit_seconds": 3600,
+  "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/faest-full-prove-32g-task67300c.service",
+  "initial_cgroup": {
+    "memory.current": 7733248,
+    "memory.peak": 7733248,
+    "memory.swap.current": 0,
+    "memory.swap.peak": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0
+    },
+    "memory.max": "34359738368",
+    "memory.swap.max": "0"
+  },
+  "started_utc": "2026-12-15T01:55:52Z",
+  "tree_sample_interval_ms": 20,
+  "cgroup_sample_interval_ms": 1000,
+  "command_pid": 120436,
+  "monitor_pid": 120432,
+  "elapsed_ns": 1606350752231,
+  "latest_sample": {
+    "elapsed_ns": 1605677035677,
+    "process": {
+      "hwm_bytes": 17695096832,
+      "rss_bytes": 984494080,
+      "swap_bytes": 0,
+      "threads": 1
+    },
+    "cgroup": {
+      "memory.current": 990064640,
+      "memory.peak": 17734946816,
+      "memory.swap.current": 0,
+      "memory.swap.peak": 0,
+      "memory.events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      },
+      "memory.max": "34359738368",
+      "memory.swap.max": "0"
+    }
+  },
+  "sampled_peak_tree_rss_bytes": 17696403456,
+  "exit_code": 0,
+  "timed_out": false,
+  "kernel_peak_process_rss_bytes": 17695096832,
+  "user_cpu_seconds": 1589.359685,
+  "system_cpu_seconds": 16.594284,
+  "final_cgroup": {
+    "memory.current": 8990720,
+    "memory.peak": 17734946816,
+    "memory.swap.current": 0,
+    "memory.swap.peak": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0
+    },
+    "memory.max": "34359738368",
+    "memory.swap.max": "0"
+  },
+  "oom_kill": 0
+}

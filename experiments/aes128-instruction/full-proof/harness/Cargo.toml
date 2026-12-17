@@ -1,0 +1,20 @@
+[package]
+name = "full-faest-proof-measurement"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+isa = { path = "../../.deps/leanvm/crates/isa" }
+verifier = { path = "../../.deps/leanvm/crates/verifier" }
+zkdsl_compiler = { path = "../../.deps/leanvm/crates/zkdsl_compiler" }
+stable_lean_vm_core = { path = "../../.deps/leanvm/crates/stable_prover/lean_vm_core" }
+stable_primitives = { path = "../../.deps/leanvm/crates/stable_prover/primitives" }
+serde_json = "1"
+tracing-subscriber = "=0.3.23"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

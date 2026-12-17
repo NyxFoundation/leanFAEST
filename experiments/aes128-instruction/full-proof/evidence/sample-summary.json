@@ -1,0 +1,51 @@
+{
+  "check": {
+    "source_sha256": "c31665bb9901e243be96e45d81ef114cb7fec1034c869c163a480f860fab51a6",
+    "sample_count": 5,
+    "max_observed_child_threads": 1,
+    "max_observed_process_swap_bytes": 0,
+    "max_observed_cgroup_swap_bytes": 0
+  },
+  "inspect-opcode": {
+    "source_sha256": "3a002de75bbda458bdb6f26e0a7127af7595e1321b5cedba1f33018d7633583f",
+    "sample_count": 7,
+    "max_observed_child_threads": 1,
+    "max_observed_process_swap_bytes": 0,
+    "max_observed_cgroup_swap_bytes": 0
+  },
+  "inspect-paired": {
+    "source_sha256": "d0fa1d1e2eccf9d8b3d95372149bc5fcfc43e0a3b5868e5efab4d4d6b0f7e5b2",
+    "sample_count": 17,
+    "max_observed_child_threads": 1,
+    "max_observed_process_swap_bytes": 0,
+    "max_observed_cgroup_swap_bytes": 0
+  },
+  "prove-32g": {
+    "source_sha256": "950690535ad4490426650ec0ba5b070907e013d56c1fad005406c6e16619857d",
+    "sample_count": 1582,
+    "max_observed_child_threads": 1,
+    "max_observed_process_swap_bytes": 0,
+    "max_observed_cgroup_swap_bytes": 0
+  },
+  "prove-8g": {
+    "source_sha256": "1cd75f90cbc4778337a1784c033d1e4705654bfaa7bbaff11bde7692ec173d86",
+    "sample_count": 66,
+    "max_observed_child_threads": 1,
+    "max_observed_process_swap_bytes": 0,
+    "max_observed_cgroup_swap_bytes": 0
+  },
+  "reject-exec": {
+    "source_sha256": "4126176904bf752c90c1d33840c77af5047703d789c407820f3a8f321707696f",
+    "sample_count": 7,
+    "max_observed_child_threads": 1,
+    "max_observed_process_swap_bytes": 0,
+    "max_observed_cgroup_swap_bytes": 0
+  },
+  "reject-proof": {
+    "source_sha256": "78129a2496da23634fd9e52c28d28ee7157133629fcd6b44c4561305997d12be",
+    "sample_count": 5,
+    "max_observed_child_threads": 1,
+    "max_observed_process_swap_bytes": 0,
+    "max_observed_cgroup_swap_bytes": 0
+  }
+}

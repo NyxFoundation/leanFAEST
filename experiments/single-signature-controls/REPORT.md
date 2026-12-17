@@ -54,4 +54,4 @@ CPU は AMD Ryzen 9 PRO 8945HS、8 cores／16 logical CPUs、RAM 65,081,446,400 
 
 `commands.txt` に実際の build/case コマンドを保存した。再現時は結果を上書きせず、source、manifest、lockfile、runner、各 fixture/message だけを新しい実験ディレクトリへコピーする。公開版の Cargo path 依存は `.deps/leanvm` を指す。固定リビジョンの取得と保存済み証明の検証手順は [README](README.md) にある。`run-case.sh` は revision と clean 状態を確認し、完了済みケースの再実行を marker で拒否する。
 
-release build、両実証明、別プロセス検証、負の対照、CSV と資源記録の整合性検査が通った。追加の証明生成はしていない。測定時には commit・push・PR を作成しなかった。今回の公開チェックとレビュー状況は [公開記録](../aes128-instruction/full-exec/PUBLICATION.md) を参照。独立レビュー／Pi panel 承認を受けたとは主張しない。
+release build、両実証明、別プロセス検証、負の対照、CSV と資源記録の整合性検査が通った。追加の証明生成はしていない。測定時には commit・push・PR を作成しなかった。今回の公開チェックとレビュー状況は [公開・レビュー記録](../../docs/review-status.md) を参照。独立レビュー／Pi panel 承認を受けたとは主張しない。

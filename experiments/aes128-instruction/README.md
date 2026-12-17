@@ -11,7 +11,9 @@ exact upstream revision and applies the checksummed patches under ignored
 `.deps/leanvm`; it never edits or pushes an upstream checkout. No upstream merge
 or submission is part of this experiment. The later
 [full execution A/B](full-exec/REPORT.md) integrates the opcode into the complete
-FAEST guest's PRG calls for execution measurements; no complete FAEST proof exists.
+FAEST guest's PRG calls. The [complete-signature proof](full-proof/REPORT.md)
+subsequently completed and verified; [saved-proof commands](full-proof/COMMANDS.md)
+reproduce its verification without another proof attempt.
 
 ## Reproduce
 
@@ -65,11 +67,12 @@ statement, not a demonstration of secret-key privacy.
 
 Supported: ISA encoding/execution, zkdsl compiler, stable prover, native verifier.
 Not implemented: experimental prover, recursive verifier guest, formal Lean
-proofs, an AES round guest opcode, persistent expanded-key reuse or full FAEST
-signature proofs. The transcript identifier is `leanfaest-aes128-v1`; these
+proofs, an AES round guest opcode or persistent expanded-key reuse. The transcript
+identifier is `leanfaest-aes128-v1`; these
 proofs intentionally do not share the original leanVM proof format identifier.
 
 See [CONSTRAINTS.md](CONSTRAINTS.md) for the relation and claim accounting,
-[REPORT.md](REPORT.md) for measured results, and [REVIEW.md](REVIEW.md) for review
-coverage. Tests provide evidence of behavior; they do not establish a security
+[REPORT.md](REPORT.md) for measured results, and
+[the review record](../../docs/review-status.md) for review coverage.
+Tests provide evidence of behavior; they do not establish a security
 level or replace a cryptographic review.

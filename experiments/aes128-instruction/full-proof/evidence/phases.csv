@@ -1,0 +1,152 @@
+stage,span,start_ns,end_ns,wall_ns
+check,Verify,4539716812,4682201174,142484362
+prove-32g,Prove:Execute program,4602525693,6528715617,1926189924
+prove-32g,Prove:Build witness:Fill columns,8248747831,61933146982,53684399151
+prove-32g,Prove:Build witness:Build q_keccak,61933207685,61933969333,761648
+prove-32g,Prove:Build witness,6542520960,61934947564,55392426604
+prove-32g,"Prove:Commit:NTT{kind=""base encode"" log_domain=24 lanes=47}",62027350239,322093652845,260066302606
+prove-32g,Prove:Commit:Merkle,322093706735,329877944551,7784237816
+prove-32g,Prove:Commit:OOD,329882046106,348121407438,18239361332
+prove-32g,Prove:Commit,61969753000,348121455007,286151702007
+prove-32g,Prove:Prove bus:Bus grind{mu=27 bits=24},348121491926,354494454719,6372962793
+prove-32g,Prove:Prove bus:Bus leaves,354494508749,731201779025,376707270276
+prove-32g,Prove:Prove bus:Bus GKR,731201839678,950150601735,218948762057
+prove-32g,Prove:Prove bus:Bus decompose,950150664152,954171411010,4020746858
+prove-32g,Prove:Prove bus,348121470135,954171455783,606049985648
+prove-32g,Prove:Prove constraints:Constraint evals,1071966151047,1089060891245,17094740198
+prove-32g,Prove:Prove constraints,954171466974,1089298449996,135126983022
+prove-32g,Prove:Keccak reduction:Witness,1089298900284,1089300528816,1628532
+prove-32g,Prove:Keccak reduction:Layer{step=0}:Product,1089301747034,1089336928742,35181708
+prove-32g,Prove:Keccak reduction:Layer{step=0}:Skip,1089336990978,1089405715952,68724974
+prove-32g,Prove:Keccak reduction:Layer{step=0}:Tables,1089405938326,1089415863895,9925569
+prove-32g,Prove:Keccak reduction:Layer{step=0}:Tail,1089415890384,1089418873277,2982893
+prove-32g,Prove:Keccak reduction:Layer{step=0},1089301727688,1089422357363,120629675
+prove-32g,Prove:Keccak reduction:Layer{step=1}:Product,1089422375848,1089456002570,33626722
+prove-32g,Prove:Keccak reduction:Layer{step=1}:Skip,1089456044388,1089526886074,70841686
+prove-32g,Prove:Keccak reduction:Layer{step=1}:Tables,1089527214816,1089537742625,10527809
+prove-32g,Prove:Keccak reduction:Layer{step=1}:Tail,1089537765708,1089540944165,3178457
+prove-32g,Prove:Keccak reduction:Layer{step=1},1089422369807,1089544584754,122214947
+prove-32g,Prove:Keccak reduction:Layer{step=2}:Product,1089544604420,1089578231353,33626933
+prove-32g,Prove:Keccak reduction:Layer{step=2}:Skip,1089578279523,1089646017801,67738278
+prove-32g,Prove:Keccak reduction:Layer{step=2}:Tables,1089646246466,1089656058563,9812097
+prove-32g,Prove:Keccak reduction:Layer{step=2}:Tail,1089656073471,1089659035705,2962234
+prove-32g,Prove:Keccak reduction:Layer{step=2},1089544598419,1089662478585,117880166
+prove-32g,Prove:Keccak reduction:Layer{step=3}:Product,1089662495196,1089695195063,32699867
+prove-32g,Prove:Keccak reduction:Layer{step=3}:Skip,1089695233054,1089766641886,71408832
+prove-32g,Prove:Keccak reduction:Layer{step=3}:Tables,1089766857868,1089777005429,10147561
+prove-32g,Prove:Keccak reduction:Layer{step=3}:Tail,1089777018704,1089780107063,3088359
+prove-32g,Prove:Keccak reduction:Layer{step=3},1089662489826,1089783631866,121142040
+prove-32g,Prove:Keccak reduction:Layer{step=4}:Product,1089783647845,1089816998193,33350348
+prove-32g,Prove:Keccak reduction:Layer{step=4}:Skip,1089817037536,1089882321986,65284450
+prove-32g,Prove:Keccak reduction:Layer{step=4}:Tables,1089882547105,1089892857502,10310397
+prove-32g,Prove:Keccak reduction:Layer{step=4}:Tail,1089892872800,1089896223128,3350328
+prove-32g,Prove:Keccak reduction:Layer{step=4},1089783642325,1089899812228,116169903
+prove-32g,Prove:Keccak reduction:Layer{step=5}:Product,1089899830022,1089935912735,36082713
+prove-32g,Prove:Keccak reduction:Layer{step=5}:Skip,1089935982054,1090003334213,67352159
+prove-32g,Prove:Keccak reduction:Layer{step=5}:Tables,1090003561927,1090013487838,9925911
+prove-32g,Prove:Keccak reduction:Layer{step=5}:Tail,1090013500963,1090016617234,3116271
+prove-32g,Prove:Keccak reduction:Layer{step=5},1089899824882,1090020317342,120492460
+prove-32g,Prove:Keccak reduction:Layer{step=6}:Product,1090020336067,1090054558487,34222420
+prove-32g,Prove:Keccak reduction:Layer{step=6}:Skip,1090054620302,1090119568288,64947986
+prove-32g,Prove:Keccak reduction:Layer{step=6}:Tables,1090119820027,1090129820763,10000736
+prove-32g,Prove:Keccak reduction:Layer{step=6}:Tail,1090129835010,1090133035920,3200910
+prove-32g,Prove:Keccak reduction:Layer{step=6},1090020329444,1090138518396,118188952
+prove-32g,Prove:Keccak reduction:Layer{step=7}:Product,1090138563600,1090174420084,35856484
+prove-32g,Prove:Keccak reduction:Layer{step=7}:Skip,1090174476389,1090248199328,73722939
+prove-32g,Prove:Keccak reduction:Layer{step=7}:Tables,1090248435808,1090258467975,10032167
+prove-32g,Prove:Keccak reduction:Layer{step=7}:Tail,1090258483584,1090261566052,3082468
+prove-32g,Prove:Keccak reduction:Layer{step=7},1090138555295,1090265068723,126513428
+prove-32g,Prove:Keccak reduction:Layer{step=8}:Product,1090265098368,1090298933479,33835111
+prove-32g,Prove:Keccak reduction:Layer{step=8}:Skip,1090299009771,1090365053635,66043864
+prove-32g,Prove:Keccak reduction:Layer{step=8}:Tables,1090365268695,1090375011224,9742529
+prove-32g,Prove:Keccak reduction:Layer{step=8}:Tail,1090375039687,1090377968258,2928571
+prove-32g,Prove:Keccak reduction:Layer{step=8},1090265092297,1090381298297,116206000
+prove-32g,Prove:Keccak reduction:Layer{step=9}:Product,1090381316060,1090419350458,38034398
+prove-32g,Prove:Keccak reduction:Layer{step=9}:Skip,1090419409037,1090484295276,64886239
+prove-32g,Prove:Keccak reduction:Layer{step=9}:Tables,1090484520996,1090494178005,9657009
+prove-32g,Prove:Keccak reduction:Layer{step=9}:Tail,1090494189276,1090497419811,3230535
+prove-32g,Prove:Keccak reduction:Layer{step=9},1090381310950,1090500892597,119581647
+prove-32g,Prove:Keccak reduction:Layer{step=10}:Product,1090500908897,1090543515887,42606990
+prove-32g,Prove:Keccak reduction:Layer{step=10}:Skip,1090543570819,1090606675129,63104310
+prove-32g,Prove:Keccak reduction:Layer{step=10}:Tables,1090606884469,1090616483882,9599413
+prove-32g,Prove:Keccak reduction:Layer{step=10}:Tail,1090616493430,1090619450004,2956574
+prove-32g,Prove:Keccak reduction:Layer{step=10},1090500903507,1090622828624,121925117
+prove-32g,Prove:Keccak reduction:Layer{step=11}:Product,1090622842670,1090656859778,34017108
+prove-32g,Prove:Keccak reduction:Layer{step=11}:Skip,1090656898971,1090719819160,62920189
+prove-32g,Prove:Keccak reduction:Layer{step=11}:Tables,1090720055771,1090730094910,10039139
+prove-32g,Prove:Keccak reduction:Layer{step=11}:Tail,1090730115759,1090734532051,4416292
+prove-32g,Prove:Keccak reduction:Layer{step=11},1090622837320,1090737942481,115105161
+prove-32g,Prove:Keccak reduction:Opening,1090737955114,1090750786161,12831047
+prove-32g,Prove:Keccak reduction,1089298871410,1090750800838,1451929428
+prove-32g,Prove:PCS open:Basis,1090751852666,1103794624200,13042771534
+prove-32g,Prove:PCS open:Fold round{level=0 round=0}:Project{pairs=24},1103794681466,1207553120724,103758439258
+prove-32g,Prove:PCS open:Fold round{level=0 round=0}:Lanes,1207565146422,1234778761754,27213615332
+prove-32g,Prove:PCS open:Fold round{level=0 round=0},1103794672930,1234778816606,130984143676
+prove-32g,Prove:PCS open:Fold round{level=0 round=1}:Project{pairs=12},1234778838506,1274161984185,39383145679
+prove-32g,Prove:PCS open:Fold round{level=0 round=1}:Lanes,1274168038828,1299114116378,24946077550
+prove-32g,Prove:PCS open:Fold round{level=0 round=1},1234778830481,1299114175188,64335344707
+prove-32g,Prove:PCS open:Fold round{level=0 round=2}:Project{pairs=6},1299114196007,1320204012111,21089816104
+prove-32g,Prove:PCS open:Fold round{level=0 round=2}:Lanes,1320207772683,1332718557119,12510784436
+prove-32g,Prove:PCS open:Fold round{level=0 round=2},1299114188743,1332718608184,33604419441
+prove-32g,Prove:PCS open:Fold round{level=0 round=3}:Project{pairs=3},1332718634122,1344471539611,11752905489
+prove-32g,Prove:PCS open:Fold round{level=0 round=3}:Lanes,1344473085138,1350601080858,6127995720
+prove-32g,Prove:PCS open:Fold round{level=0 round=3},1332718622511,1350601137533,17882515022
+prove-32g,Prove:PCS open:Fold round{level=0 round=4}:Project{pairs=2},1350601160777,1358504030428,7902869651
+prove-32g,Prove:PCS open:Fold round{level=0 round=4}:Lanes,1358505112723,1362515142809,4010030086
+prove-32g,Prove:PCS open:Fold round{level=0 round=4},1350601151359,1362515192692,11914041333
+prove-32g,Prove:PCS open:Fold round{level=0 round=5}:Project{pairs=1},1362515210886,1366487028654,3971817768
+prove-32g,Prove:PCS open:Fold round{level=0 round=5}:Lanes,1366487653988,1368520521124,2032867136
+prove-32g,Prove:PCS open:Fold round{level=0 round=5},1362515203702,1368520582218,6005378516
+prove-32g,Prove:PCS open:Lift,1368520594541,1371854896499,3334301958
+prove-32g,"Prove:PCS open:Commit{level=1}:NTT{kind=""extension encode"" log_domain=23 lanes=16}",1372000988849,1445997017157,73996028308
+prove-32g,Prove:PCS open:Commit{level=1}:Merkle,1445997067050,1449926924289,3929857239
+prove-32g,Prove:PCS open:Commit{level=1},1371975582960,1449926977248,77951394288
+prove-32g,Prove:PCS open:Induce{level=0},1452773862768,1546164396210,93390533442
+prove-32g,Prove:PCS open:Fold round{level=1 round=0},1547020592105,1550393291567,3372699462
+prove-32g,Prove:PCS open:Fold round{level=1 round=1},1550393344185,1552063589630,1670245445
+prove-32g,Prove:PCS open:Fold round{level=1 round=2},1552063642338,1552898364164,834721826
+prove-32g,Prove:PCS open:Fold round{level=1 round=3},1552898410661,1553320043964,421633303
+prove-32g,"Prove:PCS open:Commit{level=2}:NTT{kind=""extension encode"" log_domain=22 lanes=16}",1553335399882,1583220837889,29885438007
+prove-32g,Prove:PCS open:Commit{level=2}:Merkle,1583220886990,1585154414335,1933527345
+prove-32g,Prove:PCS open:Commit{level=2},1553320091753,1585154466031,31834374278
+prove-32g,Prove:PCS open:Induce{level=1},1585566422127,1587024054903,1457632776
+prove-32g,Prove:PCS open:Fold round{level=2 round=0},1587075484360,1587280281268,204796908
+prove-32g,Prove:PCS open:Fold round{level=2 round=1},1587280321302,1587387068254,106746952
+prove-32g,Prove:PCS open:Fold round{level=2 round=2},1587387112436,1587440397356,53284920
+prove-32g,Prove:PCS open:Fold round{level=2 round=3},1587440429235,1587466013665,25584430
+prove-32g,"Prove:PCS open:Commit{level=3}:NTT{kind=""extension encode"" log_domain=21 lanes=16}",1587473632068,1598890336713,11416704645
+prove-32g,Prove:PCS open:Commit{level=3}:Merkle,1598890390763,1599838859852,948469089
+prove-32g,Prove:PCS open:Commit{level=3},1587466056585,1599838904305,12372847720
+prove-32g,Prove:PCS open:Induce{level=2},1599948688129,1600001678380,52990251
+prove-32g,Prove:PCS open:Fold round{level=3 round=0},1600005134795,1600018054046,12919251
+prove-32g,Prove:PCS open:Fold round{level=3 round=1},1600018072681,1600024592810,6520129
+prove-32g,Prove:PCS open:Fold round{level=3 round=2},1600024607558,1600027995936,3388378
+prove-32g,Prove:PCS open:Fold round{level=3 round=3},1600028009482,1600029860177,1850695
+prove-32g,"Prove:PCS open:Commit{level=4}:NTT{kind=""extension encode"" log_domain=20 lanes=16}",1600032308454,1604026186541,3993878087
+prove-32g,Prove:PCS open:Commit{level=4}:Merkle,1604026236134,1604495430360,469194226
+prove-32g,Prove:PCS open:Commit{level=4},1600029876026,1604495531088,4465655062
+prove-32g,Prove:PCS open:Induce{level=3},1604643660748,1604646162697,2501949
+prove-32g,Prove:PCS open:Fold round{level=4 round=0},1604646416559,1604647470061,1053502
+prove-32g,Prove:PCS open:Fold round{level=4 round=1},1604647479529,1604647942851,463322
+prove-32g,Prove:PCS open:Fold round{level=4 round=2},1604647948903,1604648237530,288627
+prove-32g,Prove:PCS open:Fold round{level=4 round=3},1604648243421,1604648424328,180907
+prove-32g,"Prove:PCS open:Commit{level=5}:NTT{kind=""extension encode"" log_domain=19 lanes=16}",1604649463613,1605816690451,1167226838
+prove-32g,Prove:PCS open:Commit{level=5}:Merkle,1605816749802,1606054806140,238056338
+prove-32g,Prove:PCS open:Commit{level=5},1604648430549,1606054846906,1406416357
+prove-32g,Prove:PCS open:Induce{level=4},1606220349671,1606220564040,214369
+prove-32g,Prove:PCS open:Fold round{level=5 round=0},1606220587053,1606220771736,184683
+prove-32g,Prove:PCS open:Fold round{level=5 round=1},1606220778259,1606220985895,207636
+prove-32g,Prove:PCS open:Fold round{level=5 round=2},1606220991846,1606221026541,34695
+prove-32g,Prove:PCS open:Fold round{level=5 round=3},1606221034526,1606221093956,59430
+prove-32g,Prove:PCS open:Final level:Tail,1606242816126,1606242831615,15489
+prove-32g,Prove:PCS open:Final level,1606221102983,1606242838468,21735485
+prove-32g,Prove:PCS open,1090750806929,1606243778678,515492971749
+prove-32g,Prove,4602499765,1606247357622,1601644857857
+prove-8g,Prove:Execute program,4588790812,6508788960,1919998148
+prove-8g,Prove:Build witness:Fill columns,8256002076,62423486010,54167483934
+prove-8g,Prove:Build witness:Build q_keccak,62423554577,62424187796,633219
+prove-8g,Prove:Build witness,6525127607,62425391237,55900263630
+prove-8g,Prove,4588757380,,
+prove-8g,Prove:Commit,62458791929,,
+prove-8g,"Prove:Commit:NTT{kind=""base encode"" log_domain=24 lanes=47}",62516116610,,
+reject-proof,Verify,4550343075,4552133749,1790674

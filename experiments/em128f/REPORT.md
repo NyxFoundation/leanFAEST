@@ -1,6 +1,8 @@
 # Measured FAEST-EM-128f results
 
-These are historical local measurements, distinct from publication validation.
+These are historical paired-row measurements, distinct from publication validation.
+The later [AES128_ENC complete proof](../aes128-instruction/full-proof/REPORT.md)
+is a separate experiment; the failed attempts below remain unchanged.
 Complete guest execution succeeded; complete proof generation did not. The CSV keeps
 full-proof and baseline cells explicitly `unmeasured`.
 

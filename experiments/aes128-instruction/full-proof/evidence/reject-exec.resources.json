@@ -1,0 +1,85 @@
+{
+  "stage": "reject-exec",
+  "command": [
+    "${AES_EXPERIMENT}/target/release/full-faest-proof-measurement",
+    "reject-exec",
+    "${AES_EXPERIMENT}/full-exec/generated/opcode.py",
+    "${AES_EXPERIMENT}/full-exec/generated/rebound.json"
+  ],
+  "status": "completed",
+  "wall_limit_seconds": 180,
+  "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/faest-full-reject-exec-task67300c.service",
+  "initial_cgroup": {
+    "memory.current": 7208960,
+    "memory.peak": 7208960,
+    "memory.swap.current": 0,
+    "memory.swap.peak": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0
+    },
+    "memory.max": "8589934592",
+    "memory.swap.max": "0"
+  },
+  "started_utc": "2026-12-15T02:24:18Z",
+  "tree_sample_interval_ms": 20,
+  "cgroup_sample_interval_ms": 1000,
+  "command_pid": 216447,
+  "monitor_pid": 216446,
+  "elapsed_ns": 6578014866,
+  "latest_sample": {
+    "elapsed_ns": 6005166950,
+    "process": {
+      "hwm_bytes": 1132032000,
+      "rss_bytes": 1132032000,
+      "swap_bytes": 0,
+      "threads": 1
+    },
+    "cgroup": {
+      "memory.current": 1137926144,
+      "memory.peak": 1137926144,
+      "memory.swap.current": 0,
+      "memory.swap.peak": 0,
+      "memory.events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      },
+      "memory.max": "8589934592",
+      "memory.swap.max": "0"
+    }
+  },
+  "sampled_peak_tree_rss_bytes": 1335865344,
+  "exit_code": 0,
+  "timed_out": false,
+  "kernel_peak_process_rss_bytes": 1337069568,
+  "user_cpu_seconds": 6.124493,
+  "system_cpu_seconds": 0.43574999999999997,
+  "final_cgroup": {
+    "memory.current": 7507968,
+    "memory.peak": 1343447040,
+    "memory.swap.current": 0,
+    "memory.swap.peak": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0
+    },
+    "memory.max": "8589934592",
+    "memory.swap.max": "0"
+  },
+  "oom_kill": 0
+}

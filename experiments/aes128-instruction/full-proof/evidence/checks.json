@@ -1,0 +1,13 @@
+{
+  "bootstrap_pinned_vm_validation": "passed before build: 21 patches, upstream_modified=false",
+  "cargo_build_release_offline": "passed, 23.19 seconds",
+  "cargo_clippy_release_locked_warnings_denied": "passed, 2.30 seconds",
+  "cargo_fmt_check": "passed after all measurements",
+  "python_syntax_checks": "passed for all five Python scripts",
+  "artifact_validation": "passed; see validation.json",
+  "report_links": "all 10 relative links resolve",
+  "all_measurement_monitors": "completed, no running proving or verification child",
+  "line_coverage_percentage": "not measured",
+  "review_panel": "not run; local measurement, no publication",
+  "publication": "none; no commit, push, or PR"
+}

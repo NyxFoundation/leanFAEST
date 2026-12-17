@@ -38,6 +38,17 @@ jobs:
       - run: cargo clippy --release --locked -j1 --all-targets -- -D warnings
       - run: cargo clippy --release --locked --manifest-path .deps/leanvm/Cargo.toml -p stable_lean_vm_core -p verifier -p isa -p zkdsl_compiler --lib -- -D warnings
       - run: cargo build --release --locked -j1
+      - name: Build and verify the archived complete-signature proof without proving
+        env:
+          RAYON_NUM_THREADS: 1
+        run: |
+          python3 full-exec/prepare.py --reference full-exec/support
+          python3 full-proof/validate.py --prepared
+          cargo fmt --manifest-path full-proof/harness/Cargo.toml -- --check
+          cargo clippy --release --locked -j1 --manifest-path full-proof/harness/Cargo.toml --target-dir target -- -D warnings
+          cargo build --release --locked -j1 --manifest-path full-proof/harness/Cargo.toml --target-dir target
+          target/release/full-faest-proof-measurement check full-exec/generated/opcode.py full-exec/generated/original.json full-proof/evidence/prove-32g.proof
+          target/release/full-faest-proof-measurement reject-proof full-exec/generated/opcode.py full-exec/generated/rebound.json full-proof/evidence/prove-32g.proof
       - name: Prove and independently verify both single-block variants
         run: |
           mkdir -p out

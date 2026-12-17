@@ -1,0 +1,9 @@
+RuntimeMaxUSec=30min 10s
+Result=exit-code
+OOMPolicy=continue
+ExecMainCode=1
+ExecMainStatus=1
+MemoryPeak=8589934592
+MemorySwapPeak=0
+MemoryMax=8589934592
+MemorySwapMax=0

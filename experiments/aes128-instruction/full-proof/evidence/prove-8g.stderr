@@ -1,0 +1,11 @@
+   4.588757380s  INFO Prove: stable_lean_vm_core::cpu: new
+   4.588790812s  INFO Prove:Execute program: stable_lean_vm_core::cpu: new
+   6.508788960s  INFO Prove:Execute program: stable_lean_vm_core::cpu: close time.busy=1.92s time.idle=9.57µs
+   6.525127607s  INFO Prove:Build witness: stable_lean_vm_core::cpu: new
+   8.256002076s  INFO Prove:Build witness:Fill columns: stable_lean_vm_core::cpu::layout: new
+  62.423486010s  INFO Prove:Build witness:Fill columns: stable_lean_vm_core::cpu::layout: close time.busy=54.2s time.idle=50.4µs
+  62.423554577s  INFO Prove:Build witness:Build q_keccak: stable_lean_vm_core::cpu::layout: new
+  62.424187796s  INFO Prove:Build witness:Build q_keccak: stable_lean_vm_core::cpu::layout: close time.busy=624µs time.idle=9.24µs
+  62.425391237s  INFO Prove:Build witness: stable_lean_vm_core::cpu: close time.busy=55.9s time.idle=30.6µs
+  62.458791929s  INFO Prove:Commit: stable_lean_vm_core::cpu: new
+  62.516116610s  INFO Prove:Commit:NTT{kind="base encode" log_domain=24 lanes=47}: stable_pcs::whir: new
