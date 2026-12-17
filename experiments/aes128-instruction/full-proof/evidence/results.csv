@@ -1,0 +1,8 @@
+stage,status,wall_ns,wall_limit_seconds,proving_ns,proof_bytes,verification_ns,verification_accepted,negative_guest_accepted,negative_guest_site,peak_rss_bytes,cgroup_peak_bytes,memory_limit_bytes,swap_peak_bytes,oom_kill,exit_code,stop_stage
+check,completed,4778482200,180,,,142623861,True,,,685600768,693018624,8589934592,0,0,0,completed
+inspect-opcode,completed,6622082828,180,,,,,,,1340936192,1348009984,8589934592,0,0,0,completed
+inspect-paired,completed,16414176085,180,,,,,,,3070595072,3080740864,8589934592,0,0,0,completed
+prove-32g,completed,1606350752231,3600,1601644901759,343440,,,,,17695096832,17734946816,34359738368,0,0,0,completed
+prove-8g,oom,66911138726,1800,,,,,,,8569143296,8589934592,8589934592,0,1,-9,"Prove:Commit:NTT{kind=""base encode"" log_domain=24 lanes=47}"
+reject-exec,completed,6578014866,180,,,,,False,main (line 975),1337069568,1343447040,8589934592,0,0,0,completed
+reject-proof,completed,4635168646,180,,,1829987,False,,,686174208,692543488,8589934592,0,0,0,completed

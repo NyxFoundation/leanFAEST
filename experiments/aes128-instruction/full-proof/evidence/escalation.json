@@ -1,0 +1,15 @@
+{
+  "decision": "run the one approved 32 GiB rung",
+  "prior_rung": "prove-8g",
+  "prior_wall_ns": 66911138726,
+  "prior_stop_stage": "Prove:Commit:NTT{kind=\"base encode\" log_domain=24 lanes=47}",
+  "prior_cgroup_peak_bytes": 8589934592,
+  "prior_peak_rss_bytes": 8569143296,
+  "prior_oom_kill": 1,
+  "evidence": "Full execution and witness construction completed; the initial NTT allocation reached the exact memory cap and the kernel killed the child. The projected commitment buffers already exceed 8 GiB. The stopping point is attributable and increasing only the cgroup cap can measure subsequent phases.",
+  "next_memory_limit_bytes": 34359738368,
+  "next_wall_limit_seconds": 3600,
+  "proof_parameters_changed": false,
+  "maximum_cumulative_process_wall_seconds": 3666.911138726,
+  "further_attempts_authorized": false
+}

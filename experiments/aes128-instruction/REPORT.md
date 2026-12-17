@@ -101,6 +101,6 @@ is preserved. The ordinary complete selected suite passed separately.
 
 There is no remaining implementation blocker for this scoped native prototype.
 The required Pi review tool is unavailable: bonsai2 and gemini-3.8-flash were
-not run, and all changes remain independently unreviewed. See [REVIEW.md](REVIEW.md).
+not run, and all changes remain independently unreviewed. See [the review record](../../docs/review-status.md).
 Experimental prover, recursive verifier and formal Lean integration are absent;
 passing these tests must not be presented as formal soundness or production readiness.

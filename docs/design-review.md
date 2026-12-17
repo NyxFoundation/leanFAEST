@@ -1,8 +1,14 @@
 ---
-title: "Design review: resolving the four open questions of the chunked-claim architecture"
-last_updated: 2026-12-14
-tags: [leanfaest, design-review, chunking, em-128f, architecture]
-author-note: "No code no benches" applies to the original review (2026-12-13); the
+title: Design review — the four open questions
+last_updated: 2026-12-17
+tags:
+  - leanfaest
+  - design-review
+  - chunking
+  - em-128f
+  - architecture
+author-note: >-
+  "No code no benches" applies to the original review (2026-12-13); the
   owner-approved follow-up (2026-12-14) added the two validation measurements and the
   verification-measured revision notes below, recorded in docs/verification.md.
 status: The four resolutions confirmed by owner (2026-12-14). Falsify-condition and risk
@@ -13,6 +19,32 @@ author-note-original: Architect-role review; no code, no benches. Every number t
 ---
 
 # Design review — the four open questions
+
+## Current status and retained scope
+
+This is the historical chunked-claim design record. Its old AES cost projections
+are not current full-signature measurements: see the [current results](../README.md)
+and [complete opcode proof](../experiments/aes128-instruction/full-proof/REPORT.md).
+The original no-opcode design and the later opcode experiment are separate paths.
+
+The superseded root specification seed and roadmap are consolidated here; their
+original text remains in Git at `c8983c6b`. Retained scope is FAEST v3's 128-bit
+family (128s, 128f, EM-128s, EM-128f), with EM-128f the implemented candidate;
+192/256-bit families remain outside scope. The current public statement binds
+the concrete signature as well as key/message. The earlier key/message claim API
+below is a proposed upstream integration, not an implemented aggregation claim.
+
+SHAKE's odd-lane bookkeeping and complete monolithic guest execution are resolved
+by the [paired experiment](../experiments/em128f/README.md); complete proving is
+now measured for the local opcode variant. Remaining design work is complete
+recursive coverage, binding every transition into one final claim, and upstream
+claim-pool integration. Partial BAVC roots do not discharge that work. Streaming
+memory for larger variants remains an optional proposal, not a requirement or a
+measured result. Formal verification, independent cryptographic review and any
+upstream submission require separate work; nothing here grants a security level.
+The [unsent proposal](upstream-proposal.md) preserves the earlier guest-only plan.
+
+## Historical owner-confirmed decisions
 
 Recommended resolutions in one view (each = `recommended`; the owner confirmed the resolutions on 2026-12-14 — the flags below are updated; the
 reasoning per section below):
@@ -241,8 +273,8 @@ required change and two independent optional items:
    leanFAEST spec.
 3. **Optional: nothing for (c)** — recorded as no-change so the position paper is complete.
 
-Kept separate from the spec: everything above lives in the position paper; `SPEC.md`'s design
-frame references the claim API only.
+This historical position-paper section concerns the proposed claim API; it does
+not establish completed recursion or upstream integration.
 
 ### Risks / regression list (top 5, each with the measurement that would catch it)
 

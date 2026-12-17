@@ -1,0 +1,2 @@
+   4.550343075s  INFO Verify: stable_lean_vm_core::cpu: new
+   4.552133749s  INFO Verify: stable_lean_vm_core::cpu: close time.busy=1.76ms time.idle=33.8µs

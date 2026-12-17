@@ -1,11 +1,19 @@
 ---
-title: Position paper draft — register leanFAEST as a claim type in leanVM
-last_updated: 2026-12-14
-tags: [leanfaest, upstream, leanvm, proposal]
+title: "Proposal: register leanFAEST as a claim type in leanVM"
+last_updated: 2026-12-17
+tags:
+  - leanfaest
+  - upstream
+  - leanvm
+  - proposal
 status: DRAFT — not sent anywhere (owner decision pending)
 ---
 
 # Proposal: register leanFAEST as a claim type in leanVM
+
+> Historical, unsent guest-only proposal. Its projections and proposed integration
+> are not completed results. Use the [current measurements](../README.md) and
+> [design status](design-review.md) for the later opcode experiment and open work.
 
 Dear leanEthereum / leanVM team,
 

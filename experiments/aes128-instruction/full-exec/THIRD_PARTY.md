@@ -11,8 +11,9 @@ at `d2f15dd7ff570ec00adb5bf0ceec4296a7d2109f`. Its
 [MIT notice](../../em128f/licenses/faest-MIT.txt) applies, including to the
 reference-generated `support/build/ref/tables_128f.h`. `support/out/field-map.json`
 is the existing experiment's field isomorphism. `support-sha256.json` pins all four
-public support files. The implementation patch includes these sources; the same
-notices apply to those copies. This is not a new blanket license grant.
+public support files. The redundant implementation patch was removed during
+consolidation; its original hash is retained and its bytes remain in Git history
+at leanFAEST `c8983c6b`. The same notices apply to those historical copies. This is not a new blanket license grant.
 
 `original-artifact-sha256.json` preserves the original archive's hash record,
 including omitted generated guests and 10.9/11.1 MB per-PC profiles. Those profiles

@@ -1,0 +1,19 @@
+{
+  "result": "passed",
+  "proving_attempt_wall_ns": 1673261890957,
+  "checks": [
+    "pinned artifacts and guest hashes",
+    "full execution counts and AES auxiliary rows",
+    "complete guest return and public binding",
+    "zero unconstrained reads",
+    "layout consistency",
+    "explicit cgroup caps",
+    "zero swap",
+    "one observed child thread",
+    "wall deadlines and cumulative budget",
+    "proof rows match measured full guest",
+    "separate-process verification",
+    "mutated-signature proof binding rejection",
+    "mutated-signature rejection at final Fiat-Shamir predicate"
+  ]
+}

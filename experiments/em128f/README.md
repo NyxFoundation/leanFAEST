@@ -2,7 +2,8 @@
 
 The complete signature verification predicate has executed successfully in leanVM
 on a reference KAT and an independently generated vector, and rejects recomputed
-invalid witnesses. **No complete FAEST proof has been generated or verified.**
+invalid witnesses. **This paired-row variant has no completed full proof.** The later local
+[AES128_ENC variant](../aes128-instruction/full-proof/REPORT.md) has a verified complete proof.
 The included proof is a conditional BAVC transition across two recursion levels,
 with incomplete coverage. See [REPORT.md](REPORT.md) and [measured CSV](evidence/results.csv).
 
@@ -95,4 +96,4 @@ run by the default commands or as part of publication. There is no completed spl
 full-signature verifier, end-to-end old-AES baseline or overall speedup measurement.
 The AES-only `7997.975 -> 1317.975` figures are not full-signature results.
 There is no formal verification or 128-bit soundness claim for the combined system.
-Independent review status and limitations are in [REVIEW.md](REVIEW.md).
+Independent review status and limitations are in [the repository review record](../../docs/review-status.md).

@@ -1,0 +1,47 @@
+{
+  "hostname": "adust",
+  "platform": "Linux-7.2.15+kali-amd64-x86_64-with-glibc2.43",
+  "cpu": "AMD Ryzen 9 PRO 8945HS w/ Radeon 780M Graphics",
+  "repository_head": "c8983c6bb4d185989e318cfc09f510db2d7552d4",
+  "rustc": "rustc 1.100.0-nightly (8fa1c96cf 2026-08-17)",
+  "rustflags": null,
+  "cargo_build_rustflags": null,
+  "guest_preparation_matches_archive": true,
+  "preparation": {
+    "bindings": {
+      "original": "fb0e121a0ca310ff3254935ec514098df1dc10d6e830dcfbad700549e878f825",
+      "rebound": "8c4214175ee4edb34a74fa6c088bfa4151740ac666223def1177b51b3f95efc3"
+    },
+    "signature_mutation": "signature[1814] ^= 1",
+    "all_advice_recomputed": true,
+    "same_source_for_rebound": true,
+    "historical_source_sha256_matches": true,
+    "sha256": {
+      "opcode.py": "db87e1cc27145eb7867e5fc147a2c7622f16a529361c6395779a4b71d072c142",
+      "original.json": "cf861c559a16d3d141f5d36036b0388391f656a40cd469adaf4be8568664c4f7",
+      "original.py": "649405187462ef0e58a93b4325ce717287a38bdd805094d17786230942a60ef4",
+      "rebound.json": "8ef0977460df5965186723ecf00deb449ff25dc066642aaeff153c7f565c894b",
+      "rebound.py": "649405187462ef0e58a93b4325ce717287a38bdd805094d17786230942a60ef4",
+      "wrong-public-0.json": "2ecae1e3885723e2e3078602bf73b400e8fe4ff59992adf85b46a1513875e394",
+      "wrong-public-1.json": "750042fc56739893d2274236ded6554a56a85614f5616d7408aac36982512360"
+    }
+  },
+  "vm_revision": "05d8a464e96ee79132fdfc3ca9323ea6b427f76f",
+  "vm_patch_count": 21,
+  "bootstrap_validation": "passed before build; no upstream or patched VM source edits",
+  "sha256": {
+    "aes128-instruction/patches/manifest.json": "bd72931a4260c7603b1650a09a3bc2d46bae251c903166aa18759801fdee3258",
+    "aes128-instruction/.deps/provenance.json": "bd72931a4260c7603b1650a09a3bc2d46bae251c903166aa18759801fdee3258",
+    "aes128-instruction/target/release/full-faest-proof-measurement": "756e78f21fd28177f1ff37bb711bb6bc01c68b42c1af933278abcadcc36c3729",
+    "aes128-instruction/full-proof/harness/Cargo.toml": "07be8f0da8006e5c4856bd5308522d6429bb4829986f16ef0e37040c8e64358f",
+    "aes128-instruction/full-proof/harness/Cargo.lock": "45b536d288d681039e5de3c590878b4ba57a98dc4f25a2e5ce338ba178101477",
+    "aes128-instruction/full-proof/harness/src/main.rs": "b987a240839586ce3d403aafe144175a83df2c6cbe581fad2c947608089b2059",
+    "aes128-instruction/full-proof/harness/src/shape.rs": "49c37ec92e7059e02800e437a77c7d97d2577c45e9ff1e6efcb9c64ea2abbef5",
+    "aes128-instruction/full-proof/run.py": "f184f945892258a470f5f6d0a04dcc460f17e444914f5799764e69ea77951ebb",
+    "aes128-instruction/full-proof/monitor.py": "d9a648baaeb47686bb344f904fc654d64c43246ede068d7fb2e61b2515669a8a",
+    "aes128-instruction/full-proof/PLAN.md": "573ca01eb7f33b1d6a07c751a1db9d6541d46c11850a57413edada019cbf18a5",
+    "em128f/inputs/kat.sig.bin": "5ebde6560927f8f676a9152427e52c4d039cc20fbe9c6158ebd194de8515990e",
+    "em128f/inputs/kat.pk.bin": "52a7d09094177ba60ad64bbae62f451f660452533895eb7daa8cd5affd9b8e18",
+    "em128f/inputs/kat.message.bin": "3eed63c9f5990c8e436e12f5765cbbba5d7b90b1297b9b0d7547b659bcc8af58"
+  }
+}
