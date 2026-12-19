@@ -122,6 +122,8 @@ aes128-tests)
     cargo clippy --release --locked --all-targets -- -D warnings
     cargo clippy --release --locked --manifest-path .deps/leanvm/Cargo.toml \
         -p stable_lean_vm_core -p verifier -p isa -p zkdsl_compiler --lib -- -D warnings
+    cargo clippy --release --locked --manifest-path full-proof/harness/Cargo.toml \
+        --target-dir "$CARGO_TARGET_DIR" -- -D warnings
     cargo fmt --manifest-path full-proof/harness/Cargo.toml -- --check
     ;;
 em128f)
