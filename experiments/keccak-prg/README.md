@@ -91,7 +91,7 @@ public binding.
 
 You need Python 3.12+ with `cryptography==49.0.0`, Meson, Ninja, a C compiler and
 the pinned nightly. Put the pinned leanVM and faest-ref sources in `../em128f/.deps/`
-(see the em128f README). macOS arm64 also works.
+(see the em128f README). These steps were run on macOS arm64 only.
 
 ```sh
 cd ../em128f
