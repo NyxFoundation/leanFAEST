@@ -48,8 +48,8 @@ build() {
 aes128_build() {
     venv
     toolchain
-    flags "$profile"
     cd "$here/aes128-instruction"
+    flags "$profile"
     python3 tools/bootstrap.py
     python3 -m unittest discover -s tools -p 'test_package.py'
     build
@@ -113,8 +113,8 @@ aes128-full-proof)
 aes128-tests)
     venv
     toolchain
-    flags "$profile"
     cd "$here/aes128-instruction"
+    flags "$profile"
     python3 tools/bootstrap.py
     cargo test --release --locked -- --test-threads=1
     cargo test --release --locked --manifest-path .deps/leanvm/Cargo.toml \
@@ -127,8 +127,8 @@ aes128-tests)
 em128f)
     venv
     toolchain
-    flags "$profile"
     cd "$here/em128f"
+    flags "$profile"
     export RAYON_NUM_THREADS=1
     mkdir -p out logs guest
     python3 tools/bootstrap.py native
@@ -149,8 +149,8 @@ em128f)
     ;;
 controls)
     toolchain
-    flags "$profile"
     cd "$here/single-signature-controls"
+    flags "$profile"
     mkdir -p .deps
     if [ ! -d .deps/leanvm/.git ]; then
         git init --quiet .deps/leanvm
