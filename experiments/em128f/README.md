@@ -13,6 +13,11 @@ advice; the guest constrains that advice. They are not a trusted in-guest oracle
 
 ## Reproduce without proving
 
+`sh ../verify.sh em128f` runs the same checks as CI without systemd (see the
+[root README](../../README.md#reproduce)); Rust flags are explicit:
+[BUILD-FLAGS.md](../BUILD-FLAGS.md). The bounded commands below build with default
+flags (generic).
+
 Use Linux x86-64, Python 3.12+, a C compiler, Meson, Ninja, Git, Rustup, and a working
 systemd user manager with cgroup v2 memory accounting. Run from this directory:
 

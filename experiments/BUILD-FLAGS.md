@@ -52,9 +52,11 @@ The archived measurements predate this mechanism. Their conditions, with the evi
 
 | Published figures | Build | Evidence |
 | --- | --- | --- |
-| AES128_ENC execution A/B, complete proof, proof verification | generic (no `RUSTFLAGS`) | `aes128-instruction/full-proof/evidence/identity.json`: `rustflags` and `cargo_build_rustflags` are `null` |
+| Complete opcode proof, its proving time and verification time | generic (no `RUSTFLAGS`) | `aes128-instruction/full-proof/evidence/identity.json`: `rustflags` and `cargo_build_rustflags` are `null` |
+| Single-block AES128_ENC proofs | generic | `aes128-instruction/REPORT.md`: "no additional RUSTFLAGS" |
+| Full-signature execution A/B | generic by construction | Built from the same directory and Cargo layout; no flag was recorded, and none could come from leanVM's config |
 | leanXMSS / leanSPHINCS controls | generic, `RUSTFLAGS` empty | `single-signature-controls/provenance.json`, `REPORT.md` |
-| EM-128f snapshot, earlier AES-only figures | generic (no config reached the build) | Same Cargo layout as above |
+| EM-128f snapshot figures | generic by construction | Same Cargo layout; no flag recorded |
 
 The published numbers are unchanged. They describe generic builds; a native build is a
 different measurement condition and is not interchangeable with them. The deterministic
