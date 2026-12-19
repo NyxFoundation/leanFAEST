@@ -47,8 +47,11 @@ def native_build(directory, source):
 
 def native():
     source = ROOT / "vendor/faest"
-    if not source.exists():
-        shutil.copytree(ROOT / ".deps/faest", source, ignore=shutil.ignore_patterns(".git"))
+    if not (source / "meson.build").exists():
+        # aes128-instruction/full-exec/prepare.py may already have copied two
+        # byte-identical support files here, so the directory can exist without a tree.
+        shutil.copytree(ROOT / ".deps/faest", source, ignore=shutil.ignore_patterns(".git"),
+                        dirs_exist_ok=True)
     native_build("ref", source)
     shutil.copy2(ROOT / "build/ref-control", ROOT / "build/native-control")
     traced = ROOT / "vendor/faest-trace"
