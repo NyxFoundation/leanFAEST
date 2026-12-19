@@ -1,0 +1,2 @@
+{"bytecode_len":33554432,"compile_ns":1092916083,"kind":"setup","log_inv_rate":1,"prover":"stable","threads":1,"witness_load_ns":536333}
+{"checking_ns":27752709,"kind":"standalone_check","proof_bytes":289472,"verification":"accepted"}

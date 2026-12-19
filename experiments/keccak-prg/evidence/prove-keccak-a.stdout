@@ -1,0 +1,4 @@
+{"bytecode_len":33554432,"compile_ns":1094798084,"kind":"setup","log_inv_rate":1,"prover":"stable","threads":1,"witness_load_ns":558542}
+{"accepted":true,"committed_stack_bytes":637534208,"committed_words":79691776,"cycles":3649281,"execution_ns":82834667,"kind":"execution","log_committed":27,"memory_used":3717708,"rows":[823546,1270477,600028,894213,53410,7607],"unconstrained_reads":0,"witness_conversion_ns":10584}
+{"cycles":3649281,"final_proof_check_ns":25568167,"kind":"proof","memory_used":3717708,"proof_bytes":289472,"proving_includes_internal_execution":true,"proving_ns":6209122958,"rows":[823546,1270477,600028,894213,53410,7607],"total_committed":79306752,"verification":"accepted"}
+{"kind": "process", "returncode": 0, "wall_ns": 7457116625, "child_peak_rss_bytes": 5722718208}

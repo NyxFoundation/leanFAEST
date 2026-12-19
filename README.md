@@ -59,5 +59,9 @@ unproven; the earlier partial BAVC proof is not complete signature coverage.
 
 - [Opcode, constraints and tests](experiments/aes128-instruction/README.md);
   [paired guest and partial recursion](experiments/em128f/README.md).
+- [Keccak-PRG variant](experiments/keccak-prg/README.md) is **not FAEST**. It replaces
+  the AES PRG with one SHAKE128 permutation per call. Its complete verifier proves
+  on unchanged leanVM in 3,649,281 steps. On one Apple M4 Max, proving took 6.2 s
+  versus 44.7 s for the opcode guest. It has no security analysis.
 - [Review status](docs/review-status.md), [historical design and remaining work](docs/design-review.md),
   [original spike](docs/genesis-spike.md), and [input provenance/licenses](experiments/em128f/THIRD_PARTY.md).
