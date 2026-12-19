@@ -17,6 +17,12 @@ reproduce its verification without another proof attempt.
 
 ## Reproduce
 
+Without a systemd user manager, `sh ../verify.sh aes128 [generic|native]` runs the
+fast, proof-free checks CI runs (see the [root README](../../README.md#reproduce));
+`sh ../verify.sh aes128-full-proof` regenerates the complete proof. Rust flags are
+explicit and change timings materially: [BUILD-FLAGS.md](../BUILD-FLAGS.md). The
+commands below are the bounded measurement path and build with default flags (generic).
+
 Use Linux x86-64, Python 3.12+, Git, GNU patch, rustup, and a systemd user manager
 with cgroup v2 memory accounting. Run from a clean leanFAEST checkout:
 

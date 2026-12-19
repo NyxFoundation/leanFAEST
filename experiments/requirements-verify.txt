@@ -1,0 +1,5 @@
+# Python dependencies of experiments/verify.sh (pinned). cryptography is the
+# experiments' own pin; meson/ninja build the FAEST C reference for em128f.
+cryptography==49.0.0
+meson==1.12.1
+ninja==1.13.0

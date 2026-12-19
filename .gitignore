@@ -2,3 +2,6 @@ target/
 __pycache__/
 build/
 tmp_count_*
+target-native/
+.venv-verify/
+/experiments/single-signature-controls/out/
