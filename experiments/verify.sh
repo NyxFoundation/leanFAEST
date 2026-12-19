@@ -35,19 +35,21 @@ toolchain() {
     rustup toolchain install "$TOOLCHAIN" --profile minimal --component clippy,rustfmt
 }
 
-# Build verbosely, then prove from the log that RUSTFLAGS reached the leanVM crates.
+# POSIX sh (dash) ignores arguments to `.`; a function parameter reaches buildflags.sh.
+flags() { . "$here/buildflags.sh" "$1"; }
+
+# Build, then prove from cargo's own fingerprints that RUSTFLAGS reached every unit,
+# including the leanVM crates (the 2026-12 defect: they silently got no target-cpu).
 build() {
-    log=$(mktemp)
-    cargo build --release --locked -v "$@" > "$log" 2>&1 || { tail -40 "$log" >&2; exit 1; }
-    python3 "$here/build_identity.py" check-log "$log"
-    rm -f "$log"
+    cargo build --release --locked "$@"
+    python3 "$here/build_identity.py" check-build "$CARGO_TARGET_DIR"
 }
 
 # Pinned VM, patches, guest preparation and both binaries, with recorded identity.
 aes128_build() {
     venv
     toolchain
-    . "$here/buildflags.sh" "$profile"
+    flags "$profile"
     cd "$here/aes128-instruction"
     python3 tools/bootstrap.py
     python3 -m unittest discover -s tools -p 'test_package.py'
@@ -112,7 +114,7 @@ aes128-full-proof)
 aes128-tests)
     venv
     toolchain
-    . "$here/buildflags.sh" "$profile"
+    flags "$profile"
     cd "$here/aes128-instruction"
     python3 tools/bootstrap.py
     cargo test --release --locked -- --test-threads=1
@@ -126,7 +128,7 @@ aes128-tests)
 em128f)
     venv
     toolchain
-    . "$here/buildflags.sh" "$profile"
+    flags "$profile"
     cd "$here/em128f"
     export RAYON_NUM_THREADS=1
     mkdir -p out logs guest
@@ -148,7 +150,7 @@ em128f)
     ;;
 controls)
     toolchain
-    . "$here/buildflags.sh" "$profile"
+    flags "$profile"
     cd "$here/single-signature-controls"
     mkdir -p .deps
     if [ ! -d .deps/leanvm/.git ]; then

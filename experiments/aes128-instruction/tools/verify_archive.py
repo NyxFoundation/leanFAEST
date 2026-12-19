@@ -104,13 +104,16 @@ def full_proof():
     harness = BIN / "full-faest-proof-measurement"
     code, records = run([harness, "check", guest, original, proof], 600)
     assert code == 0 and records[-1]["accepted"] is True, "archived full proof rejected"
+    seconds = records[-1]["verification_ns"] / 1e9  # informational: depends on build and host
     code, records = run([harness, "reject-proof", guest, rebound, proof], 600)
     assert code == 0 and records[-1]["accepted"] is False, "proof accepted a mutated binding"
     with tempfile.TemporaryDirectory() as directory:
         code, records = run([harness, "check", guest, original, tampered(proof, directory)], 600)
         assert code != 0 and records[-1]["accepted"] is False, "tampered proof accepted"
     print(f"full proof {FULL_PROOF_BYTES:,} bytes: accepted for the expected binding; rejected for "
-          "the mutated-signature binding and a changed proof byte", flush=True)
+          "the mutated-signature binding and a changed proof byte "
+          f"(verification {seconds:.3f} s on this host, {os.environ.get('LEANFAEST_BUILD')} "
+          "build; informational, not asserted)", flush=True)
 
 
 def main():

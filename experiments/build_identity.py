@@ -5,7 +5,7 @@ profile, RUSTFLAGS, compiler, the CPU features the compiler enabled, the build h
 CPU, the pinned dependency revision and the SHA-256 of each named binary.
 
   python3 build_identity.py record [--output FILE] [BINARY ...]
-  python3 build_identity.py check-log BUILD_LOG     # flags really reached rustc
+  python3 build_identity.py check-build TARGET_DIR  # cargo's fingerprints show the flags
 """
 import argparse
 import hashlib
@@ -59,22 +59,25 @@ def identity(binaries):
     }
 
 
-def check_log(path):
-    """A verbose cargo log must show the profile's flag on the leanVM crates."""
+def check_build(target_dir):
+    """Cargo's own fingerprints must record exactly the profile's RUSTFLAGS everywhere."""
     name = profile()
-    flag = PROFILES[name].split()[-1]
-    log = Path(path).read_text()
+    expected = PROFILES[name].split()
+    seen = {}
+    for path in Path(target_dir).rglob("fingerprint/*.json"):
+        match = re.search(r'"rustflags":(\[[^\]]*\])', path.read_text())
+        if not match:
+            continue
+        flags = json.loads(match.group(1))
+        if flags != expected:
+            sys.exit(f"{path} was built with {flags}, expected {expected}")
+        seen[re.sub(r"^(lib|bin)-", "", path.stem)] = flags
     wanted = ("stable_lean_vm_core", "stable_primitives", "verifier")
-    for crate in wanted:
-        lines = [l for l in log.splitlines() if f"--crate-name {crate} " in l and "Running" in l]
-        if not lines:
-            sys.exit(f"no rustc invocation for {crate}: build with `cargo build -v` from clean")
-        if not all(flag in l for l in lines):
-            sys.exit(f"{crate} was not compiled with {flag}")
-    other = [v for k, v in PROFILES.items() if k != name][0].split()[-1]
-    if other in log:
-        sys.exit(f"log also contains the other profile's flag {other}")
-    print(json.dumps({"build_profile": name, "checked_crates": list(wanted), "flag": flag}))
+    missing = [crate for crate in wanted if crate not in seen]
+    if missing:
+        sys.exit(f"no fingerprint for {missing} under {target_dir}: nothing was built here")
+    print(json.dumps({"build_profile": name, "rustflags": expected, "checked_units": len(seen),
+                      "required_crates": list(wanted)}))
 
 
 def main():
@@ -83,10 +86,10 @@ def main():
     record = sub.add_parser("record")
     record.add_argument("--output", type=Path)
     record.add_argument("binaries", nargs="*")
-    sub.add_parser("check-log").add_argument("log")
+    sub.add_parser("check-build").add_argument("target_dir")
     args = parser.parse_args()
-    if args.command == "check-log":
-        return check_log(args.log)
+    if args.command == "check-build":
+        return check_build(args.target_dir)
     text = json.dumps(identity(args.binaries), indent=2) + "\n"
     if args.output:
         with args.output.open("x") as stream:
