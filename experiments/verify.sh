@@ -27,8 +27,7 @@ venv() {
         [ -d "$here/.venv-verify" ] || python3 -m venv "$here/.venv-verify"
         . "$here/.venv-verify/bin/activate"
     fi
-    python3 -m pip install --quiet --requirement "$here/em128f/requirements.txt" \
-        --requirement "$here/aes128-instruction/requirements.txt"
+    python3 -m pip install --quiet --requirement "$here/requirements-verify.txt"
 }
 
 toolchain() {
