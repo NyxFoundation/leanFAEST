@@ -1,6 +1,6 @@
 ---
 title: Review status and publication checks
-last_updated: 2026-12-17
+last_updated: 2026-12-19
 tags:
   - review
   - validation
@@ -53,6 +53,21 @@ Author inspection found a malformed pre-existing YAML scalar in the edited desig
 record; it was corrected. There are no unresolved author findings or follow-up
 issues. All final edits remain independently unreviewed because the panel is
 unavailable; long full-signature measurements were not rerun.
+
+## Keccak-PRG variant publication (2026-12-19)
+
+`experiments/keccak-prg` is a non-FAEST variant. It has no panel coverage and no
+independent review. Author checks:
+
+- Archive checks: 13 passed.
+- `test_keccak_prg.py`: both vectors accepted. Four regenerated signature mutations
+  and three witness corruptions were rejected.
+- The saved proof verified in a separate process and was rejected under another
+  vector's binding.
+- The variant and reference verifiers each rejected the other's signatures.
+- The same-host opcode proof matched the archived proof hash.
+
+No security level or coverage percentage is claimed.
 
 ## Scope of the retained historical validation
 

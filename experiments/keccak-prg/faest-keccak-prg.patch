@@ -1,0 +1,231 @@
+--- a/aes.c
++++ b/aes.c
+@@ -15,6 +15,7 @@
+ #endif
+ 
+ #include "aes.h"
++#include "hash_shake.h"
+ 
+ #include "cpu.h"
+ #include "fields_bf8.h"
+@@ -932,200 +933,36 @@
+   generic_aes_ecb_free(&ctx);
+ }
+ 
++// leanFAEST experiment, NOT FAEST: every PRG call is one SHAKE128 call,
++// SHAKE128(key || iv || tweak_le32). At most 168 output bytes stay within one
++// Keccak-f[1600] permutation, which leanVM proves as a single KECCAK row.
++static void keccak_prg(const uint8_t* key, const uint8_t* iv, uint32_t tweak, uint8_t* out,
++                       unsigned int seclvl, size_t outlen) {
++  const uint8_t tweak_le[4] = {(uint8_t)tweak, (uint8_t)(tweak >> 8), (uint8_t)(tweak >> 16),
++                               (uint8_t)(tweak >> 24)};
++  hash_context ctx;
++  hash_init(&ctx, seclvl);
++  hash_update(&ctx, key, seclvl / 8);
++  hash_update(&ctx, iv, IV_SIZE);
++  hash_update(&ctx, tweak_le, sizeof(tweak_le));
++  hash_final(&ctx);
++  hash_squeeze(&ctx, out, outlen);
++  hash_clear(&ctx);
++}
++
+ void prg(const uint8_t* key, const uint8_t* iv, uint32_t tweak, uint8_t* out, unsigned int seclvl,
+          size_t outlen) {
+-  ATTR_ALIGNED(16) uint8_t internal_iv[IV_SIZE];
+-  memcpy(internal_iv, iv, IV_SIZE);
+-  add_to_upper_word(internal_iv, tweak);
+-
+-#if defined(HAVE_VAES_256)
+-  if (prg_try_vaes(key, internal_iv, out, seclvl, outlen)) {
+-    return;
+-  }
+-#endif
+-
+-#if defined(HAVE_AESNI)
+-// use AES-NI if possible
+-#if defined(HAVE_AVX2)
+-  if (CPU_SUPPORTS_AESNI_AVX2) {
+-    switch (seclvl) {
+-    case 256:
+-      prg_aesni_avx_256(key, internal_iv, out, outlen);
+-      return;
+-    case 192:
+-      prg_aesni_avx_192(key, internal_iv, out, outlen);
+-      return;
+-    default:
+-      prg_aesni_avx_128(key, internal_iv, out, outlen);
+-      return;
+-    }
+-  }
+-#endif
+-
+-  if (CPU_SUPPORTS_AESNI) {
+-    switch (seclvl) {
+-    case 256:
+-      prg_aesni_256(key, internal_iv, out, outlen);
+-      return;
+-    case 192:
+-      prg_aesni_192(key, internal_iv, out, outlen);
+-      return;
+-    default:
+-      prg_aesni_128(key, internal_iv, out, outlen);
+-      return;
+-    }
+-  }
+-#endif
+-
+-#if defined(HAVE_ARM_AES)
+-  if (CPU_SUPPORTS_ARM_AES) {
+-    switch (seclvl) {
+-    case 256:
+-      prg_arm_aes_256(key, internal_iv, out, outlen);
+-      return;
+-    case 192:
+-      prg_arm_aes_192(key, internal_iv, out, outlen);
+-      return;
+-    default:
+-      prg_arm_aes_128(key, internal_iv, out, outlen);
+-      return;
+-    }
+-  }
+-#endif
+-
+-  generic_prg(key, internal_iv, out, seclvl, outlen);
++  keccak_prg(key, iv, tweak, out, seclvl, outlen);
+ }
+ 
+ void prg_2_lambda(const uint8_t* key, const uint8_t* iv, uint32_t tweak, uint8_t* out,
+                   unsigned int seclvl) {
+-  ATTR_ALIGNED(16) uint8_t internal_iv[IV_SIZE];
+-  memcpy(internal_iv, iv, IV_SIZE);
+-  add_to_upper_word(internal_iv, tweak);
+-
+-#if defined(HAVE_VAES_256)
+-  const size_t outlen = (seclvl == 192 || seclvl == 256 ? seclvl : 128) * 2 / 8;
+-  if (prg_try_vaes(key, internal_iv, out, seclvl, outlen)) {
+-    return;
+-  }
+-#endif
+-
+-#if defined(HAVE_AESNI)
+-// use AES-NI if possible
+-#if defined(HAVE_AVX2)
+-  if (CPU_SUPPORTS_AESNI_AVX2) {
+-    switch (seclvl) {
+-    case 256:
+-      prg_2_aesni_avx_256(key, internal_iv, out);
+-      return;
+-    case 192:
+-      prg_2_aesni_avx_192(key, internal_iv, out);
+-      return;
+-    default:
+-      prg_2_aesni_avx_128(key, internal_iv, out);
+-      return;
+-    }
+-  }
+-#endif
+-
+-  if (CPU_SUPPORTS_AESNI) {
+-    switch (seclvl) {
+-    case 256:
+-      prg_2_aesni_256(key, internal_iv, out);
+-      return;
+-    case 192:
+-      prg_2_aesni_192(key, internal_iv, out);
+-      return;
+-    default:
+-      prg_2_aesni_128(key, internal_iv, out);
+-      return;
+-    }
+-  }
+-#endif
+-
+-#if defined(HAVE_ARM_AES)
+-  if (CPU_SUPPORTS_ARM_AES) {
+-    switch (seclvl) {
+-    case 256:
+-      prg_arm_aes_256(key, internal_iv, out, 256 * 2 / 8);
+-      return;
+-    case 192:
+-      prg_arm_aes_192(key, internal_iv, out, 192 * 2 / 8);
+-      return;
+-    default:
+-      prg_arm_aes_128(key, internal_iv, out, 128 * 2 / 8);
+-      return;
+-    }
+-  }
+-#endif
+-
+-  generic_prg(key, internal_iv, out, seclvl, seclvl * 2 / 8);
++  keccak_prg(key, iv, tweak, out, seclvl, seclvl * 2 / 8);
+ }
+ 
+ void prg_4_lambda(const uint8_t* key, const uint8_t* iv, uint32_t tweak, uint8_t* out,
+                   unsigned int seclvl) {
+-  ATTR_ALIGNED(16) uint8_t internal_iv[IV_SIZE];
+-  memcpy(internal_iv, iv, IV_SIZE);
+-  add_to_upper_word(internal_iv, tweak);
+-
+-#if defined(HAVE_VAES_256)
+-  const size_t outlen = (seclvl == 192 || seclvl == 256 ? seclvl : 128) * 4 / 8;
+-  if (prg_try_vaes(key, internal_iv, out, seclvl, outlen)) {
+-    return;
+-  }
+-#endif
+-
+-#if defined(HAVE_AESNI)
+-// use AES-NI if possible
+-#if defined(HAVE_AVX2)
+-  if (CPU_SUPPORTS_AESNI_AVX2) {
+-    assert((((uintptr_t)out) & (16 - 1)) == 0);
+-    switch (seclvl) {
+-    case 256:
+-      prg_4_aesni_avx_256(key, internal_iv, out);
+-      return;
+-    case 192:
+-      prg_4_aesni_avx_192(key, internal_iv, out);
+-      return;
+-    default:
+-      prg_4_aesni_avx_128(key, internal_iv, out);
+-      return;
+-    }
+-  }
+-#endif
+-
+-  if (CPU_SUPPORTS_AESNI) {
+-    assert((((uintptr_t)out) & (16 - 1)) == 0);
+-    switch (seclvl) {
+-    case 256:
+-      prg_4_aesni_256(key, internal_iv, out);
+-      return;
+-    case 192:
+-      prg_4_aesni_192(key, internal_iv, out);
+-      return;
+-    default:
+-      prg_4_aesni_128(key, internal_iv, out);
+-      return;
+-    }
+-  }
+-#endif
+-
+-#if defined(HAVE_ARM_AES)
+-  if (CPU_SUPPORTS_ARM_AES) {
+-    switch (seclvl) {
+-    case 256:
+-      prg_arm_aes_256(key, internal_iv, out, 256 * 4 / 8);
+-      return;
+-    case 192:
+-      prg_arm_aes_192(key, internal_iv, out, 192 * 4 / 8);
+-      return;
+-    default:
+-      prg_arm_aes_128(key, internal_iv, out, 128 * 4 / 8);
+-      return;
+-    }
+-  }
+-#endif
+-
+-  generic_prg(key, internal_iv, out, seclvl, seclvl * 4 / 8);
++  keccak_prg(key, iv, tweak, out, seclvl, seclvl * 4 / 8);
+ }
+ 
+ void aes_extend_witness_7(uint8_t* w, const uint8_t* key, const uint8_t* in,
