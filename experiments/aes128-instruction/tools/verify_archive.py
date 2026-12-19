@@ -28,7 +28,6 @@ KEY, BLOCK, CIPHER = ("000102030405060708090a0b0c0d0e0f", "00112233445566778899a
 SINGLE_PROOF_BYTES = {"opcode": 182832, "paired": 184960}
 FULL_PROOF_SHA256 = "d423403401b0fdfb02b4c916b77be38c93158b6df4b37c546b62116fc46c4a59"
 FULL_PROOF_BYTES = 343440
-TIMING = ("_ns",)
 EXEC_CASES = ("original", "rebound", "wrong-public-0", "wrong-public-1")
 
 
@@ -68,10 +67,6 @@ def single_block():
             code, _ = run([binary, "check", variant, KEY, BLOCK, CIPHER, tampered(proof, directory)], 120)
             assert code != 0, f"{variant} accepted a changed proof byte"
         print(f"single-block {variant}: archived proof accepted; 4 negative controls rejected", flush=True)
-
-
-def deterministic(record):
-    return {k: v for k, v in record.items() if not k.endswith(TIMING)}
 
 
 def full_execution():
