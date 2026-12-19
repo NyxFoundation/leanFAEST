@@ -65,6 +65,7 @@ aes128_build() {
 
 case "$part" in
 archives)
+    venv
     cd "$here/.."
     python3 -m unittest discover -s experiments -p 'test_*archive*.py'
     python3 -m unittest discover -s experiments/em128f/tools -p 'test_publication.py'
